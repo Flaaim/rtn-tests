@@ -128,6 +128,7 @@ jobs:
             NEXT_PUBLIC_YANDEX_REDIRECT_URI=${{ secrets.YANDEX_REDIRECT_URI }}
             NEXT_PUBLIC_YOOKASSA_RETURN_URL=https://rtn-tests.ru/user/subscription
             NEXT_PUBLIC_YOOKASSA_RETURN_PRODUCT_URL=https://rtn-tests.ru/products/purchase
+            NEXT_PUBLIC_GA_ID=G-LW1ZF0BDG6
             
 
       - name: Build and Push GATEWAY Image
