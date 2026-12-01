@@ -6,5 +6,5 @@ namespace App\Course\Service\ImageOptimizer;
 
 interface ImageOptimizerInterface
 {
-    public function optimize(array $questions): void;
+    public function optimize(string $imagePath, int $width, int $height): string;
 }

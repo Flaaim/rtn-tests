@@ -9,7 +9,6 @@ use App\Course\Entity\Course\CourseRepository;
 use App\Course\Entity\Course\Question;
 use App\Course\Event\CourseProcessed;
 use App\Course\Service\CourseMediaDownloader;
-use App\Course\Service\ImageOptimizer\ImageOptimizerInterface;
 use App\Infrastructure\Doctrine\Flusher;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
@@ -18,7 +17,6 @@ final readonly class CourseProcessedHandler
 {
     public function __construct(
         private CourseMediaDownloader $courseMediaDownloader,
-        private ImageOptimizerInterface $imageOptimizer,
         private CourseRepository $courses,
         private Flusher $flusher,
     ) {}
@@ -30,8 +28,6 @@ final readonly class CourseProcessedHandler
         $course = $this->courses->get(new CourseId($courseId));
 
         $this->courseMediaDownloader->downloadMedia($course->getQuestions(), $courseId);
-
-        $this->imageOptimizer->optimize($course->getQuestions());
 
         /** @var Question $question */
         foreach ($course->getQuestions() as $question) {

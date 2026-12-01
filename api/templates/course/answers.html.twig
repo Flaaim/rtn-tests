@@ -1,3 +1,12 @@
+{% macro render_answer_img(img_name, width, height) %}
+    {% if img_name is not empty %}
+        {% set optimized_src = image_optimize(img_name, width, height) %}
+        {% if optimized_src is not empty %}
+            <img class="answer-img" src="{{ optimized_src }}" alt="Иллюстрация к ответу">
+        {% endif %}
+    {% endif %}
+{% endmacro %}
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -97,10 +106,12 @@
                 <b>{{ loop.index }}. {{ question.getText()|nl2br }}</b>
             </p>
 
-            {% if question.getQuestionImg() is not empty %}
-                <img src="{{ internal_site_url }}/QuestionImages/{{ question.getQuestionImg() }}"
-                     class="question-img"
-                     alt="Иллюстрация к вопросу">
+            {% set img_name = question.getQuestionImg() %}
+            {% if img_name is not empty %}
+                {% set optimized_src = image_optimize(img_name, 480, 360) %}
+                {% if optimized_src is not empty %}
+                    <img src="{{ optimized_src }}" class="question-img" alt="Иллюстрация к вопросу">
+                {% endif %}
             {% endif %}
 
             <ul class="answers">
@@ -119,33 +130,20 @@
                             {% if left is not empty %}
                                 {# Обычное соответствие: Текст — Текст #}
                                 <span class="answer-text">
-                                        <b>{{ left|nl2br }}</b> — {{ right|nl2br }}
-                                    </span>
-                                {% if answer.getAnswerImg() is not empty %}
-                                    <img class="answer-img"
-                                         src="{{ internal_site_url }}/QuestionImages/{{ answer.getAnswerImg() }}"
-                                         alt="Иллюстрация к ответу">
-                                {% endif %}
+                                    <b>{{ left|nl2br }}</b> — {{ right|nl2br }}
+                                </span>
+                                {{ _self.render_answer_img(answer.getAnswerImg(), 240, 140) }}
                             {% else %}
                                 {# Соответствие с картинкой: [Картинка] — Текст #}
                                 <div class="match-row">
-                                    {% if answer.getAnswerImg() is not empty %}
-                                        <img class="answer-img"
-                                             src="{{ internal_site_url }}/QuestionImages/{{ answer.getAnswerImg() }}"
-                                             alt="Иллюстрация к ответу">
-                                    {% endif %}
+                                    {{ _self.render_answer_img(answer.getAnswerImg(), 240, 140) }}
                                     <span class="answer-text">{{ right|nl2br }}</span>
                                 </div>
                             {% endif %}
                         {% else %}
                             {# Стандартный вариант ответа #}
                             <span class="answer-text">{{ rawText|nl2br }}</span>
-
-                            {% if answer.getAnswerImg() is not empty %}
-                                <img class="answer-img"
-                                     src="{{ internal_site_url }}/QuestionImages/{{ answer.getAnswerImg() }}"
-                                     alt="Иллюстрация к ответу">
-                            {% endif %}
+                            {{ _self.render_answer_img(answer.getAnswerImg(), 240, 140) }}
                         {% endif %}
                     </li>
                 {% endfor %}

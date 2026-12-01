@@ -7,57 +7,67 @@ namespace App\Course\Service\ImageOptimizer;
 use App\SharedDomain\Filesystem\FileSystemPathInterface;
 use Imagine\Image\Box;
 use Imagine\Image\ImagineInterface;
+use Psr\Log\LoggerInterface;
+use Throwable;
 
 /** @psalm-suppress UnusedClass */
 final readonly class ImageOptimizer implements ImageOptimizerInterface
 {
-    private const int MAX_WIDTH = 200;
-    private const int MAX_HEIGHT = 150;
+    private const int QUALITY = 80;
 
     public function __construct(
         private ImagineInterface $imagine,
         private FileSystemPathInterface $questionPath,
+        private LoggerInterface $logger
     ) {}
 
-    public function optimize(array $questions): void
+    public function optimize(string $imagePath, int $width, int $height): string
     {
-        foreach ($questions as $question) {
-            $imgUrl = $question->getQuestionImg();
-            if ('' !== $imgUrl) {
-                $filePath = $this->questionPath->getValue() . \DIRECTORY_SEPARATOR . $imgUrl;
-                $this->resize($filePath);
+        if ('' === $imagePath) {
+            return '';
+        }
+
+        $absoluteFilePath = $this->questionPath->getValue() . \DIRECTORY_SEPARATOR . $imagePath;
+
+        if (!is_file($absoluteFilePath)) {
+            $this->logger->error('File does not exist: ' . $absoluteFilePath);
+            return '';
+        }
+
+        try {
+            $photo = $this->imagine->open($absoluteFilePath);
+
+            $size = $photo->getSize();
+
+            if ($size->getWidth() > $width || $size->getHeight() > $height) {
+                $photo = $photo->thumbnail(new Box($width, $height));
             }
-            foreach ($question->getAnswers() as $answer) {
-                $imgUrl = $answer->getAnswerImg();
-                if ('' !== $imgUrl) {
-                    $filePath = $this->questionPath->getValue() . \DIRECTORY_SEPARATOR . $imgUrl;
-                    $this->resize($filePath);
-                }
-            }
+
+            $photo->strip();
+
+            $extension = strtolower(pathinfo($absoluteFilePath, PATHINFO_EXTENSION));
+            $format = match ($extension) {
+                'png' => 'png',
+                'webp' => 'webp',
+                'gif' => 'gif',
+                default => 'jpeg',
+            };
+
+            $options = match ($format) {
+                'png' => ['png_compression_level' => 6],
+                'jpeg', 'webp' => ['quality' => self::QUALITY],
+                default => [],
+            };
+
+            $binaryContent = $photo->get($format, $options);
+
+            return \sprintf('data:image/%s;base64,%s', $format, base64_encode($binaryContent));
+        } catch (Throwable $e) {
+            $this->logger->error('Unable to optimize file ' . $absoluteFilePath, [
+                'message' => $e->getMessage(),
+                'file' => $absoluteFilePath,
+            ]);
+            return '';
         }
-    }
-
-    private function resize(string $filePath): void
-    {
-        if (!is_file($filePath)) {
-            return;
-        }
-
-        $photo = $this->imagine->open($filePath);
-        $size = $photo->getSize();
-
-        if ($size->getWidth() <= self::MAX_WIDTH && $size->getHeight() <= self::MAX_HEIGHT) {
-            return;
-        }
-
-        $resizedPhoto = $photo->thumbnail(
-            new Box(self::MAX_WIDTH, self::MAX_HEIGHT),
-        );
-
-        $resizedPhoto->strip()->save($filePath, [
-            'jpeg_quality' => 55,
-            'png_compression_level' => 9,
-            'webp_quality' => 75,
-        ]);
     }
 }

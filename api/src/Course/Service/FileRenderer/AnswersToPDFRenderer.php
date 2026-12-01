@@ -13,7 +13,7 @@ final readonly class AnswersToPDFRenderer implements FileRendererInterface
     public const string TEMPLATE = 'course/answers.html.twig';
 
     public function __construct(
-        private GotenbergPdfInterface $gotenbergPdf,
+        private GotenbergPdfInterface $gotenbergPdf
     ) {}
 
     public function render(array $questions, string $courseId): string
