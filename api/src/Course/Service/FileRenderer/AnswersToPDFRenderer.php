@@ -24,6 +24,7 @@ final readonly class AnswersToPDFRenderer implements FileRendererInterface
                 'questions' => $questions,
                 'courseId' => $courseId,
             ])
+
             ->generate()->stream();
 
         ob_start();
