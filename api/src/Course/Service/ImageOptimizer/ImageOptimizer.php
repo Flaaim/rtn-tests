@@ -8,6 +8,7 @@ use App\SharedDomain\Filesystem\FileSystemPathInterface;
 use Imagine\Image\Box;
 use Imagine\Image\ImagineInterface;
 
+/** @psalm-suppress UnusedClass */
 final readonly class ImageOptimizer implements ImageOptimizerInterface
 {
     private const int MAX_WIDTH = 200;
