@@ -2,18 +2,18 @@ FROM php:8.4-cli-alpine
 
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
-RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS linux-headers \
-    && pecl install xdebug \
-    && docker-php-ext-enable xdebug \
-    && apk del .build-deps
+RUN apk add --no-cache bash coreutils git unzip postgresql-client \
+    freetype-dev libjpeg-turbo-dev libpng-dev
 
-ADD https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
-
-RUN chmod +x /usr/local/bin/install-php-extensions && \
-    install-php-extensions amqp
-
-RUN apk add --no-cache bash coreutils git unzip postgresql-client
-RUN install-php-extensions intl pdo_pgsql opcache zip apcu
+RUN install-php-extensions \
+    https://github.com/xdebug/xdebug/archive/refs/tags/3.4.0.tar.gz \
+    https://github.com/krakjoe/apcu/archive/refs/tags/v5.1.24.tar.gz \
+    https://github.com/php-amqp/php-amqp/archive/refs/heads/master.tar.gz \
+    intl \
+    pdo_pgsql \
+    opcache \
+    zip \
+    gd
 
 RUN mv $PHP_INI_DIR/php.ini-development $PHP_INI_DIR/php.ini
 

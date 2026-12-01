@@ -10,7 +10,10 @@ WORKDIR /app
 
 COPY ./composer.json ./composer.lock ./
 
-RUN composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-scripts --ignore-platform-req=ext-intl --ignore-platform-req=ext-amqp \
+RUN composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-scripts \
+    --ignore-platform-req=ext-intl \
+    --ignore-platform-req=ext-amqp \
+    --ignore-platform-req=ext-gd \
      && rm -rf /root/.composer/cache
 
 COPY ./ ./
@@ -26,7 +29,7 @@ FROM php:8.4-cli-alpine
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN apk add --no-cache bash coreutils git unzip postgresql-client
-RUN install-php-extensions intl pdo_pgsql opcache zip apcu amqp
+RUN install-php-extensions intl pdo_pgsql opcache zip apcu amqp gd
 
 RUN mv $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
 

@@ -122,6 +122,9 @@ services:
 
     App\Infrastructure\Payment\PaymentGatewayInterface: '@App\Infrastructure\Payment\Yookassa\YookassaPaymentGateway'
 
+    Imagine\Image\ImagineInterface: '@Imagine\Gd\Imagine'
+    Imagine\Gd\Imagine: ~
+
 when@test:
     services:
         _defaults:

@@ -9,8 +9,10 @@ RUN addgroup -g 1000 app && adduser -u 1000 -G app -s /bin/sh -D app
 WORKDIR /app
 
 COPY ./composer.json ./composer.lock ./
-
-RUN composer install --no-dev --prefer-dist --no-progress --no-suggest --optimize-autoloader --no-scripts --ignore-platform-req=ext-intl --ignore-platform-req=ext-amqp \
+RUN composer install --no-dev --prefer-dist --no-progress --no-suggest --optimize-autoloader --no-scripts \
+    --ignore-platform-req=ext-intl \
+    --ignore-platform-req=ext-amqp \
+    --ignore-platform-req=ext-gd \
      && rm -rf /root/.composer/cache
 
 COPY ./ ./
@@ -26,7 +28,7 @@ FROM php:8.4-fpm-alpine
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN apk add --no-cache bash coreutils postgresql-client
-RUN install-php-extensions intl pdo_pgsql opcache zip apcu amqp
+RUN install-php-extensions intl pdo_pgsql opcache zip apcu amqp gd
 
 RUN mv $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
 COPY ./docker/common/php/conf.d /usr/local/etc/php/conf.d
