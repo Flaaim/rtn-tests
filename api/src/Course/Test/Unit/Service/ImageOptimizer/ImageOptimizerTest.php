@@ -36,7 +36,7 @@ final class ImageOptimizerTest extends TestCase
         );
         $image = '';
 
-        $optimizer->optimize($image,480, 360);
+        $optimizer->optimize($image, 480, 360);
     }
 
     public function testIsNotFile(): void
