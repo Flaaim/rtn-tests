@@ -30,7 +30,7 @@ doctrine:
             attempt_status: App\Testing\Entity\Attempt\StatusType
             attempt_answer_id: App\Testing\Entity\Attempt\AnswerIdType
 
-            category_id: App\Testing\Entity\Category\CategoryIdType
+            testing_category_id: App\Testing\Entity\Category\CategoryIdType
 
             profile_id: App\Profile\Entity\Profile\ProfileIdType
             profile_status: App\Profile\Entity\Profile\StatusType
@@ -44,6 +44,7 @@ doctrine:
             recipient_id: App\CourseAnswers\Entity\Recipient\RecipientIdType
             recipient_email: App\CourseAnswers\Entity\Recipient\EmailType
             product_payment_id: App\CourseAnswers\Entity\Payment\PaymentIdType
+            product_category_id: App\CourseAnswers\Entity\Category\CategoryIdType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
