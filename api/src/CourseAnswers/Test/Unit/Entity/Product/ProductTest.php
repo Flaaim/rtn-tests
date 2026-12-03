@@ -9,6 +9,7 @@ use App\CourseAnswers\Entity\Product\Product;
 use App\CourseAnswers\Entity\Product\ProductId;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
+use Ramsey\Uuid\Uuid;
 
 /**
  * @internal
@@ -26,6 +27,7 @@ final class ProductTest extends TestCase
             $amount = new Amount('100.00', 'RUB'),
             $filePath = 'test/file',
             $addedAt = new DateTimeImmutable('now'),
+            $categoryId = Uuid::uuid4()->toString(),
         );
 
         self::assertEquals($id, $product->getId());
@@ -35,6 +37,7 @@ final class ProductTest extends TestCase
         self::assertEquals($amount, $product->getAmount());
         self::assertEquals($filePath, $product->getFilePath());
         self::assertEquals($addedAt, $product->getAddedAt());
+        self::assertEquals($categoryId, $product->getCategoryId());
     }
 
     public function testEditProduct(): void
@@ -47,6 +50,7 @@ final class ProductTest extends TestCase
             new Amount('100.00', 'RUB'),
             'test/file',
             new DateTimeImmutable('now'),
+            Uuid::uuid4()->toString(),
         );
 
         $product->edit(

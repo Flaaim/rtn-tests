@@ -47,4 +47,9 @@ final readonly class ProductRepository
     {
         $this->em->remove($product);
     }
+
+    public function hasByCategoryId(string $categoryId): bool
+    {
+        return $this->repo->count(['categoryId' => $categoryId]) > 0;
+    }
 }

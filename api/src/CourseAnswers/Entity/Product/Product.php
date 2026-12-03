@@ -28,6 +28,8 @@ final class Product
         private string $filePath,
         #[ORM\Column(type: 'datetime_immutable')]
         private DateTimeImmutable $addedAt,
+        #[ORM\Column(type: 'string', nullable: true)]
+        private ?string $categoryId = null,
     ) {}
 
     public function getId(): ProductId
@@ -63,6 +65,11 @@ final class Product
     public function getCourseId(): string
     {
         return $this->courseId;
+    }
+
+    public function getCategoryId(): ?string
+    {
+        return $this->categoryId;
     }
 
     public function edit(

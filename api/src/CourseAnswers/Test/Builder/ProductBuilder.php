@@ -18,6 +18,7 @@ final class ProductBuilder
     private Amount $amount;
     private string $filePath;
     private DateTimeImmutable $addedAt;
+    private string $categoryId;
 
     public function __construct(
     ) {
@@ -28,6 +29,7 @@ final class ProductBuilder
         $this->amount = new Amount('450.00', 'RUB');
         $this->filePath = 'file/test.pdf';
         $this->addedAt = new DateTimeImmutable('now');
+        $this->categoryId = '0244638d-9185-44a3-b0d9-43a5b6e60551';
     }
 
     /** @psalm-suppress PossiblyUnusedMethod */
@@ -77,6 +79,13 @@ final class ProductBuilder
         $clone->filePath = $filePath;
         return $clone;
     }
+    /** @psalm-suppress PossiblyUnusedMethod */
+    public function withCategoryId(string $categoryId): self
+    {
+        $clone = clone $this;
+        $clone->categoryId = $categoryId;
+        return $clone;
+    }
 
     public function build(): Product
     {
@@ -87,7 +96,8 @@ final class ProductBuilder
             $this->courseId,
             $this->amount,
             $this->filePath,
-            $this->addedAt
+            $this->addedAt,
+            $this->categoryId
         );
     }
 }
