@@ -48,7 +48,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('GET', '/v1/admin/recipients');
+        $this->client->jsonRequest('GET', '/v1/admin/answers/recipients');
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -57,7 +57,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/recipients',
+            '/v1/admin/answers/recipients',
             [],
             $this->authHeaders($this->userToken)
         );
@@ -69,7 +69,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/recipients',
+            '/v1/admin/answers/recipients',
             [],
             $this->authHeaders($this->adminToken)
         );

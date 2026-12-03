@@ -60,7 +60,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('DELETE', '/v1/admin/recipients/' . RequestFixture::RECIPIENT_ID . '/remove');
+        $this->client->jsonRequest('DELETE', '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID . '/remove');
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -69,7 +69,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/recipients/' . RequestFixture::RECIPIENT_ID . '/remove',
+            '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID . '/remove',
             [],
             $this->authHeaders($this->userToken)
         );
@@ -83,7 +83,7 @@ final class RequestActionTest extends WebTestCase
         $transport = $this->client->getContainer()->get('messenger.transport.async_outbox');
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/recipients/' . RequestFixture::RECIPIENT_ID . '/remove',
+            '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID . '/remove',
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -103,7 +103,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/recipients/invalid/remove',
+            '/v1/admin/answers/recipients/invalid/remove',
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -123,7 +123,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/recipients/' . RequestFixture::RECIPIENT_NOT_FOUND_ID . '/remove',
+            '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_NOT_FOUND_ID . '/remove',
             [],
             $this->authHeaders($this->adminToken)
         );

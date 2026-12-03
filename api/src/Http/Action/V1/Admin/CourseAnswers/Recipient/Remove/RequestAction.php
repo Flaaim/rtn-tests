@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Recipient\GetOne;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Recipient\Remove;
 
-use App\CourseAnswers\Query\Recipient\GetOne\Query;
-use App\CourseAnswers\Query\Recipient\GetOne\QueryHandler;
+use App\CourseAnswers\Command\Recipient\Remove\Command;
+use App\CourseAnswers\Command\Recipient\Remove\Handler;
 use App\Infrastructure\Http\Validator\Validator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,19 +15,19 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final readonly class RequestAction
 {
     public function __construct(
-        private QueryHandler $queryHandler,
+        private Handler $queryHandler,
         private Validator $validator
     ) {}
 
-    #[Route('/v1/admin/recipients/{id}', name: 'admin.recipient.get.one', methods: ['GET'])]
+    #[Route('/v1/admin/answers/recipients/{id}/remove', name: 'admin.answers.recipient.get.remove', methods: ['DELETE'])]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(string $id): Response
     {
-        $query = new Query($id);
+        $query = new Command($id);
         $this->validator->validate($query);
 
-        $result = $this->queryHandler->handle($query);
+        $this->queryHandler->handle($query);
 
-        return new JsonResponse($result, Response::HTTP_OK);
+        return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }
 }

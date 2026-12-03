@@ -180,10 +180,10 @@ export const API = {
         limit: String(perPage),
       });
       if (search) params.set("search", search);
-      return BASE_URL + `/v1/admin/recipients?${params.toString()}`;
+      return BASE_URL + `/v1/admin/answers/recipients?${params.toString()}`;
     },
-    remove: (id: string) => BASE_URL + `/v1/admin/recipients/${id}/remove`,
-    get: (id: string) => BASE_URL + `/v1/admin/recipients/${id}`,
+    remove: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}/remove`,
+    get: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}`,
   },
   event: {
     getPaginated: (page: number, perPage: number, search?: string) => {

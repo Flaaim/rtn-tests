@@ -48,7 +48,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('GET', '/v1/admin/recipients/' . RequestFixture::RECIPIENT_ID);
+        $this->client->jsonRequest('GET', '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID);
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -57,7 +57,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/recipients/' . RequestFixture::RECIPIENT_ID,
+            '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID,
             [],
             $this->authHeaders($this->userToken)
         );
@@ -69,7 +69,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/recipients/invalid',
+            '/v1/admin/answers/recipients/invalid',
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -89,7 +89,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/recipients/' . RequestFixture::RECIPIENT_NOT_FOUND_ID,
+            '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_NOT_FOUND_ID,
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -107,7 +107,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/recipients/' . RequestFixture::RECIPIENT_ID,
+            '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID,
             [],
             $this->authHeaders($this->adminToken)
         );

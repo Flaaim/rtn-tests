@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Recipient\GetPaginated;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Recipient\GetPaginated;
 
 use App\CourseAnswers\Query\Recipient\GetPaginated\Query;
 use App\CourseAnswers\Query\Recipient\GetPaginated\QueryHandler;
@@ -20,7 +20,7 @@ final class RequestAction
         private readonly Validator $validator,
     ) {}
 
-    #[Route('/v1/admin/recipients', name: 'admin.recipient.get.paginated', methods: ['GET'])]
+    #[Route('/v1/admin/answers/recipients', name: 'admin.answers.recipient.get.paginated', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(Request $request): Response
     {
