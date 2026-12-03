@@ -402,7 +402,7 @@ export default function AddTestDialog({ categories = [] }: AddTestDialogProps) {
                                       isSelected ? "opacity-100" : "opacity-0"
                                     )}
                                   />
-                                  {course.name}
+                                  {course.cipher} {course.name}
                                 </CommandItem>
                               );
                             })}

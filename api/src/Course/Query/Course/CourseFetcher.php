@@ -122,7 +122,7 @@ final readonly class CourseFetcher implements CourseFetcherInterface
     {
         $qb = $this->connection->createQueryBuilder();
 
-        $result = $qb->select('c.course_id, c.name')
+        $result = $qb->select('c.course_id, c.name, c.cipher')
             ->from('courses', 'c')
             ->where($qb->expr()->in('c.status', ':statuses'))
             ->setParameter('statuses', ['created', 'completed'], ArrayParameterType::STRING)

@@ -70,6 +70,7 @@ export interface Answer {
 export interface CourseSelectOption {
   id: string;
   name: string;
+  cipher: string;
 }
 
 export interface CourseRenderPayload {
