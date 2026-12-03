@@ -79,6 +79,7 @@ final class ProductBuilder
         $clone->filePath = $filePath;
         return $clone;
     }
+
     /** @psalm-suppress PossiblyUnusedMethod */
     public function withCategoryId(string $categoryId): self
     {

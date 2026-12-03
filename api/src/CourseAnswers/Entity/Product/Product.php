@@ -90,4 +90,12 @@ final class Product
     {
         $this->amount = $amount;
     }
+
+    public function changeCategory(string $categoryId): void
+    {
+        if ($this->categoryId === $categoryId) {
+            return;
+        }
+        $this->categoryId = $categoryId;
+    }
 }
