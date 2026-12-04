@@ -1,5 +1,5 @@
 import { CategoryFull } from "@/interfaces/category.interface";
-import { fetchCategoryAction, fetchCategoryTreeAction } from "@/actions/category";
+import { fetchCategoryAction, fetchCategoryTreeAction } from "@/actions/testing/category";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import RenameCategoryDialog from "@/components/Admin/Testing/Category/RenameCategoryDialog";

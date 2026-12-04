@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Loader2, Trash } from "lucide-react";
 import { toast } from "sonner";
-import { removeTestAction } from "@/actions/test";
+import { removeTestAction } from "@/actions/testing/test";
 
 interface RemoveTestDialogProps {
   id: string;

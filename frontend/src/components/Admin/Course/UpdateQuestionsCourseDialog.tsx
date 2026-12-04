@@ -19,7 +19,7 @@ import { Upload } from "lucide-react";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { updateQuestionsCourseAction } from "@/actions/course";
+import { updateQuestionsCourseAction } from "@/actions/testing/course";
 
 const AnswerSchema = z.object({
   id: z.string().uuid().or(z.string()),

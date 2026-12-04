@@ -18,7 +18,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { updateSettingsTestAction } from "@/actions/test";
+import { updateSettingsTestAction } from "@/actions/testing/test";
 import { toast } from "sonner";
 import { Settings as SettingsInterface } from "@/interfaces/test.interface";
 

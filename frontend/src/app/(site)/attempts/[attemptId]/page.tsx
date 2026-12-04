@@ -1,4 +1,4 @@
-import { fetchAttemptAction } from "@/actions/attempt";
+import { fetchAttemptAction } from "@/actions/testing/attempt";
 import { AttemptInterface } from "@/interfaces/attempt.interface";
 import TestRunnerClient from "@/components/Testing/Attempt/TestRunnerClient";
 import { notFound, redirect } from "next/navigation";

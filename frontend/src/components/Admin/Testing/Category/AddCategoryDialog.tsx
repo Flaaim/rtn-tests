@@ -21,7 +21,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Textarea } from "@/components/ui/textarea";
-import { addCategoryAction } from "@/actions/category";
+import { addCategoryAction } from "@/actions/testing/category";
 
 const schema = z.object({
   name: z.string().min(1).max(255),

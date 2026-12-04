@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
 import { Button } from "@/components/ui/button";
-import { finishAttemptAction, submitAnswerAction } from "@/actions/attempt";
+import { finishAttemptAction, submitAnswerAction } from "@/actions/testing/attempt";
 import { SingleChoiceQuestion } from "@/components/Testing/Attempt/SingleChoiceQuestion";
 import { MultipleChoiceQuestion } from "@/components/Testing/Attempt/MultipleChoiceQuestion";
 import { SequenceQuestion } from "@/components/Testing/Attempt/SequenceQuestion";

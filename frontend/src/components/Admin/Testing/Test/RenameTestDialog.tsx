@@ -3,7 +3,7 @@
 import { z } from "zod";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { renameTestAction } from "@/actions/test";
+import { renameTestAction } from "@/actions/testing/test";
 import { toast } from "sonner";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

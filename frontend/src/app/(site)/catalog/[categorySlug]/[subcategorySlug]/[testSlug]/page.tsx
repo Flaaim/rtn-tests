@@ -8,9 +8,9 @@ import {
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import Link from "next/link";
-import { fetchPublicCategoryTreeAction } from "@/actions/category";
+import { fetchPublicCategoryTreeAction } from "@/actions/testing/category";
 import { notFound } from "next/navigation";
-import { fetchPublicTestBySlugAction } from "@/actions/test";
+import { fetchPublicTestBySlugAction } from "@/actions/testing/test";
 import { ProductDTO, TestPublicDTO } from "@/interfaces/test.interface";
 import PublicTicketButton from "@/components/Testing/Test/PublicTicketButton";
 import { checkIsAuthenticated } from "@/actions/auth";

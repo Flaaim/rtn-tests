@@ -1,5 +1,5 @@
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
-import { fetchTestsPaginatedAction } from "@/actions/test";
+import { fetchTestsPaginatedAction } from "@/actions/testing/test";
 import { AlertCircle } from "lucide-react";
 import {
   Table,
@@ -15,7 +15,7 @@ import { TestItem } from "@/interfaces/test.interface";
 import AddTestDialog from "@/components/Admin/Testing/Test/AddTestDialog";
 import TestStatusControl from "@/components/Admin/Domain/Test/TestStatusControl";
 import RemoveTestDialog from "@/components/Admin/Testing/Test/RemoveTestDialog";
-import { fetchCategoryTreeAction } from "@/actions/category";
+import { fetchCategoryTreeAction } from "@/actions/testing/category";
 import TestSearch from "@/components/Admin/Testing/Test/TestSearch";
 
 interface AdminTestsPageProps {

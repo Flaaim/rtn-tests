@@ -19,7 +19,7 @@ import {
 import { Pencil } from "lucide-react";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { renameCategoryAction } from "@/actions/category";
+import { renameCategoryAction } from "@/actions/testing/category";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Имя обязательно для заполнения"),

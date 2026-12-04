@@ -19,7 +19,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { renameCourseAction } from "@/actions/course";
+import { renameCourseAction } from "@/actions/testing/course";
 
 const schema = z.object({
   name: z.string(),

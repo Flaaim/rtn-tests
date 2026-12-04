@@ -1,7 +1,7 @@
 "use client";
 
 import { CategoryDTO } from "@/interfaces/category.interface";
-import { moveCategoryAction } from "@/actions/category";
+import { moveCategoryAction } from "@/actions/testing/category";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

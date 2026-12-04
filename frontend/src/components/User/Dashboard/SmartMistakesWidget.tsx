@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { CompetencyMatrix } from "@/interfaces/test.interface";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { fetchCompetencyMatrix } from "@/actions/test";
+import { fetchCompetencyMatrix } from "@/actions/testing/test";
 import { AlertTriangle, BrainCircuit, CheckCircle2, HelpCircle, Loader2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { launchMistakesAttemptAction } from "@/actions/attempt";
+import { launchMistakesAttemptAction } from "@/actions/testing/attempt";
 import { Button } from "@/components/ui/button";
 
 export default function SmartMistakesWidget() {

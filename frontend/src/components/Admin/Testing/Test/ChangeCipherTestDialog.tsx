@@ -19,7 +19,7 @@ import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { changeCipherTestAction } from "@/actions/test";
+import { changeCipherTestAction } from "@/actions/testing/test";
 
 const schema = z.object({
   cipher: z.string(),

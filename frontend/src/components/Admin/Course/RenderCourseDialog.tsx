@@ -18,7 +18,7 @@ import {
 import { Save } from "lucide-react";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { renderCourseAction } from "@/actions/course";
+import { renderCourseAction } from "@/actions/testing/course";
 import { toast } from "sonner";
 
 const schema = z.object({

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { CourseSelectOption } from "@/interfaces/course.interface";
-import { fetchCoursesToSelectAction } from "@/actions/course";
+import { fetchCoursesToSelectAction } from "@/actions/testing/course";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Controller, useForm } from "react-hook-form";
@@ -29,7 +29,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { updateTestAction } from "@/actions/test";
+import { updateTestAction } from "@/actions/testing/test";
 
 const schema = z.object({
   courseIds: z

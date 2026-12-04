@@ -1,6 +1,6 @@
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { TestFull, Ticket } from "@/interfaces/test.interface";
-import { fetchTestAction } from "@/actions/test";
+import { fetchTestAction } from "@/actions/testing/test";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import TestStatusBadge from "@/components/Admin/Domain/Test/TestStatusBadge";
 import { ChangeCipherTestDialog } from "@/components/Admin/Testing/Test/ChangeCipherTestDialog";
@@ -25,11 +25,11 @@ import { PUBLIC_ASSETS_URL } from "@/app/api";
 import UpdateSettingsTestDialog from "@/components/Admin/Testing/Test/UpdateSettingsTestDialog";
 import UpdateTestDialog from "@/components/Admin/Testing/Test/UpdateTestDialog";
 import { ShowDetailQuestionDialog } from "@/components/Admin/Testing/Test/ShowDetailQuestionDialog";
-import { fetchCourseQuestionsByIdsAction } from "@/actions/course";
+import { fetchCourseQuestionsByIdsAction } from "@/actions/testing/course";
 import { Question } from "@/interfaces/task.interface";
 import AttemptBasedOnTicket from "@/components/Admin/Testing/Test/AttemptBasedOnTicket";
 import ChangeCategoryTestDialog from "@/components/Admin/Testing/Test/ChangeCategoryTestDialog";
-import { fetchCategoryTreeAction } from "@/actions/category";
+import { fetchCategoryTreeAction } from "@/actions/testing/category";
 
 interface TestOverviewPageProps {
   params: Promise<{ testId: string }>;

@@ -19,7 +19,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { fetchCoursesToSelectAction } from "@/actions/course";
+import { fetchCoursesToSelectAction } from "@/actions/testing/course";
 import { CourseSelectOption } from "@/interfaces/course.interface";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { addTestAction } from "@/actions/test";
+import { addTestAction } from "@/actions/testing/test";
 import { CategoryDTO } from "@/interfaces/category.interface";
 
 const schema = z

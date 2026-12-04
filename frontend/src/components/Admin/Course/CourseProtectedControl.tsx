@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
-import { updateProtectedAction } from "@/actions/course";
+import { updateProtectedAction } from "@/actions/testing/course";
 import { Label } from "@/components/ui/label";
 import { Loader2, ShieldCheck, ShieldOff } from "lucide-react";
 

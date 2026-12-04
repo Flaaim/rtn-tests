@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { addCourseAction } from "@/actions/course";
+import { addCourseAction } from "@/actions/testing/course";
 import { toast } from "sonner";
 import {
   Dialog,

@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Loader2, Trash } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { removeCategoryAction } from "@/actions/category";
+import { removeCategoryAction } from "@/actions/testing/category";
 
 interface RemoveCategoryDialogProps {
   id: string;

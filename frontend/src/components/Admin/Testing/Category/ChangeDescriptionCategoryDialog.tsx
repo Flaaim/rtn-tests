@@ -18,7 +18,7 @@ import {
 import { Pencil } from "lucide-react";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { changeDescriptionCategoryAction } from "@/actions/category";
+import { changeDescriptionCategoryAction } from "@/actions/testing/category";
 import { z } from "zod";
 
 const schema = z.object({

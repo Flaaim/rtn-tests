@@ -1,4 +1,4 @@
-import { fetchPublicCategoryTreeAction } from "@/actions/category";
+import { fetchPublicCategoryTreeAction } from "@/actions/testing/category";
 import { CategoryDTO } from "@/interfaces/category.interface";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";

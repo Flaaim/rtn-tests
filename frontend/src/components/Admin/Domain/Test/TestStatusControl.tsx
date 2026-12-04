@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
-import { updateStatusAction } from "@/actions/test";
+import { updateStatusAction } from "@/actions/testing/test";
 import { TableCell } from "@/components/ui/table";
 import TestStatusBadge from "@/components/Admin/Domain/Test/TestStatusBadge";
 

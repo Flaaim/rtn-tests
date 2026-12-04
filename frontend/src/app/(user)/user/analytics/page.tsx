@@ -1,4 +1,4 @@
-import { fetchPopularTests } from "@/actions/test";
+import { fetchPopularTests } from "@/actions/testing/test";
 import UserBreadcrumbs from "@/components/User/UserBreadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp } from "lucide-react";

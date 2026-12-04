@@ -1,5 +1,5 @@
-import { fetchPublicCategoryTreeAction } from "@/actions/category";
-import { fetchPublicTestsByCategoryAction } from "@/actions/test";
+import { fetchPublicCategoryTreeAction } from "@/actions/testing/category";
+import { fetchPublicTestsByCategoryAction } from "@/actions/testing/test";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";

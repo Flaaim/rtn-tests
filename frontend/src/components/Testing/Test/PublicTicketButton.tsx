@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { launchAttemptAction } from "@/actions/attempt";
+import { launchAttemptAction } from "@/actions/testing/attempt";
 import { Loader2, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";

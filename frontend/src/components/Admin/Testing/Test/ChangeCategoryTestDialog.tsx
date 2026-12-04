@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { changeCategoryTestAction } from "@/actions/test";
+import { changeCategoryTestAction } from "@/actions/testing/test";
 
 const schema = z.object({
   categoryId: z.string().uuid("Некорректный формат UUID"),

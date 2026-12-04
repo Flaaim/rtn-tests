@@ -1,4 +1,4 @@
-import { fetchAttemptResultAction } from "@/actions/attempt";
+import { fetchAttemptResultAction } from "@/actions/testing/attempt";
 import { AttemptResultData } from "@/interfaces/attempt.interface";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResultQuestionCard } from "@/components/Testing/Attempt/ResultQuestionCard";

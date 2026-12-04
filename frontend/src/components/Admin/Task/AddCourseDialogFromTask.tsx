@@ -19,7 +19,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { addCourseAction } from "@/actions/course";
+import { addCourseAction } from "@/actions/testing/course";
 
 const schema = z.object({
   name: z.string(),

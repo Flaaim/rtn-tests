@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
-import { fetchPublicCategoryTreeAction } from "@/actions/category";
-import { fetchPublicTestsByCategoryAction } from "@/actions/test";
+import { fetchPublicCategoryTreeAction } from "@/actions/testing/category";
+import { fetchPublicTestsByCategoryAction } from "@/actions/testing/test";
 import { fetchQuestionIdsForSitemapAction } from "@/actions/question";
 
 export const revalidate = 86400; // Обновляем раз в сутки
