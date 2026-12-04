@@ -1,4 +1,4 @@
-import { fetchTaskAction } from "@/actions/task";
+import { fetchTaskAction } from "@/actions/parser/task";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import TaskForm from "@/components/Admin/Task/TaskForm";
 

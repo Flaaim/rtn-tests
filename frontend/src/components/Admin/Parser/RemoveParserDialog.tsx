@@ -17,7 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
-import { removeParserAction } from "@/actions/parser";
+import { removeParserAction } from "@/actions/parser/parser";
 
 interface RemoveParserDialogProps {
   id: string;

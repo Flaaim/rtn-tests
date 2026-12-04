@@ -20,7 +20,7 @@ import { z } from "zod";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { addParserAction } from "@/actions/parser";
+import { addParserAction } from "@/actions/parser/parser";
 
 const schema = z.object({
   host: z.string().url({ message: "Invalid URL provided" }),

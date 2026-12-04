@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { launchParserAction } from "@/actions/parser";
+import { launchParserAction } from "@/actions/parser/parser";
 
 const schema = z.object({
   branchId: z.string(),

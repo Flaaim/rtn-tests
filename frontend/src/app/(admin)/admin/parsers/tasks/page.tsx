@@ -1,6 +1,6 @@
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { AlertCircle } from "lucide-react";
-import { fetchTasksAction } from "@/actions/task";
+import { fetchTasksAction } from "@/actions/parser/task";
 import { TasksTable } from "@/components/Admin/Task/TasksTable";
 
 export default async function AdminTasksPage() {

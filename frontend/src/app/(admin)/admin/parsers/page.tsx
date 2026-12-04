@@ -1,6 +1,6 @@
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import AddParserDialog from "@/components/Admin/Parser/AddParserDialog";
-import { fetchParsersAction } from "@/actions/parser";
+import { fetchParsersAction } from "@/actions/parser/parser";
 import { AlertCircle } from "lucide-react";
 import {
   Table,

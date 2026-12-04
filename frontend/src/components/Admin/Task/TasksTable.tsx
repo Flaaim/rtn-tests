@@ -17,7 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { FileCode, Trash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { deleteTasksAction } from "@/actions/task";
+import { deleteTasksAction } from "@/actions/parser/task";
 
 interface TasksTableProps {
   tasks: TaskShort[];

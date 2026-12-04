@@ -1,4 +1,4 @@
-import { fetchParserAction } from "@/actions/parser";
+import { fetchParserAction } from "@/actions/parser/parser";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import LaunchParserForm from "@/components/Admin/Parser/LaunchParserForm";
 
