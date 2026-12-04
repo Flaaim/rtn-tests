@@ -1,4 +1,4 @@
-import { fetchProductAction } from "@/actions/product";
+import { fetchProductAction } from "@/actions/course-answers/product";
 import { ProductFull } from "@/interfaces/product.interface";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";

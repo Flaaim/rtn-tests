@@ -1,4 +1,4 @@
-import { fetchRecipientsPagination } from "@/actions/recipient";
+import { fetchRecipientsPagination } from "@/actions/course-answers/recipient";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { AlertCircle } from "lucide-react";
 import { ListRecipientsDTO, RecipientDTO } from "@/interfaces/recipient.interface";

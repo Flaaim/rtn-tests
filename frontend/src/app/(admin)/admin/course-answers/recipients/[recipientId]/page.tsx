@@ -1,4 +1,4 @@
-import { fetchRecipientAction } from "@/actions/recipient";
+import { fetchRecipientAction } from "@/actions/course-answers/recipient";
 import { RecipientFull } from "@/interfaces/recipient.interface";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

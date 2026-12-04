@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Loader2, Trash } from "lucide-react";
-import { removeProductAction } from "@/actions/product";
+import { removeProductAction } from "@/actions/course-answers/product";
 
 interface RemoveProductDialogProps {
   id: string;

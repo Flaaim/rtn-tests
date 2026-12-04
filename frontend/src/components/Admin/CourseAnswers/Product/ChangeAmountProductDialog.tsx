@@ -19,7 +19,7 @@ import {
 import { Pencil } from "lucide-react";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { changeAmountProductAction } from "@/actions/product";
+import { changeAmountProductAction } from "@/actions/course-answers/product";
 
 const schema = z.object({
   amount: z.string().regex(/^\d+\.\d{2}$/, {

@@ -1,7 +1,7 @@
 "use client";
 
 import { z } from "zod";
-import { createPaymentProductAction } from "@/actions/product";
+import { createPaymentProductAction } from "@/actions/course-answers/product";
 import { toast } from "sonner";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

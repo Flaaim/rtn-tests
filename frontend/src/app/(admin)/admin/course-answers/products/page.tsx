@@ -1,4 +1,4 @@
-import { fetchProductsPaginationAction } from "@/actions/product";
+import { fetchProductsPaginationAction } from "@/actions/course-answers/product";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { AlertCircle } from "lucide-react";
 import {

@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Loader2, Trash } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { removeRecipientAction } from "@/actions/recipient";
+import { removeRecipientAction } from "@/actions/course-answers/recipient";
 
 interface RemoveRecipientDialogProps {
   id: string;

@@ -17,7 +17,7 @@ import { Mail } from "lucide-react";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
-import { sendProductAction } from "@/actions/product";
+import { sendProductAction } from "@/actions/course-answers/product";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 

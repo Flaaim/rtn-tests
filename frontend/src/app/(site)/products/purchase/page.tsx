@@ -1,6 +1,6 @@
 import { AlertCircle, ReceiptText, RefreshCcw } from "lucide-react";
 import { z } from "zod";
-import { fetchProductPaymentResult } from "@/actions/product";
+import { fetchProductPaymentResult } from "@/actions/course-answers/product";
 import {
   Card,
   CardContent,
