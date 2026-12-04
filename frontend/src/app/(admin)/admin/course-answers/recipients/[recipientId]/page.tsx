@@ -17,7 +17,10 @@ export default async function RecipientOverviewPage({ params }: RecipientOvervie
   }
   const recipient: RecipientFull = result.data;
   const { product } = recipient;
-  const items = [{ title: "Получатели", href: "/admin/recipients" }, { title: recipient.email }];
+  const items = [
+    { title: "Получатели", href: "/admin/course-answers/recipients" },
+    { title: recipient.email },
+  ];
 
   const formatDateTime = (date?: string | Date | null): string => {
     if (!date) return "—";
@@ -84,7 +87,7 @@ export default async function RecipientOverviewPage({ params }: RecipientOvervie
                 <dt className="text-sm font-medium text-muted-foreground">Название</dt>
                 <dd className="mt-1 text-sm font-medium">
                   <Link
-                    href={`/admin/products/${product.productId}`}
+                    href={`/admin/course-answers/products/${product.productId}`}
                     className="hover:underline text-primary"
                   >
                     {product.name}

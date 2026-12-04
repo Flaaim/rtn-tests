@@ -1,7 +1,6 @@
-import { fetchRecipientsPagination } from "@/actions/recipient";
+import { fetchProductsPaginationAction } from "@/actions/product";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { AlertCircle } from "lucide-react";
-import { ListRecipientsDTO, RecipientDTO } from "@/interfaces/recipient.interface";
 import {
   Table,
   TableBody,
@@ -11,31 +10,32 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Link from "next/link";
-import RecipientStatusBadge from "@/components/Admin/Domain/Recipient/RecipientStatusBadge";
-import RemoveRecipientDialog from "@/components/Admin/CourseAnswers/Recipient/RemoveRecipientDialog";
+import Pagination from "@/components/Pagination/Pagination";
+import { ProductDTO } from "@/interfaces/product.interface";
+import RemoveProductDialog from "@/components/Admin/CourseAnswers/Product/RemoveProductDialog";
 
-interface AdminRecipientsPageProps {
+interface AdminProductsPageProps {
   searchParams: Promise<{ page?: string; perPage?: string }>;
 }
 
-export default async function AdminRecipientsPage({ searchParams }: AdminRecipientsPageProps) {
+export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   const currentPage = Number((await searchParams).page) || 1;
   const perPage = Number((await searchParams).perPage) || 15;
-  const result = await fetchRecipientsPagination(currentPage, perPage);
+  const result = await fetchProductsPaginationAction(currentPage, perPage);
 
   if (!result.ok || !result.data) {
     return (
       <div className="space-y-6">
-        <AdminBreadcrumbs items={[{ title: "Получатели" }]} />
+        <AdminBreadcrumbs items={[{ title: "Продукты" }]} />
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Получатели</h1>
+          <h1 className="text-3xl font-bold">Продукты</h1>
         </div>
         <div className="mx-auto max-w-4xl p-4 md:p-8">
           <div className="flex min-h-[40vh] flex-col items-center justify-center space-y-4 text-center">
             <div className="flex size-16 items-center justify-center rounded-full bg-destructive/10 text-destructive">
               <AlertCircle className="size-8" />
             </div>
-            <h2 className="text-xl font-semibold">Не удалось загрузить получателей</h2>
+            <h2 className="text-xl font-semibold">Не удалось загрузить продукты</h2>
             <p className="text-sm text-muted-foreground">
               {result.error ?? "Произошла непредвиденная ошибка"}
             </p>
@@ -45,56 +45,61 @@ export default async function AdminRecipientsPage({ searchParams }: AdminRecipie
     );
   }
 
-  const paginatedRecipients: ListRecipientsDTO = result.data;
-  const recipients = paginatedRecipients.items;
+  const paginatedProducts = result.data;
+  const products = result.data.items;
 
   return (
     <div className="space-y-6">
-      <AdminBreadcrumbs items={[{ title: "Получатели" }]} />
+      <AdminBreadcrumbs items={[{ title: "Продукты" }]} />
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Получатели</h1>
+        <h1 className="text-3xl font-bold">Продукты</h1>
       </div>
       <div className="rounded-md border bg-white">
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Id</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Статус</TableHead>
-              <TableHead>Дата</TableHead>
-              <TableHead>Ошибки</TableHead>
+              <TableHead>Название</TableHead>
+              <TableHead>Шифр</TableHead>
+              <TableHead>Стоимость</TableHead>
+              <TableHead>Дата добавления</TableHead>
               <TableHead>Быстрые действия</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {recipients.map((recipient: RecipientDTO) => (
-              <TableRow key={recipient.recipientId}>
+            {products.map((product: ProductDTO) => (
+              <TableRow key={product.productId}>
                 <TableCell className="font-medium">
                   <Link
-                    href={`/admin/recipients/${recipient.recipientId}`}
+                    href={`/admin/course-answers/products/${product.productId}`}
                     className="hover:underline"
                   >
-                    {recipient.recipientId}
+                    {product.productId}
                   </Link>
                 </TableCell>
-                <TableCell className="font-medium">{recipient.email}</TableCell>
-                <TableCell className="font-medium">
-                  <RecipientStatusBadge status={recipient.status} />
-                </TableCell>
-                <TableCell className="font-medium">
-                  {new Date(recipient.createdAt).toLocaleDateString("ru-RU")}
-                </TableCell>
                 <TableCell className="font-medium min-w-0 max-w-[250px] truncate">
-                  {recipient.failedReason}
+                  {product.name}
+                </TableCell>
+                <TableCell className="font-medium">{product.cipher}</TableCell>
+                <TableCell className="font-medium">
+                  {product.amount} {product.currency}
                 </TableCell>
                 <TableCell className="font-medium">
-                  <RemoveRecipientDialog id={recipient.recipientId} />
+                  {new Date(product.addedAt).toLocaleDateString("ru-RU")}
+                </TableCell>
+                <TableCell>
+                  <RemoveProductDialog id={product.productId} />
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </div>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={paginatedProducts.totalPages}
+        baseUrl="/admin/course-answers/products"
+      />
     </div>
   );
 }

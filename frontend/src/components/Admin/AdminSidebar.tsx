@@ -5,7 +5,7 @@ import {
   Brackets,
   ChartBarStacked,
   ChevronRight,
-  CreditCard,
+  CreditCard, FileQuestionMark,
   FileText,
   GraduationCap,
   LayoutDashboard,
@@ -63,8 +63,16 @@ const items = [
     ],
   },
   { title: "Подписки", url: "/admin/subscriptions", icon: CreditCard },
-  { title: "Ответы", url: "/admin/products", icon: Package },
-  { title: "Получатели", url: "/admin/recipients", icon: Mails },
+  {
+    title: "Ответы на вопросы",
+    url: "/admin/course-answers",
+    icon: FileQuestionMark,
+    isActive: true,
+    subItems: [
+      { title: "Ответы", url: "/admin/course-answers/products", icon: Package },
+      { title: "Получатели", url: "/admin/course-answers/recipients", icon: Mails },
+    ],
+  },
   { title: "События", url: "/admin/events", icon: SquareChartGantt },
 ];
 

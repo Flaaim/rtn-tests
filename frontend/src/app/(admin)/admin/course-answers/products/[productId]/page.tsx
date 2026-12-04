@@ -20,7 +20,10 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
 
   const product: ProductFull = result.data;
 
-  const items = [{ title: "Продукты", href: "/admin/products" }, { title: product.cipher }];
+  const items = [
+    { title: "Продукты", href: "/admin/course-answers/products" },
+    { title: product.cipher },
+  ];
 
   const formattedDate = new Date(product.addedAt).toLocaleString("ru-RU", {
     day: "2-digit",
