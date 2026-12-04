@@ -20,7 +20,7 @@ final readonly class TestFetcher implements TestFetcherInterface
      * @return array{items: list<array<string, mixed>>, totalCount: int}
      * @throws Exception
      */
-    public function getPaginated(int $page = 1, int $limit = 15, ?string $search = null): array
+    public function getPaginated(Filter $filter = new Filter(), int $page = 1, int $limit = 15): array
     {
         $page = max(1, $page);
         $limit = min(max(1, $limit), 100);
@@ -31,14 +31,17 @@ final readonly class TestFetcher implements TestFetcherInterface
         $qb->select('t.id, t.status, t.name, t.created_at, t.cipher')
             ->from('tests', 't');
 
-        $normalizedSearch = null !== $search ? trim($search) : '';
+        if (null !== $filter->categoryId) {
+            $qb->andWhere('t.category_id = :categoryId')
+                ->setParameter('categoryId', $filter->categoryId);
+        }
 
-        if (null !== $search && '' !== trim($search)) {
+        if (null !== $filter->search) {
             $qb->andWhere($qb->expr()->or(
                 $qb->expr()->like('t.name', ':search'),
                 $qb->expr()->like('t.cipher', ':search')
             ))
-                ->setParameter('search', '%' . $normalizedSearch . '%');
+                ->setParameter('search', '%' . $filter->search . '%');
         }
 
         $countQb = clone $qb;

@@ -14,5 +14,6 @@ final class Query
         #[Assert\GreaterThan(0)]
         public readonly int $limit = 15,
         public readonly ?string $search = null,
+        public readonly ?string $categoryId = null,
     ) {}
 }
