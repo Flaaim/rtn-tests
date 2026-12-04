@@ -85,7 +85,7 @@ export default async function CourseOverviewPage({ params }: CategoryOverviewPag
             <div className="space-y-4">
               {category.children.map((cat: CategoryFull) => (
                 <p key={cat.id} className="text-muted-foreground font-medium">
-                  <Link href={`/admin/categories/${cat.id}`}> {cat.name}</Link>
+                  <Link href={`/admin/testing/categories/${cat.id}`}> {cat.name}</Link>
                 </p>
               ))}
             </div>

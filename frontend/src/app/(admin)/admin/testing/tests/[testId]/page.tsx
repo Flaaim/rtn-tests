@@ -3,8 +3,8 @@ import { TestFull, Ticket } from "@/interfaces/test.interface";
 import { fetchTestAction } from "@/actions/test";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import TestStatusBadge from "@/components/Admin/Domain/Test/TestStatusBadge";
-import { ChangeCipherTestDialog } from "@/components/Admin/Test/ChangeCipherTestDialog";
-import RenameTestDialog from "@/components/Admin/Test/RenameTestDialog";
+import { ChangeCipherTestDialog } from "@/components/Admin/Testing/Test/ChangeCipherTestDialog";
+import RenameTestDialog from "@/components/Admin/Testing/Test/RenameTestDialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -22,13 +22,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
-import UpdateSettingsTestDialog from "@/components/Admin/Test/UpdateSettingsTestDialog";
-import UpdateTestDialog from "@/components/Admin/Test/UpdateTestDialog";
-import { ShowDetailQuestionDialog } from "@/components/Admin/Test/ShowDetailQuestionDialog";
+import UpdateSettingsTestDialog from "@/components/Admin/Testing/Test/UpdateSettingsTestDialog";
+import UpdateTestDialog from "@/components/Admin/Testing/Test/UpdateTestDialog";
+import { ShowDetailQuestionDialog } from "@/components/Admin/Testing/Test/ShowDetailQuestionDialog";
 import { fetchCourseQuestionsByIdsAction } from "@/actions/course";
 import { Question } from "@/interfaces/task.interface";
-import AttemptBasedOnTicket from "@/components/Admin/Test/AttemptBasedOnTicket";
-import ChangeCategoryTestDialog from "@/components/Admin/Test/ChangeCategoryTestDialog";
+import AttemptBasedOnTicket from "@/components/Admin/Testing/Test/AttemptBasedOnTicket";
+import ChangeCategoryTestDialog from "@/components/Admin/Testing/Test/ChangeCategoryTestDialog";
 import { fetchCategoryTreeAction } from "@/actions/category";
 
 interface TestOverviewPageProps {
@@ -61,7 +61,7 @@ export default async function TestOverviewPage({ params }: TestOverviewPageProps
 
   const currentCategory: { id: string; name: string } = test.category;
 
-  const items = [{ title: "Тесты", href: "/admin/tests" }, { title: test.name }];
+  const items = [{ title: "Тесты", href: "/admin/testing/tests" }, { title: test.name }];
 
   const formattedDate = new Date(test.createdAt).toLocaleString("ru-RU", {
     day: "2-digit",

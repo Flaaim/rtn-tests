@@ -57,9 +57,9 @@ const items = [
     icon: BookOpenCheck,
     isActive: true,
     subItems: [
-      { title: "Курсы", url: "/admin/courses", icon: GraduationCap },
-      { title: "Тесты", url: "/admin/tests", icon: NotepadText },
-      { title: "Категории", url: "/admin/categories", icon: ChartBarStacked },
+      { title: "Курсы", url: "/admin/testing/courses", icon: GraduationCap },
+      { title: "Тесты", url: "/admin/testing/tests", icon: NotepadText },
+      { title: "Категории", url: "/admin/testing/categories", icon: ChartBarStacked },
     ],
   },
   { title: "Подписки", url: "/admin/subscriptions", icon: CreditCard },

@@ -34,7 +34,7 @@ export default async function CourseOverviewPage({
   }
 
   const course: CourseFull = result.data;
-  const items = [{ title: "Курсы", href: "/admin/courses" }, { title: course.name }];
+  const items = [{ title: "Курсы", href: "/admin/testing/courses" }, { title: course.name }];
   const product: ProductDTO | null = course.product;
   const pdfUrl = product
     ? `${PUBLIC_ASSETS_URL}${process.env.NEXT_PUBLIC_COURSE_ANSWERS}${product.filePath}`
