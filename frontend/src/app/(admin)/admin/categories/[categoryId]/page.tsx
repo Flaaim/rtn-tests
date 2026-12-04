@@ -2,12 +2,12 @@ import { CategoryFull } from "@/interfaces/category.interface";
 import { fetchCategoryAction, fetchCategoryTreeAction } from "@/actions/category";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import RenameCategoryDialog from "@/components/Admin/Category/RenameCategoryDialog";
-import MoveCategoryDialog from "@/components/Admin/Category/MoveCategoryDialog";
+import RenameCategoryDialog from "@/components/Admin/Testing/Category/RenameCategoryDialog";
+import MoveCategoryDialog from "@/components/Admin/Testing/Category/MoveCategoryDialog";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import RemoveCategoryDialog from "@/components/Admin/Category/RemoveCategoryDialog";
-import ChangeDescriptionCategoryDialog from "@/components/Admin/Category/ChangeDescriptionCategoryDialog";
+import RemoveCategoryDialog from "@/components/Admin/Testing/Category/RemoveCategoryDialog";
+import ChangeDescriptionCategoryDialog from "@/components/Admin/Testing/Category/ChangeDescriptionCategoryDialog";
 
 interface CategoryOverviewPageProps {
   params: Promise<{ categoryId: string }>;

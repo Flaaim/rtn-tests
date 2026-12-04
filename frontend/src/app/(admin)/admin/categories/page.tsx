@@ -1,7 +1,7 @@
 import { fetchCategoryTreeAction } from "@/actions/category";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { AlertCircle, CornerDownRight, Folder } from "lucide-react";
-import AddCategoryDialog from "@/components/Admin/Category/AddCategoryDialog";
+import AddCategoryDialog from "@/components/Admin/Testing/Category/AddCategoryDialog";
 import { CategoryDTO } from "@/interfaces/category.interface";
 import Link from "next/link";
 
