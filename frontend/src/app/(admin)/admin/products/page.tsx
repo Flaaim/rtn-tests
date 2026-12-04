@@ -12,7 +12,7 @@ import {
 import Link from "next/link";
 import Pagination from "@/components/Pagination/Pagination";
 import { ProductDTO } from "@/interfaces/product.interface";
-import RemoveProductDialog from "@/components/Admin/Product/RemoveProductDialog";
+import RemoveProductDialog from "@/components/Admin/CourseAnswers/Product/RemoveProductDialog";
 
 interface AdminProductsPageProps {
   searchParams: Promise<{ page?: string; perPage?: string }>;

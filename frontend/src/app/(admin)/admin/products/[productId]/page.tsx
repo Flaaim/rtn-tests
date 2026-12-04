@@ -4,8 +4,8 @@ import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
-import ChangeAmountProductDialog from "@/components/Admin/Product/ChangeAmountProductDialog";
-import SendProductDialog from "@/components/Admin/Product/SendProductDialog";
+import ChangeAmountProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeAmountProductDialog";
+import SendProductDialog from "@/components/Admin/CourseAnswers/Product/SendProductDialog";
 
 interface ProductOverviewPageProps {
   params: Promise<{ productId: string }>;
