@@ -68,11 +68,13 @@ services:
     App\Testing\Fixture\:
         resource: '../src/Testing/Fixture/'
         tags: [ 'doctrine.fixture.orm' ]
-
-
     App\Subscription\Fixture\:
         resource: '../src/Subscription/Fixture/'
         tags: [ 'doctrine.fixture.orm' ]
+    App\CourseAnswers\Fixture\:
+        resource: '../src/CourseAnswers/Fixture/'
+        tags: [ 'doctrine.fixture.orm' ]
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
     App\Frontend\:
