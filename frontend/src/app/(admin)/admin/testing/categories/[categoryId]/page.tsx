@@ -8,12 +8,21 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import RemoveCategoryDialog from "@/components/Admin/Testing/Category/RemoveCategoryDialog";
 import ChangeDescriptionCategoryDialog from "@/components/Admin/Testing/Category/ChangeDescriptionCategoryDialog";
+import { fetchTestsPaginatedAction } from "@/actions/testing/test";
+import { TestItem } from "@/interfaces/test.interface";
 
 interface CategoryOverviewPageProps {
   params: Promise<{ categoryId: string }>;
+  searchParams: Promise<{ page?: string; perPage?: string; q?: string }>;
 }
-export default async function CourseOverviewPage({ params }: CategoryOverviewPageProps) {
+export default async function CourseOverviewPage({
+  params,
+  searchParams,
+}: CategoryOverviewPageProps) {
   const { categoryId } = await params;
+  const currentPage = Number((await searchParams).page) || 1;
+  const perPage = Number((await searchParams).perPage) || 15;
+  const search = String((await searchParams).q || "");
 
   const result = await fetchCategoryAction(categoryId);
 
@@ -22,11 +31,18 @@ export default async function CourseOverviewPage({ params }: CategoryOverviewPag
   }
 
   const category: CategoryFull = result.data;
-  const items = [{ title: "Категории", href: "/admin/categories" }, { title: category.name }];
+  const items = [
+    { title: "Категории", href: "/admin/testing/categories" },
+    { title: category.name },
+  ];
 
   const categoriesResult = await fetchCategoryTreeAction();
   const categoriesTree = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
   const hasChildren = category.children && category.children.length > 0;
+
+  const testsResult = await fetchTestsPaginatedAction(currentPage, perPage, search, categoryId);
+  const testsPaginated = testsResult.ok && testsResult.data ? testsResult.data.items : [];
+  const hasTests = testsPaginated && testsPaginated.length > 0;
 
   return (
     <div className="space-y-6">
@@ -94,7 +110,27 @@ export default async function CourseOverviewPage({ params }: CategoryOverviewPag
       )}
       <div className="space-y-6">
         <h2 className="text-2xl font-bold tracking-tight">Тесты:</h2>
+        {hasTests && <Badge variant="secondary">Найдено: {testsPaginated.length}</Badge>}
       </div>
+      {!hasTests ? (
+        <Card>
+          <CardContent className="p-8 text-center text-muted-foreground">
+            Тесты отсутствуют...
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardContent>
+            <div className="space-y-4">
+              {testsPaginated.map((test: TestItem) => (
+                <p key={test.testId} className="text-muted-foreground font-medium">
+                  <Link href={`/admin/testing/tests/${test.testId}`}> {test.name}</Link>
+                </p>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

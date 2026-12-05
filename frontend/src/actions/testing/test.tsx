@@ -22,10 +22,11 @@ import { handleApiResponse } from "@/lib/handleApiResponse";
 export async function fetchTestsPaginatedAction(
   page: number,
   perPage: number,
-  search?: string
+  search?: string,
+  categoryId?: string
 ): Promise<ApiResponse<PaginatedTests>> {
   try {
-    const response = await apiFetch(API.test.getPaginated(page, perPage, search), {
+    const response = await apiFetch(API.test.getPaginated(page, perPage, search, categoryId), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

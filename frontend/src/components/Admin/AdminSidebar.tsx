@@ -5,7 +5,8 @@ import {
   Brackets,
   ChartBarStacked,
   ChevronRight,
-  CreditCard, FileQuestionMark,
+  CreditCard,
+  FileQuestionMark,
   FileText,
   GraduationCap,
   LayoutDashboard,
@@ -71,6 +72,7 @@ const items = [
     subItems: [
       { title: "Ответы", url: "/admin/course-answers/products", icon: Package },
       { title: "Получатели", url: "/admin/course-answers/recipients", icon: Mails },
+      { title: "Категории", url: "/admin/course-answers/categories", icon: ChartBarStacked },
     ],
   },
   { title: "События", url: "/admin/events", icon: SquareChartGantt },
