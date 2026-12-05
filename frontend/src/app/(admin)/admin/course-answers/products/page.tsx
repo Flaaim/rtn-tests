@@ -13,15 +13,18 @@ import Link from "next/link";
 import Pagination from "@/components/Pagination/Pagination";
 import { ProductDTO } from "@/interfaces/product.interface";
 import RemoveProductDialog from "@/components/Admin/CourseAnswers/Product/RemoveProductDialog";
+import ProductSearch from "@/components/Admin/CourseAnswers/Product/ProductSearch";
 
 interface AdminProductsPageProps {
-  searchParams: Promise<{ page?: string; perPage?: string }>;
+  searchParams: Promise<{ page?: string; perPage?: string; q?: string }>;
 }
 
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   const currentPage = Number((await searchParams).page) || 1;
   const perPage = Number((await searchParams).perPage) || 15;
-  const result = await fetchProductsPaginationAction(currentPage, perPage);
+  const search = String((await searchParams).q || "");
+
+  const result = await fetchProductsPaginationAction(currentPage, perPage, search);
 
   if (!result.ok || !result.data) {
     return (
@@ -54,6 +57,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold">Продукты</h1>
       </div>
+      <ProductSearch />
       <div className="rounded-md border bg-white">
         <Table>
           <TableHeader>
