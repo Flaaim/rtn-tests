@@ -41,7 +41,7 @@ final readonly class ProductFetcher implements ProductFetcherInterface
         return $row;
     }
 
-    public function getPaginated(int $page = 1, int $limit = 15, ?string $search = null): array
+    public function getPaginated(Filter $filter = new Filter(), int $page = 1, int $limit = 15): array
     {
         $page = max(1, $page);
         $limit = min(max(1, $limit), 100);
@@ -53,11 +53,14 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             ->leftJoin('p', 'product_categories', 'pc', 'p.category_id = pc.id')
             ->from('products', 'p');
 
-        $normalizedSearch = null !== $search ? trim($search) : '';
+        if (null !== $filter->categoryId) {
+            $qb->andWhere('p.category_id = :categoryId')
+                ->setParameter('categoryId', $filter->categoryId);
+        }
 
-        if (null !== $search && '' !== trim($search)) {
+        if (null !== $filter->search) {
             $qb->andWhere($qb->expr()->eq('p.cipher', ':search'))
-                ->setParameter('search', '%' . $normalizedSearch . '%');
+                ->setParameter('search', '%' . $filter->search . '%');
         }
 
         $countQb = clone $qb;

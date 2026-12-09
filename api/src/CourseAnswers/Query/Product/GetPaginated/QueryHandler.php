@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Query\Product\GetPaginated;
 
+use App\CourseAnswers\Query\Product\Filter;
 use App\CourseAnswers\Query\Product\ProductFetcherInterface;
 
 final class QueryHandler
@@ -17,10 +18,15 @@ final class QueryHandler
     {
         $safeLimit = max(1, $query->limit);
 
+        $filter = new Filter(
+            $query->search,
+            $query->categoryId
+        );
+
         $result = $this->products->getPaginated(
+            $filter,
             $query->page,
             $query->limit,
-            $query->search,
         );
 
         $items = array_map(
