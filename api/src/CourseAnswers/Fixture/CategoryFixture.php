@@ -27,7 +27,8 @@ final class CategoryFixture extends AbstractFixture
             new CategoryId(self::CHILD_CATEGORY_ID),
             'Работы на высоте',
             'Работы на высоте описание',
-            'raboty-na-vysote'
+            'raboty-na-vysote',
+            $parentCategory->getId()->getValue()
         );
         $manager->persist($childCategory);
 

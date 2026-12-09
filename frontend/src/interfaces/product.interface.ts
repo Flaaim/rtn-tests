@@ -2,6 +2,12 @@ export interface ListProductsDTO {
   items: ProductDTO[];
   totalCount: number;
   totalPages: number;
+  categories: CategorySelectOption[];
+}
+
+interface CategorySelectOption {
+  name: string;
+  categoryId: string;
 }
 
 export interface ProductDTO {

@@ -7,7 +7,7 @@ namespace App\CourseAnswers\Query\Product\GetPaginated;
 use App\CourseAnswers\Query\Product\Filter;
 use App\CourseAnswers\Query\Product\ProductFetcherInterface;
 
-final class QueryHandler
+final readonly class QueryHandler
 {
     /** @psalm-suppress PossiblyUnusedMethod */
     public function __construct(
@@ -26,7 +26,7 @@ final class QueryHandler
         $result = $this->products->getPaginated(
             $filter,
             $query->page,
-            $query->limit,
+            $safeLimit
         );
 
         $items = array_map(

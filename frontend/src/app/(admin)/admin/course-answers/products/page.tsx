@@ -25,6 +25,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
   const search = String((await searchParams).q || "");
 
   const result = await fetchProductsPaginationAction(currentPage, perPage, search);
+  console.log(result);
 
   if (!result.ok || !result.data) {
     return (
