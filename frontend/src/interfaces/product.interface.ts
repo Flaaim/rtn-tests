@@ -11,6 +11,7 @@ export interface ProductDTO {
   amount: string;
   currency: string;
   addedAt: string;
+  categoryName: string;
 }
 
 export interface ProductFull {

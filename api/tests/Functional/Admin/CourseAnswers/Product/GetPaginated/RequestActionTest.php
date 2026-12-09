@@ -90,5 +90,6 @@ final class RequestActionTest extends WebTestCase
         self::assertArrayHasKey('amount', $product);
         self::assertArrayHasKey('currency', $product);
         self::assertArrayHasKey('addedAt', $product);
+        self::assertArrayHasKey('categoryName', $product);
     }
 }

@@ -11,9 +11,10 @@ use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-final class RequestFixture extends AbstractFixture
+final class RequestFixture extends AbstractFixture implements DependentFixtureInterface
 {
     public const string ADMIN_EMAIL = 'admin@mail.ru';
     public const string ADMIN_PASSWORD = 'admin';
@@ -51,9 +52,17 @@ final class RequestFixture extends AbstractFixture
             ->withFilePath(self::PRODUCT_FILEPATH)
             ->withAmount(new Amount(self::PRODUCT_AMOUNT))
             ->withCipher(self::PRODUCT_CIPHER)
+            ->withCategoryId(CategoryFixture::CATEGORY_ID)
             ->build();
         $manager->persist($product);
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            CategoryFixture::class,
+        ];
     }
 }

@@ -8,13 +8,16 @@ use DateTimeImmutable;
 
 final readonly class ProductDTO
 {
+    public const string DEFAULT_CATEGORY_NAME = 'Отсутствует';
+
     public function __construct(
         public string $productId,
         public string $name,
         public string $cipher,
         public string $amount,
         public string $currency,
-        public string $addedAt
+        public string $addedAt,
+        public string $categoryName,
     ) {}
 
     public static function fromArray(array $data): self
@@ -26,6 +29,7 @@ final readonly class ProductDTO
             amount: $data['amount'],
             currency: $data['currency'],
             addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d'),
+            categoryName: $data['category_name'] ?? self::DEFAULT_CATEGORY_NAME,
         );
     }
 }

@@ -24,6 +24,7 @@ final class ProductFixture extends AbstractFixture
             ->withCipher(self::PRODUCT_CIPHER)
             ->withName(self::PRODUCT_NAME)
             ->withAmount(new Amount(self::PRODUCT_AMOUNT))
+            ->withCategoryId(CategoryFixture::CHILD_CATEGORY_ID)
             ->build();
         $manager->persist($product);
 

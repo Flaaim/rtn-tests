@@ -62,10 +62,10 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Id</TableHead>
               <TableHead>Название</TableHead>
               <TableHead>Шифр</TableHead>
               <TableHead>Стоимость</TableHead>
+              <TableHead>Категория</TableHead>
               <TableHead>Дата добавления</TableHead>
               <TableHead>Быстрые действия</TableHead>
             </TableRow>
@@ -73,21 +73,19 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
           <TableBody>
             {products.map((product: ProductDTO) => (
               <TableRow key={product.productId}>
-                <TableCell className="font-medium">
+                <TableCell className="font-medium min-w-0 max-w-[250px] truncate">
                   <Link
                     href={`/admin/course-answers/products/${product.productId}`}
                     className="hover:underline"
                   >
-                    {product.productId}
+                    {product.name}
                   </Link>
-                </TableCell>
-                <TableCell className="font-medium min-w-0 max-w-[250px] truncate">
-                  {product.name}
                 </TableCell>
                 <TableCell className="font-medium">{product.cipher}</TableCell>
                 <TableCell className="font-medium">
                   {product.amount} {product.currency}
                 </TableCell>
+                <TableCell>{product.categoryName}</TableCell>
                 <TableCell className="font-medium">
                   {new Date(product.addedAt).toLocaleDateString("ru-RU")}
                 </TableCell>
