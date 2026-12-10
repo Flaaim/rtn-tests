@@ -6,7 +6,7 @@ RUN apk add --no-cache bash coreutils git unzip postgresql-client \
     freetype-dev libjpeg-turbo-dev libpng-dev
 
 RUN install-php-extensions \
-    https://github.com/xdebug/xdebug/archive/refs/tags/3.4.0.tar.gz \
+    xdebug \
     https://github.com/krakjoe/apcu/archive/refs/tags/v5.1.24.tar.gz \
     https://github.com/php-amqp/php-amqp/archive/refs/heads/master.tar.gz \
     intl \

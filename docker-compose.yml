@@ -173,6 +173,7 @@ services:
     user: "1000:1000"
     environment:
       APP_DEBUG: 1
+      XDEBUG_MODE: "off"
       API_SITE_URL: http://localhost:8081
       INTERNAL_SITE_URL: http://api
       API_SITE_NAME: Docker
@@ -215,6 +216,7 @@ services:
     user: "1000:1000"
     environment:
       APP_DEBUG: 1
+      XDEBUG_MODE: "off"
       API_SITE_URL: http://localhost:8081
       INTERNAL_SITE_URL: http://api
       API_SITE_NAME: Docker
