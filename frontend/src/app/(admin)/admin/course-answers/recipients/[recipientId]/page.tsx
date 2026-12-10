@@ -1,5 +1,5 @@
 import { fetchRecipientAction } from "@/actions/course-answers/recipient";
-import { RecipientFull } from "@/interfaces/recipient.interface";
+import { RecipientFull } from "@/interfaces/course-answers/recipient.interface";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import RecipientStatusBadge from "@/components/Admin/Domain/Recipient/RecipientStatusBadge";

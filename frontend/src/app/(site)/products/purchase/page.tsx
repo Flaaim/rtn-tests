@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ProductPaymentResult } from "@/interfaces/product.interface";
+import { ProductPaymentResult } from "@/interfaces/course-answers/product.interface";
 import ProductPaymentStatusBadge from "@/components/Product/ProductPaymentStatusBadge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";

@@ -9,7 +9,7 @@ import {
   ProductFull,
   ProductPaymentResult,
   SendProductPayload,
-} from "@/interfaces/product.interface";
+} from "@/interfaces/course-answers/product.interface";
 import { apiFetch } from "@/lib/apiClient";
 import { API } from "@/app/api";
 import { handleApiResponse } from "@/lib/handleApiResponse";

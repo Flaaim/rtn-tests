@@ -1,7 +1,7 @@
 "use server";
 
 import { ApiResponse } from "@/interfaces/response.interface";
-import { ListRecipientsDTO, RecipientFull } from "@/interfaces/recipient.interface";
+import { ListRecipientsDTO, RecipientFull } from "@/interfaces/course-answers/recipient.interface";
 import { apiFetch } from "@/lib/apiClient";
 import { API } from "@/app/api";
 import { handleApiResponse } from "@/lib/handleApiResponse";

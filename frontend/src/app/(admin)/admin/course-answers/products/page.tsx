@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table";
 import Link from "next/link";
 import Pagination from "@/components/Pagination/Pagination";
-import { ProductDTO } from "@/interfaces/product.interface";
+import { ProductDTO } from "@/interfaces/course-answers/product.interface";
 import RemoveProductDialog from "@/components/Admin/CourseAnswers/Product/RemoveProductDialog";
 import ProductSearch from "@/components/Admin/CourseAnswers/Product/ProductSearch";
 import { fetchCategoryToSelectOption } from "@/actions/course-answers/category";

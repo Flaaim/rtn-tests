@@ -1,5 +1,5 @@
 import { fetchProductAction } from "@/actions/course-answers/product";
-import { ProductFull } from "@/interfaces/product.interface";
+import { ProductFull } from "@/interfaces/course-answers/product.interface";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
