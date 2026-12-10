@@ -88,7 +88,11 @@ final class RequestActionTest extends WebTestCase
         self::assertArrayHasKey('currency', $data);
         self::assertArrayHasKey('filePath', $data);
         self::assertArrayHasKey('addedAt', $data);
-        self::assertArrayHasKey('categoryName', $data);
+        self::assertArrayHasKey('category', $data);
+
+        $category = $data['category'];
+        self::assertArrayHasKey('categoryId', $category);
+        self::assertArrayHasKey('name', $category);
     }
 
     public function testNotFound(): void

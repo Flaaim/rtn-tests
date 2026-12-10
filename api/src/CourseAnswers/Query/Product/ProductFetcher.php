@@ -26,7 +26,8 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             p.currency,
             p.file_path,
             p.added_at,
-            pc.name as category_name'
+            pc.name as category_name,
+            pc.id as category_id'
         )
             ->from('products', 'p')
             ->leftJoin('p', 'product_categories', 'pc', 'pc.id = p.category_id')
@@ -40,7 +41,20 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             return [];
         }
 
-        return $row;
+        return [
+            'productId' => $row['product_id'],
+            'name' => $row['name'],
+            'cipher' => $row['cipher'],
+            'courseId' => $row['course_id'],
+            'amount' => $row['amount'],
+            'currency' => $row['currency'],
+            'filePath' => $row['file_path'],
+            'addedAt' => $row['added_at'],
+            'category' => [
+                'categoryId' => $row['category_id'],
+                'name' => $row['category_name'],
+            ],
+        ];
     }
 
     public function getPaginated(Filter $filter = new Filter(), int $page = 1, int $limit = 15): array

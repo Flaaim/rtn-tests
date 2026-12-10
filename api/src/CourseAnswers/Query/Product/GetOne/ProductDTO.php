@@ -17,21 +17,29 @@ final readonly class ProductDTO
         public string $currency,
         public string $filePath,
         public string $addedAt,
-        public string $categoryName
+        public ?CategoryDTO $category = null,
     ) {}
 
     public static function fromArray(array $data): self
     {
+        $category = null;
+        if (isset($data['category'])) {
+            $category = new CategoryDTO(
+                $data['category']['categoryId'],
+                $data['category']['name']
+            );
+        }
+
         return new self(
-            productId: $data['product_id'],
+            productId: $data['productId'],
             name: $data['name'],
             cipher: $data['cipher'],
-            courseId: $data['course_id'],
+            courseId: $data['courseId'],
             amount: $data['amount'],
             currency: $data['currency'],
-            filePath: $data['file_path'],
-            addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d'),
-            categoryName: $data['category_name']
+            filePath: $data['filePath'],
+            addedAt: new DateTimeImmutable($data['addedAt'])->format('Y-m-d'),
+            category: $category
         );
     }
 }
