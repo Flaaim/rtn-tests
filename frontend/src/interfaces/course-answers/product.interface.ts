@@ -31,13 +31,18 @@ export interface ProductFull {
   filePath: string;
   category: {
     name: string;
-    categoryId: string;
+    id: string;
   };
 }
 
 export interface ChangeAmountPayload {
   id: string;
   amount: string;
+}
+
+export interface ChangeCategoryProductPayload {
+  id: string;
+  categoryId: string;
 }
 
 export interface SendProductPayload {

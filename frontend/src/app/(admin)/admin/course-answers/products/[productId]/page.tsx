@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
 import ChangeAmountProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeAmountProductDialog";
 import SendProductDialog from "@/components/Admin/CourseAnswers/Product/SendProductDialog";
-import { fetchCategoryTreeAction } from "@/actions/testing/category";
+import ChangeCategoryProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeCategoryProductDialog";
+import { fetchCategoryTreeAction } from "@/actions/course-answers/category";
 
 interface ProductOverviewPageProps {
   params: Promise<{ productId: string }>;
@@ -25,7 +26,10 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
   }
 
   const product: ProductFull = result.data;
-  const currentCategory: { name: string; categoryId: string } = product.category;
+
+  const categoriesTree = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
+
+  const currentCategory: { name: string; id: string } = product.category;
 
   const items = [
     { title: "Продукты", href: "/admin/course-answers/products" },
@@ -99,6 +103,11 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
               <div>
                 <p className="text-muted-foreground font-medium">Категория:</p>
                 <p className="font-mono">{currentCategory.name}</p>
+                <ChangeCategoryProductDialog
+                  productId={product.productId}
+                  currentCategory={currentCategory}
+                  categories={categoriesTree}
+                />
               </div>
             </div>
           </CardContent>

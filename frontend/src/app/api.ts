@@ -180,6 +180,7 @@ export const API = {
     createPayment: () => BASE_URL + `/v1/products/payments`,
     getPaymentResult: (externalId: string) =>
       BASE_URL + `/v1/products/payments/${externalId}/result`,
+    changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
   },
   recipient: {
     getPaginated: (page: number, perPage: number, search?: string) => {

@@ -3,6 +3,7 @@
 import { ApiResponse } from "@/interfaces/response.interface";
 import {
   ChangeAmountPayload,
+  ChangeCategoryProductPayload,
   CreatePaymentProductPayload,
   CreatePaymentResponse,
   ListProductsDTO,
@@ -144,6 +145,27 @@ export async function fetchProductPaymentResult(
     return handleApiResponse<ProductPaymentResult>(response);
   } catch (error) {
     console.error("fetchProductPaymentResult Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function changeCategoryProductAction(
+  payload: ChangeCategoryProductPayload
+): Promise<ApiResponse<void>> {
+  try {
+    const response = await apiFetch(API.product.changeCategory(payload.id), {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        categoryId: payload.categoryId,
+      }),
+    });
+    return handleApiResponse<void>(response);
+  } catch (error) {
+    console.error("changeCategoryProductAction Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }
