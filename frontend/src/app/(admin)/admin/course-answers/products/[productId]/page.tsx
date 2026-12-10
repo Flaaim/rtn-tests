@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
 import ChangeAmountProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeAmountProductDialog";
 import SendProductDialog from "@/components/Admin/CourseAnswers/Product/SendProductDialog";
+import ChangeCategoryTestDialog from "@/components/Admin/Testing/Test/ChangeCategoryTestDialog";
 
 interface ProductOverviewPageProps {
   params: Promise<{ productId: string }>;
@@ -19,6 +20,7 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
   }
 
   const product: ProductFull = result.data;
+  const currentCategory: { name: string; categoryId: string } = product.category;
 
   const items = [
     { title: "Продукты", href: "/admin/course-answers/products" },
@@ -85,6 +87,13 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
               <div>
                 <p className="text-muted-foreground font-medium">Дата добавления</p>
                 <p className="font-mono">{formattedDate}</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-2">
+              <div>
+                <p className="text-muted-foreground font-medium">Категория:</p>
+                <p className="font-mono">{currentCategory.name}</p>
               </div>
             </div>
           </CardContent>

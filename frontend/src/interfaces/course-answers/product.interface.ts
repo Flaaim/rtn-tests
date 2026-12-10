@@ -29,6 +29,10 @@ export interface ProductFull {
   currency: string;
   addedAt: string;
   filePath: string;
+  category: {
+    name: string;
+    categoryId: string;
+  };
 }
 
 export interface ChangeAmountPayload {
