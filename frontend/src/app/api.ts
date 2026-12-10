@@ -181,19 +181,18 @@ export const API = {
         BASE_URL + `/v1/products/payments/${externalId}/result`,
       changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
     },
-  },
-
-  recipient: {
-    getPaginated: (page: number, perPage: number, search?: string) => {
-      const params = new URLSearchParams({
-        page: String(page),
-        limit: String(perPage),
-      });
-      if (search) params.set("search", search);
-      return BASE_URL + `/v1/admin/answers/recipients?${params.toString()}`;
+    recipient: {
+      getPaginated: (page: number, perPage: number, search?: string) => {
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: String(perPage),
+        });
+        if (search) params.set("search", search);
+        return BASE_URL + `/v1/admin/answers/recipients?${params.toString()}`;
+      },
+      remove: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}/remove`,
+      get: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}`,
     },
-    remove: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}/remove`,
-    get: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}`,
   },
   event: {
     getPaginated: (page: number, perPage: number, search?: string) => {

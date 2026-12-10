@@ -11,7 +11,7 @@ export async function fetchRecipientsPagination(
   perPage: number
 ): Promise<ApiResponse<ListRecipientsDTO>> {
   try {
-    const response = await apiFetch(API.recipient.getPaginated(page, perPage), {
+    const response = await apiFetch(API.courseAnswers.recipient.getPaginated(page, perPage), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -26,7 +26,7 @@ export async function fetchRecipientsPagination(
 }
 export async function removeRecipientAction(id: string): Promise<ApiResponse<void>> {
   try {
-    const response = await apiFetch(API.recipient.remove(id), {
+    const response = await apiFetch(API.courseAnswers.recipient.remove(id), {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -42,7 +42,7 @@ export async function removeRecipientAction(id: string): Promise<ApiResponse<voi
 
 export async function fetchRecipientAction(id: string): Promise<ApiResponse<RecipientFull>> {
   try {
-    const response = await apiFetch(API.recipient.get(id), {
+    const response = await apiFetch(API.courseAnswers.recipient.get(id), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
