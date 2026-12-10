@@ -7,4 +7,6 @@ namespace App\CourseAnswers\Query\Category;
 interface CategoryFetcherInterface
 {
     public function getLookupList(): array;
+
+    public function getALl(): array;
 }

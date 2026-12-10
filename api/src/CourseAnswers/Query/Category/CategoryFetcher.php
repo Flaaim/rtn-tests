@@ -21,4 +21,14 @@ final readonly class CategoryFetcher implements CategoryFetcherInterface
             ->executeQuery()
             ->fetchAllAssociative();
     }
+
+    public function getALl(): array
+    {
+        $qb = $this->connection->createQueryBuilder();
+        return $qb->select('id, name, description, slug, parent_id')
+            ->from('product_categories')
+            ->orderBy('name', 'ASC')
+            ->executeQuery()
+            ->fetchAllAssociative();
+    }
 }
