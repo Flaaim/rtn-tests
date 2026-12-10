@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
 import ChangeAmountProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeAmountProductDialog";
 import SendProductDialog from "@/components/Admin/CourseAnswers/Product/SendProductDialog";
-import ChangeCategoryTestDialog from "@/components/Admin/Testing/Test/ChangeCategoryTestDialog";
+import { fetchCategoryTreeAction } from "@/actions/testing/category";
 
 interface ProductOverviewPageProps {
   params: Promise<{ productId: string }>;
@@ -14,7 +14,12 @@ interface ProductOverviewPageProps {
 
 export default async function ProductOverviewPage({ params }: ProductOverviewPageProps) {
   const { productId } = await params;
-  const result = await fetchProductAction(productId);
+
+  const [result, categoriesResult] = await Promise.all([
+    fetchProductAction(productId),
+    fetchCategoryTreeAction(),
+  ]);
+
   if (!result.ok || !result.data) {
     return null;
   }

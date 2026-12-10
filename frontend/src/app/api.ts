@@ -160,6 +160,7 @@ export const API = {
   courseAnswers: {
     category: {
       lookup: () => BASE_URL + `/v1/admin/answers/categories/lookup`,
+      getAll: () => BASE_URL + `/v1/answers/categories`,
     },
   },
   product: {
