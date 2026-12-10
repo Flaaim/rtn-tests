@@ -25,9 +25,11 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             p.amount,
             p.currency,
             p.file_path,
-            p.added_at'
+            p.added_at,
+            pc.name as category_name'
         )
             ->from('products', 'p')
+            ->leftJoin('p', 'product_categories', 'pc', 'pc.id = p.category_id')
             ->where('p.product_id = :id')
             ->setParameter('id', $id)
             ->executeQuery();

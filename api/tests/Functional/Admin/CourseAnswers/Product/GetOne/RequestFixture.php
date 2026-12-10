@@ -11,9 +11,10 @@ use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-final class RequestFixture extends AbstractFixture
+final class RequestFixture extends AbstractFixture implements DependentFixtureInterface
 {
     public const string PRODUCT_ID = 'b0cf090c-8f57-443b-ba21-0d88b94eaa1c';
     public const string COURSE_ID = 'd81b39f0-321c-40fa-9bbc-88b444839d93';
@@ -54,9 +55,17 @@ final class RequestFixture extends AbstractFixture
             ->withFilePath(self::PRODUCT_FILEPATH)
             ->withAmount(new Amount(self::PRODUCT_AMOUNT))
             ->withCipher(self::PRODUCT_CIPHER)
+            ->withCategoryId(CategoryFixture::CATEGORY_ID)
             ->build();
         $manager->persist($product);
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            CategoryFixture::class,
+        ];
     }
 }

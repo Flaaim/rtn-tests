@@ -16,7 +16,8 @@ final readonly class ProductDTO
         public string $amount,
         public string $currency,
         public string $filePath,
-        public string $addedAt
+        public string $addedAt,
+        public string $categoryName
     ) {}
 
     public static function fromArray(array $data): self
@@ -29,7 +30,8 @@ final readonly class ProductDTO
             amount: $data['amount'],
             currency: $data['currency'],
             filePath: $data['file_path'],
-            addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d')
+            addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d'),
+            categoryName: $data['category_name']
         );
     }
 }
