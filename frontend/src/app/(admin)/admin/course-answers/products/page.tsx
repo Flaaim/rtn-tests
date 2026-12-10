@@ -14,18 +14,23 @@ import Pagination from "@/components/Pagination/Pagination";
 import { ProductDTO } from "@/interfaces/product.interface";
 import RemoveProductDialog from "@/components/Admin/CourseAnswers/Product/RemoveProductDialog";
 import ProductSearch from "@/components/Admin/CourseAnswers/Product/ProductSearch";
+import { fetchCategoryToSelectOption } from "@/actions/course-answers/category";
+import CategorySelect from "@/components/Admin/CourseAnswers/Product/CategorySelect";
 
 interface AdminProductsPageProps {
-  searchParams: Promise<{ page?: string; perPage?: string; q?: string }>;
+  searchParams: Promise<{ page?: string; perPage?: string; q?: string; categoryId?: string }>;
 }
 
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   const currentPage = Number((await searchParams).page) || 1;
   const perPage = Number((await searchParams).perPage) || 15;
   const search = String((await searchParams).q || "");
+  const categoryId = String((await searchParams).categoryId || "");
 
-  const result = await fetchProductsPaginationAction(currentPage, perPage, search);
-  console.log(result);
+  const [result, categoriesResult] = await Promise.all([
+    fetchProductsPaginationAction(currentPage, perPage, search, categoryId),
+    fetchCategoryToSelectOption(),
+  ]);
 
   if (!result.ok || !result.data) {
     return (
@@ -51,6 +56,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
 
   const paginatedProducts = result.data;
   const products = result.data.items;
+  const categories = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
 
   return (
     <div className="space-y-6">
@@ -58,7 +64,11 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold">Продукты</h1>
       </div>
-      <ProductSearch />
+      <div className="flex gap-1">
+        <ProductSearch />
+        <CategorySelect items={categories} />
+      </div>
+
       <div className="rounded-md border bg-white">
         <Table>
           <TableHeader>

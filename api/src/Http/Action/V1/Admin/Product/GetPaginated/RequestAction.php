@@ -28,7 +28,7 @@ final class RequestAction
         $page = isset($queryParams['page']) && is_numeric($queryParams['page']) ? (int)$queryParams['page'] : 1;
         $limit = isset($queryParams['limit']) && is_numeric($queryParams['limit']) ? (int)$queryParams['limit'] : 15;
         $search = isset($queryParams['search']) && \is_string($queryParams['search']) ? $queryParams['search'] : null;
-        $categoryId = isset($queryParams['category_id']) && \is_string($queryParams['category_id']) ? $queryParams['category_id'] : null;
+        $categoryId = isset($queryParams['categoryId']) && \is_string($queryParams['categoryId']) ? $queryParams['categoryId'] : null;
 
         $query = new Query($page, $limit, $search, $categoryId);
 

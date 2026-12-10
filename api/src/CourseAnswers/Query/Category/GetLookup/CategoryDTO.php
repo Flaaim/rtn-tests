@@ -7,14 +7,14 @@ namespace App\CourseAnswers\Query\Category\GetLookup;
 final readonly class CategoryDTO
 {
     public function __construct(
-        public string $id,
+        public string $categoryId,
         public string $name,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self(
-            id: $data['id'],
+            categoryId: $data['id'],
             name: $data['name'],
         );
     }

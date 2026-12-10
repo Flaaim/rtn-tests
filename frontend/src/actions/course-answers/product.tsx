@@ -17,10 +17,11 @@ import { handleApiResponse } from "@/lib/handleApiResponse";
 export async function fetchProductsPaginationAction(
   page: number,
   perPage: number,
-  search: string
+  search: string,
+  categoryId: string
 ): Promise<ApiResponse<ListProductsDTO>> {
   try {
-    const response = await apiFetch(API.product.getPaginated(page, perPage, search), {
+    const response = await apiFetch(API.product.getPaginated(page, perPage, search, categoryId), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

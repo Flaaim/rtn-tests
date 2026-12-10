@@ -157,13 +157,19 @@ export const API = {
     remove: (id: string) => BASE_URL + `/v1/admin/subscriptions/${id}`,
     createPayment: () => BASE_URL + `/v1/subscriptions/payments`,
   },
+  courseAnswers: {
+    category: {
+      lookup: () => BASE_URL + `/v1/admin/answers/categories/lookup`,
+    },
+  },
   product: {
-    getPaginated: (page: number, perPage: number, search?: string) => {
+    getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {
       const params = new URLSearchParams({
         page: String(page),
         limit: String(perPage),
       });
       if (search) params.set("search", search);
+      if (categoryId) params.set("categoryId", categoryId);
       return BASE_URL + `/v1/admin/products?${params.toString()}`;
     },
     remove: (id: string) => BASE_URL + `/v1/admin/products/${id}`,

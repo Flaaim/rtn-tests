@@ -59,7 +59,12 @@ final readonly class ProductFetcher implements ProductFetcherInterface
         }
 
         if (null !== $filter->search) {
-            $qb->andWhere($qb->expr()->eq('p.cipher', ':search'))
+            $qb->andWhere(
+                $qb->expr()->or(
+                    $qb->expr()->like('p.cipher', ':search'),
+                    $qb->expr()->like('p.name', ':search')
+                )
+            )
                 ->setParameter('search', '%' . $filter->search . '%');
         }
 
