@@ -7,8 +7,8 @@ RUN apk add --no-cache bash coreutils git unzip postgresql-client \
 
 RUN install-php-extensions \
     xdebug \
-    https://github.com/krakjoe/apcu/archive/refs/tags/v5.1.24.tar.gz \
-    https://github.com/php-amqp/php-amqp/archive/refs/heads/master.tar.gz \
+    apcu \
+    amqp  \
     intl \
     pdo_pgsql \
     opcache \
