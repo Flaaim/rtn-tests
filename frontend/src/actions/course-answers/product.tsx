@@ -22,13 +22,16 @@ export async function fetchProductsPaginationAction(
   categoryId: string
 ): Promise<ApiResponse<ListProductsDTO>> {
   try {
-    const response = await apiFetch(API.product.getPaginated(page, perPage, search, categoryId), {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-    });
+    const response = await apiFetch(
+      API.courseAnswers.product.getPaginated(page, perPage, search, categoryId),
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      }
+    );
     return handleApiResponse<ListProductsDTO>(response);
   } catch (error) {
     console.error("fetchProductsPaginationAction Fetch error:", error);
@@ -38,7 +41,7 @@ export async function fetchProductsPaginationAction(
 
 export async function removeProductAction(id: string): Promise<ApiResponse<void>> {
   try {
-    const response = await apiFetch(API.product.remove(id), {
+    const response = await apiFetch(API.courseAnswers.product.remove(id), {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -54,7 +57,7 @@ export async function removeProductAction(id: string): Promise<ApiResponse<void>
 
 export async function fetchProductAction(id: string): Promise<ApiResponse<ProductFull>> {
   try {
-    const response = await apiFetch(API.product.get(id), {
+    const response = await apiFetch(API.courseAnswers.product.get(id), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -72,7 +75,7 @@ export async function changeAmountProductAction(
   payload: ChangeAmountPayload
 ): Promise<ApiResponse<void>> {
   try {
-    const response = await apiFetch(API.product.changeAmount(payload.id), {
+    const response = await apiFetch(API.courseAnswers.product.changeAmount(payload.id), {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -91,7 +94,7 @@ export async function changeAmountProductAction(
 
 export async function sendProductAction(payload: SendProductPayload): Promise<ApiResponse<void>> {
   try {
-    const response = await apiFetch(API.product.send(payload.id), {
+    const response = await apiFetch(API.courseAnswers.product.send(payload.id), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -112,7 +115,7 @@ export async function createPaymentProductAction(
   payload: CreatePaymentProductPayload
 ): Promise<ApiResponse<CreatePaymentResponse>> {
   try {
-    const response = await apiFetch(API.product.createPayment(), {
+    const response = await apiFetch(API.courseAnswers.product.createPayment(), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -135,7 +138,7 @@ export async function fetchProductPaymentResult(
   paymentId: string
 ): Promise<ApiResponse<ProductPaymentResult>> {
   try {
-    const response = await apiFetch(API.product.getPaymentResult(paymentId), {
+    const response = await apiFetch(API.courseAnswers.product.getPaymentResult(paymentId), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -153,7 +156,7 @@ export async function changeCategoryProductAction(
   payload: ChangeCategoryProductPayload
 ): Promise<ApiResponse<void>> {
   try {
-    const response = await apiFetch(API.product.changeCategory(payload.id), {
+    const response = await apiFetch(API.courseAnswers.product.changeCategory(payload.id), {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

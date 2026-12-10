@@ -162,26 +162,27 @@ export const API = {
       lookup: () => BASE_URL + `/v1/admin/answers/categories/lookup`,
       getAll: () => BASE_URL + `/v1/answers/categories`,
     },
-  },
-  product: {
-    getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {
-      const params = new URLSearchParams({
-        page: String(page),
-        limit: String(perPage),
-      });
-      if (search) params.set("search", search);
-      if (categoryId) params.set("categoryId", categoryId);
-      return BASE_URL + `/v1/admin/products?${params.toString()}`;
+    product: {
+      getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: String(perPage),
+        });
+        if (search) params.set("search", search);
+        if (categoryId) params.set("categoryId", categoryId);
+        return BASE_URL + `/v1/admin/products?${params.toString()}`;
+      },
+      remove: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
+      get: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
+      changeAmount: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-amount`,
+      send: (id: string) => BASE_URL + `/v1/admin/products/${id}/send`,
+      createPayment: () => BASE_URL + `/v1/products/payments`,
+      getPaymentResult: (externalId: string) =>
+        BASE_URL + `/v1/products/payments/${externalId}/result`,
+      changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
     },
-    remove: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
-    get: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
-    changeAmount: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-amount`,
-    send: (id: string) => BASE_URL + `/v1/admin/products/${id}/send`,
-    createPayment: () => BASE_URL + `/v1/products/payments`,
-    getPaymentResult: (externalId: string) =>
-      BASE_URL + `/v1/products/payments/${externalId}/result`,
-    changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
   },
+
   recipient: {
     getPaginated: (page: number, perPage: number, search?: string) => {
       const params = new URLSearchParams({
