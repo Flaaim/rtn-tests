@@ -9,4 +9,6 @@ interface CategoryFetcherInterface
     public function getLookupList(): array;
 
     public function getALl(): array;
+
+    public function getOneById(string $id): array;
 }

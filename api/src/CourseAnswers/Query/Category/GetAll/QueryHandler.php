@@ -8,6 +8,7 @@ use App\CourseAnswers\Query\Category\CategoryFetcherInterface;
 
 final readonly class QueryHandler
 {
+    /** @psalm-suppress PossiblyUnusedMethod  */
     public function __construct(
         private CategoryFetcherInterface $fetcher
     ) {}
