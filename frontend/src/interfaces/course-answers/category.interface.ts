@@ -17,3 +17,12 @@ export interface AddCategoryPayload {
   description: string;
   parentId: string | null;
 }
+
+export interface CategoryFull {
+  id: string;
+  name: string;
+  description: string;
+  slug: string;
+  parentId: string | null;
+  children: CategoryFull[] | [];
+}

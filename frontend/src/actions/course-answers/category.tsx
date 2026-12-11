@@ -4,6 +4,7 @@ import { ApiResponse } from "@/interfaces/response.interface";
 import {
   AddCategoryPayload,
   CategoryDTO,
+  CategoryFull,
   CategorySelectOption,
 } from "@/interfaces/course-answers/category.interface";
 import { apiFetch } from "@/lib/apiClient";
@@ -60,6 +61,22 @@ export async function addCategoryAction(payload: AddCategoryPayload): Promise<Ap
     return handleApiResponse<void>(response);
   } catch (error) {
     console.error("fetchCategoryTreeAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function fetchCategoryAction(id: string): Promise<ApiResponse<CategoryFull>> {
+  try {
+    const response = await apiFetch(API.courseAnswers.category.get(id), {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    return handleApiResponse<CategoryFull>(response);
+  } catch (error) {
+    console.error("fetchCategoryAction Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }
