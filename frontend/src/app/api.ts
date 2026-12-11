@@ -161,6 +161,7 @@ export const API = {
     category: {
       lookup: () => BASE_URL + `/v1/admin/answers/categories/lookup`,
       getAll: () => BASE_URL + `/v1/answers/categories`,
+      add: () => BASE_URL + `/v1/admin/answers/categories`,
     },
     product: {
       getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {

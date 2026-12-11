@@ -11,3 +11,9 @@ export interface CategoryDTO {
   parentId: string | null;
   children?: CategoryDTO[];
 }
+
+export interface AddCategoryPayload {
+  name: string;
+  description: string;
+  parentId: string | null;
+}
