@@ -107,4 +107,10 @@ final class Product
         }
         $this->categoryId = $categoryId;
     }
+
+    public function changeName(string $name, string $slug): void
+    {
+        $this->name = $name;
+        $this->slug = $slug;
+    }
 }
