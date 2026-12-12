@@ -26,6 +26,8 @@ final class Product
         private Amount $amount,
         #[ORM\Column(type: 'string', length: 255)]
         private string $filePath,
+        #[ORM\Column(type: 'string', length: 255, unique: true)]
+        private string $slug,
         #[ORM\Column(type: 'datetime_immutable')]
         private DateTimeImmutable $addedAt,
         #[ORM\Column(type: 'string', nullable: true)]
@@ -70,6 +72,11 @@ final class Product
     public function getCategoryId(): ?string
     {
         return $this->categoryId;
+    }
+
+    public function getSlug(): string
+    {
+        return $this->slug;
     }
 
     public function edit(

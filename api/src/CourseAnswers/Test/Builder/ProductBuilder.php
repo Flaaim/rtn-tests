@@ -17,6 +17,7 @@ final class ProductBuilder
     private string $courseId;
     private Amount $amount;
     private string $filePath;
+    private string $slug;
     private DateTimeImmutable $addedAt;
     private string $categoryId;
 
@@ -30,6 +31,7 @@ final class ProductBuilder
         $this->filePath = 'file/test.pdf';
         $this->addedAt = new DateTimeImmutable('now');
         $this->categoryId = '0244638d-9185-44a3-b0d9-43a5b6e60551';
+        $this->slug = 'test-slug-product';
     }
 
     /** @psalm-suppress PossiblyUnusedMethod */
@@ -88,6 +90,14 @@ final class ProductBuilder
         return $clone;
     }
 
+    /** @psalm-suppress PossiblyUnusedMethod */
+    public function withSlug(string $slug): self
+    {
+        $clone = clone $this;
+        $clone->slug = $slug;
+        return $clone;
+    }
+
     public function build(): Product
     {
         return new Product(
@@ -97,6 +107,7 @@ final class ProductBuilder
             $this->courseId,
             $this->amount,
             $this->filePath,
+            $this->slug,
             $this->addedAt,
             $this->categoryId
         );
