@@ -84,12 +84,14 @@ final class Product
         string $cipher,
         Amount $amount,
         string $filePath,
+        string $slug,
         DateTimeImmutable $addedAt
     ): void {
         $this->name = $name;
         $this->cipher = $cipher;
         $this->amount = $amount;
         $this->filePath = $filePath;
+        $this->slug = $slug;
         $this->addedAt = $addedAt;
     }
 

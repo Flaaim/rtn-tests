@@ -9,6 +9,7 @@ use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Product\Product;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Entity\Product\ProductRepository;
+use App\CourseAnswers\Service\SlugGenerator\SlugGeneratorInterface;
 use App\Infrastructure\Doctrine\Flusher;
 use DateTimeImmutable;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -20,6 +21,7 @@ final readonly class CourseRenderedHandler
     public function __construct(
         private ProductRepository $products,
         private Flusher $flusher,
+        private SlugGeneratorInterface $slugGenerator,
     ) {}
 
     public function __invoke(CourseRendered $event): void
@@ -32,6 +34,7 @@ final readonly class CourseRenderedHandler
                 $event->cipher,
                 new Amount($event->amount, 'RUB'),
                 $event->filePath,
+                $this->slugGenerator->generate($event->name),
                 new DateTimeImmutable()
             );
         } else {
@@ -42,6 +45,7 @@ final readonly class CourseRenderedHandler
                 $event->courseId,
                 new Amount($event->amount, 'RUB'),
                 $event->filePath,
+                $this->slugGenerator->generate($event->name),
                 new DateTimeImmutable(),
             );
             $this->products->add($product);
