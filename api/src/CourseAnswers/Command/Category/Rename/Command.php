@@ -14,7 +14,5 @@ final readonly class Command
         public string $id,
         #[Assert\NotBlank]
         public string $name,
-        #[Assert\NotBlank]
-        public string $cipher
     ) {}
 }

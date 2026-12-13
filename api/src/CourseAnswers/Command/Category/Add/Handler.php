@@ -7,7 +7,7 @@ namespace App\CourseAnswers\Command\Category\Add;
 use App\CourseAnswers\Entity\Category\Category;
 use App\CourseAnswers\Entity\Category\CategoryId;
 use App\CourseAnswers\Entity\Category\CategoryRepository;
-use App\CourseAnswers\Service\SlugGenerator\SlugGeneratorByName;
+use App\CourseAnswers\Service\SlugGenerator\CategorySlugGeneratorInterface;
 use App\Infrastructure\Doctrine\Flusher;
 use DomainException;
 
@@ -15,7 +15,7 @@ final readonly class Handler
 {
     public function __construct(
         private CategoryRepository $categories,
-        private SlugGeneratorByName $slugGenerator,
+        private CategorySlugGeneratorInterface $slugGenerator,
         private Flusher $flusher
     ) {}
 
