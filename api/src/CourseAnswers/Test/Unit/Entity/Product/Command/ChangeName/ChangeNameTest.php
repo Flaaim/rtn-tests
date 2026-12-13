@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Test\Unit\Entity\Product\Command\ChangeName;
 
-use App\CourseAnswers\Service\SlugGenerator\SlugGeneratorByName;
+use App\CourseAnswers\Service\SlugGenerator\ProductSlugGenerator;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use PHPUnit\Framework\TestCase;
 
@@ -19,10 +19,11 @@ final class ChangeNameTest extends TestCase
         $product = new ProductBuilder()
             ->withName('Работы на высоте')
             ->build();
-        $slugGenerator = new SlugGeneratorByName();
+        $slugGenerator = new ProductSlugGenerator();
         $newName = 'Работы повышенной опасности';
+        $newCipher = 'ОТ 1237.5';
 
-        $newSlug = $slugGenerator->generate($newName);
+        $newSlug = $slugGenerator->generate($newName, $newCipher);
         $product->changeName($newName, $newSlug);
 
         self::assertEquals($newName, $product->getName());

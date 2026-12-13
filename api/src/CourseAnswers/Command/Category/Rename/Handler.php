@@ -6,7 +6,7 @@ namespace App\CourseAnswers\Command\Category\Rename;
 
 use App\CourseAnswers\Entity\Category\CategoryId;
 use App\CourseAnswers\Entity\Category\CategoryRepository;
-use App\CourseAnswers\Service\SlugGenerator\SlugGeneratorInterface;
+use App\CourseAnswers\Service\SlugGenerator\ProductSlugGeneratorInterface;
 use App\Infrastructure\Doctrine\Flusher;
 use DomainException;
 
@@ -15,13 +15,16 @@ final readonly class Handler
     /** @psalm-suppress PossiblyUnusedMethod */
     public function __construct(
         private CategoryRepository $categories,
-        private SlugGeneratorInterface $slugGenerator,
+        private ProductSlugGeneratorInterface $slugGenerator,
         private Flusher $flusher
     ) {}
 
     public function handle(Command $command): void
     {
-        $newSlug = $this->slugGenerator->generate($command->name);
+        $newSlug = $this->slugGenerator->generate(
+            $command->name,
+            $command->cipher
+        );
 
         $currentCategory = $this->categories->getById(new CategoryId($command->id));
 

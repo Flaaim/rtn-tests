@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\CourseAnswers\Entity\Product\Product;
-use App\CourseAnswers\Service\SlugGenerator\SlugGeneratorInterface;
+use App\CourseAnswers\Service\SlugGenerator\ProductSlugGeneratorInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,7 +17,7 @@ final class AddSlugToProductsCommand extends Command
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private SlugGeneratorInterface $slugGenerator,
+        private ProductSlugGeneratorInterface $slugGenerator,
     ) {
         parent::__construct();
     }
@@ -38,8 +38,9 @@ final class AddSlugToProductsCommand extends Command
 
         foreach ($products as $i => $product) {
             $name = $product->getName();
+            $cipher  = $product->getCipher();
 
-            $slug = $this->slugGenerator->generate($name);
+            $slug = $this->slugGenerator->generate($name, $cipher);
 
             $product->changeName($name, $slug);
             ++$updatedCount;

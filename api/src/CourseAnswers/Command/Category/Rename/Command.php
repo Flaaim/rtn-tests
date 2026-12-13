@@ -13,6 +13,8 @@ final readonly class Command
         #[Assert\Uuid]
         public string $id,
         #[Assert\NotBlank]
-        public string $name
+        public string $name,
+        #[Assert\NotBlank]
+        public string $cipher
     ) {}
 }
