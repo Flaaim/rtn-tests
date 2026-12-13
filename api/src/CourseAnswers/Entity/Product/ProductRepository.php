@@ -52,4 +52,13 @@ final readonly class ProductRepository
     {
         return $this->repo->count(['categoryId' => $categoryId]) > 0;
     }
+
+    public function hasBySlug(string $slug): bool
+    {
+        return $this->repo->createQueryBuilder('t')
+            ->select('COUNT(t.productId)')
+            ->andWhere('t.slug = :slug')
+            ->setParameter(':slug', $slug)
+            ->getQuery()->getSingleScalarResult() > 0;
+    }
 }

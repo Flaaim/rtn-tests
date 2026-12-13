@@ -27,7 +27,6 @@ final readonly class RequestAction
         $body = $request->toArray();
         $name = $body['name'] ?? '';
 
-
         $command = new Command($id, $name);
 
         $this->validator->validate($command);

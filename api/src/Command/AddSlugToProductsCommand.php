@@ -42,7 +42,7 @@ final class AddSlugToProductsCommand extends Command
 
             $slug = $this->slugGenerator->generate($name, $cipher);
 
-            $product->changeName($name, $slug);
+            $product->rename($name, $cipher, $slug);
             ++$updatedCount;
 
             if (($i % $batchSize) === 0) {

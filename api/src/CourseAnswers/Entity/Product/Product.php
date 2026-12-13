@@ -18,7 +18,7 @@ final class Product
         private ProductId $productId,
         #[ORM\Column(type: 'string', length: 255)]
         private string $name,
-        #[ORM\Column(type: 'string', length: 25)]
+        #[ORM\Column(type: 'string', length: 25, unique: true)]
         private string $cipher,
         #[ORM\Column(type: 'string', length: 255, unique: true)]
         private string $courseId,
@@ -108,9 +108,13 @@ final class Product
         $this->categoryId = $categoryId;
     }
 
-    public function changeName(string $name, string $slug): void
+    public function rename(string $name, string $cipher, string $slug): void
     {
+        if ($this->slug === $slug) {
+            return;
+        }
         $this->name = $name;
+        $this->cipher = $cipher;
         $this->slug = $slug;
     }
 }

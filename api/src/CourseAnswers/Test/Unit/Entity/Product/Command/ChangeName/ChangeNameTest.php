@@ -24,7 +24,7 @@ final class ChangeNameTest extends TestCase
         $newCipher = 'ОТ 1237.5';
 
         $newSlug = $slugGenerator->generate($newName, $newCipher);
-        $product->changeName($newName, $newSlug);
+        $product->rename($newName, $newCipher, $newSlug);
 
         self::assertEquals($newName, $product->getName());
         self::assertEquals($newSlug, $product->getSlug());
