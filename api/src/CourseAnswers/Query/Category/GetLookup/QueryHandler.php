@@ -17,9 +17,26 @@ final readonly class QueryHandler
     {
         $result = $this->fetcher->getLookupList();
 
-        return array_map(
+        $categories = array_map(
             static fn (array $data): CategoryDTO => CategoryDTO::fromArray($data),
             $result
         );
+
+        return $this->buildTree($categories);
+    }
+
+    private function buildTree(array $elements, ?string $parentId = null): array
+    {
+        $branch = [];
+        /** @var CategoryDTO $element */
+        foreach ($elements as $element) {
+            if ($element->parentId === $parentId) {
+                $children = $this->buildTree($elements, $element->categoryId);
+
+                $element->children = $children ?: [];
+                $branch[] = $element;
+            }
+        }
+        return $branch;
     }
 }

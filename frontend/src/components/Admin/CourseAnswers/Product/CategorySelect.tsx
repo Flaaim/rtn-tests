@@ -1,11 +1,10 @@
 "use client";
 
-import { CategorySelectOption } from "@/interfaces/course-answers/category.interface";
 import React, { useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface CategorySelectProps {
-  items: CategorySelectOption[];
+  items: { categoryId: string; name: string; isLeaf: boolean }[];
 }
 
 export default function CategorySelect({ items }: CategorySelectProps) {
@@ -48,7 +47,8 @@ export default function CategorySelect({ items }: CategorySelectProps) {
         <option
           key={cat.categoryId}
           value={cat.categoryId}
-          className={"font-bold text-muted-foreground bg-muted/20"}
+          disabled={!cat.isLeaf} // ❗️ Отключаем выбор, если есть дочерние элементы
+          className={!cat.isLeaf ? "font-bold text-muted-foreground bg-muted/20" : ""}
         >
           {cat.name}
         </option>

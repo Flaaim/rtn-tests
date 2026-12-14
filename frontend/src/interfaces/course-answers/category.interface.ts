@@ -1,6 +1,8 @@
 export interface CategorySelectOption {
   categoryId: string;
   name: string;
+  parentId: string | null;
+  children?: CategorySelectOption[];
 }
 
 export interface CategoryDTO {

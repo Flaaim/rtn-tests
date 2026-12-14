@@ -15,9 +15,8 @@ final readonly class CategoryFetcher implements CategoryFetcherInterface
     public function getLookupList(): array
     {
         $qb = $this->connection->createQueryBuilder();
-        return $qb->select('name, id')
+        return $qb->select('name, id, parent_id')
             ->from('product_categories')
-            ->where($qb->expr()->isNotNull('parent_id'))
             ->executeQuery()
             ->fetchAllAssociative();
     }

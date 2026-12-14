@@ -16,9 +16,33 @@ import RemoveProductDialog from "@/components/Admin/CourseAnswers/Product/Remove
 import ProductSearch from "@/components/Admin/CourseAnswers/Product/ProductSearch";
 import { fetchCategoryToSelectOption } from "@/actions/course-answers/category";
 import CategorySelect from "@/components/Admin/CourseAnswers/Product/CategorySelect";
+import { CategorySelectOption } from "@/interfaces/course-answers/category.interface";
 
 interface AdminProductsPageProps {
   searchParams: Promise<{ page?: string; perPage?: string; q?: string; categoryId?: string }>;
+}
+function flattenCategories(
+  categories: CategorySelectOption[],
+  level = 0
+): { categoryId: string; name: string; isLeaf: boolean }[] {
+  let result: { categoryId: string; name: string; isLeaf: boolean }[] = [];
+
+  for (const cat of categories) {
+    const hasChildren = cat.children && cat.children.length > 0;
+    const prefix = level > 0 ? "— ".repeat(level) : "";
+
+    result.push({
+      categoryId: cat.categoryId,
+      name: `${prefix}${cat.name}`,
+      isLeaf: !hasChildren, // Если нет детей, значит это конечная категория (лист)
+    });
+
+    if (hasChildren) {
+      result = result.concat(flattenCategories(cat.children || [], level + 1));
+    }
+  }
+
+  return result;
 }
 
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
@@ -58,6 +82,8 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
   const products = result.data.items;
   const categories = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
 
+  const flattenCat = flattenCategories(categories);
+
   return (
     <div className="space-y-6">
       <AdminBreadcrumbs items={[{ title: "Продукты" }]} />
@@ -66,7 +92,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
       </div>
       <div className="flex gap-1">
         <ProductSearch />
-        <CategorySelect items={categories} />
+        <CategorySelect items={flattenCat} />
       </div>
 
       <div className="rounded-md border bg-white">
