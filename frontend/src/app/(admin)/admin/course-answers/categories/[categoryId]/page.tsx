@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { CategoryFull } from "@/interfaces/course-answers/category.interface";
 import { fetchCategoryAction, fetchCategoryTreeAction } from "@/actions/course-answers/category";
+import RenameCategoryDialog from "@/components/Admin/CourseAnswers/Category/RenameCategoryDialog";
 
 interface CategoryOverviewPageProps {
   params: Promise<{ categoryId: string }>;
@@ -38,7 +39,7 @@ export default async function CategoryOverviewPage({ params }: CategoryOverviewP
             <div className="grid grid-cols-2 gap-4 items-center">
               <CardTitle>Категория: {category.name}</CardTitle>
               <div className="justify-self-end">
-                {/*<RenameCategoryDialog id={category.id} name={category.name} />*/}
+                <RenameCategoryDialog id={category.id} name={category.name} />
               </div>
             </div>
           </CardHeader>

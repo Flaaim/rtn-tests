@@ -93,7 +93,10 @@ function CategoryRow({ category, level }: { category: CategoryDTO; level: number
           )}
           <div>
             <p className="font-medium">
-              <Link href={`/admin/course-answers/categories/${category.id}`} className="hover:underline">
+              <Link
+                href={`/admin/course-answers/categories/${category.id}`}
+                className="hover:underline"
+              >
                 {category.name}
               </Link>
             </p>

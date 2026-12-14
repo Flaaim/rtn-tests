@@ -26,3 +26,8 @@ export interface CategoryFull {
   parentId: string | null;
   children: CategoryFull[] | [];
 }
+
+export interface RenameCategoryPayload {
+  id: string;
+  name: string;
+}
