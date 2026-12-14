@@ -6,6 +6,7 @@ import { CategoryFull } from "@/interfaces/course-answers/category.interface";
 import { fetchCategoryAction, fetchCategoryTreeAction } from "@/actions/course-answers/category";
 import RenameCategoryDialog from "@/components/Admin/CourseAnswers/Category/RenameCategoryDialog";
 import ChangeDescriptionCategoryDialog from "@/components/Admin/CourseAnswers/Category/ChangeDescriptionCategoryDialog";
+import MoveCategoryDialog from "@/components/Admin/CourseAnswers/Category/MoveCategoryDialog";
 
 interface CategoryOverviewPageProps {
   params: Promise<{ categoryId: string }>;
@@ -56,7 +57,7 @@ export default async function CategoryOverviewPage({ params }: CategoryOverviewP
               <div>
                 <p className="text-muted-foreground font-medium">ID</p>
                 <p className="font-mono">{category.id}</p>
-                {/*  <MoveCategoryDialog categories={categoriesTree} category={category} />*/}
+                <MoveCategoryDialog categories={categoriesTree} category={category} />
               </div>
 
               <div className="hidden sm:block"></div>
