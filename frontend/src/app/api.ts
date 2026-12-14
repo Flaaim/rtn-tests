@@ -164,6 +164,8 @@ export const API = {
       add: () => BASE_URL + `/v1/admin/answers/categories`,
       get: (id: string) => BASE_URL + `/v1/admin/answers/categories/${id}`,
       rename: (id: string) => BASE_URL + `/v1/admin/answers/categories/${id}/rename`,
+      changeDescription: (id: string) =>
+        BASE_URL + `/v1/admin/answers/categories/${id}/change-description`,
     },
     product: {
       getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {

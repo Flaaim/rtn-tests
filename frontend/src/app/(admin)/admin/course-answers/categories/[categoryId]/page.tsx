@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CategoryFull } from "@/interfaces/course-answers/category.interface";
 import { fetchCategoryAction, fetchCategoryTreeAction } from "@/actions/course-answers/category";
 import RenameCategoryDialog from "@/components/Admin/CourseAnswers/Category/RenameCategoryDialog";
+import ChangeDescriptionCategoryDialog from "@/components/Admin/CourseAnswers/Category/ChangeDescriptionCategoryDialog";
 
 interface CategoryOverviewPageProps {
   params: Promise<{ categoryId: string }>;
@@ -46,10 +47,10 @@ export default async function CategoryOverviewPage({ params }: CategoryOverviewP
           <CardContent className="space-y-4 text-sm">
             <p className="text-muted-foreground border-b pb-4">{category.description}</p>
             <div className="flex-shrink-0">
-              {/*              <ChangeDescriptionCategoryDialog
+              <ChangeDescriptionCategoryDialog
                 id={category.id}
                 description={category.description}
-              />*/}
+              />
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 items-center">
               <div>

@@ -31,3 +31,8 @@ export interface RenameCategoryPayload {
   id: string;
   name: string;
 }
+
+export interface ChangeDescriptionPayload {
+  id: string;
+  description: string;
+}
