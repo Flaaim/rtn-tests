@@ -47,4 +47,13 @@ final class StatusTest extends TestCase
         self::assertTrue($status->isCompleted());
         self::assertFalse($status->isCreated());
     }
+
+    public function testRendering(): void
+    {
+        $status = new Status(Status::RENDERING);
+
+        self::assertEquals(Status::RENDERING, $status->getValue());
+
+        self::assertTrue($status->isRendering());
+    }
 }

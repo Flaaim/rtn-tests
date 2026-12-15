@@ -11,12 +11,13 @@ final class Status
     public const string PROCESSING = 'processing';
     public const string CREATED = 'created';
     public const string COMPLETED = 'completed';
+    public const string RENDERING = 'rendering';
 
     private string $value;
 
     public function __construct(string $value)
     {
-        Assert::oneOf($value, [self::PROCESSING, self::CREATED, self::COMPLETED]);
+        Assert::oneOf($value, [self::PROCESSING, self::CREATED, self::COMPLETED, self::RENDERING]);
         $this->value = $value;
     }
 
@@ -38,6 +39,16 @@ final class Status
     public static function completed(): self
     {
         return new self(self::COMPLETED);
+    }
+
+    public static function rendering(): self
+    {
+        return new self(self::RENDERING);
+    }
+
+    public function isRendering(): bool
+    {
+        return self::RENDERING === $this->value;
     }
 
     public function isProcessing(): bool
