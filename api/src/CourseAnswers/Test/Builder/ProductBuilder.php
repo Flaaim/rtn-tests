@@ -7,10 +7,12 @@ namespace App\CourseAnswers\Test\Builder;
 use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\Product;
 use App\CourseAnswers\Entity\Product\ProductId;
+use App\CourseAnswers\Entity\Product\Status;
 use DateTimeImmutable;
 
 final class ProductBuilder
 {
+    public Status $status;
     private ProductId $productId;
     private string $name;
     private string $cipher;
@@ -27,11 +29,12 @@ final class ProductBuilder
         $this->name = 'Оказание первой помощи';
         $this->cipher = 'ОТ 201.18';
         $this->courseId = 'd4180097-ef4e-47d7-b4da-4e29c1d8ce7b';
-        $this->amount = new Amount('450.00', 'RUB');
+        $this->amount = new Amount('450.00');
         $this->filePath = 'file/test.pdf';
         $this->addedAt = new DateTimeImmutable('now');
         $this->categoryId = '0244638d-9185-44a3-b0d9-43a5b6e60551';
         $this->slug = 'test-slug-product';
+        $this->status = Status::draft();
     }
 
     /** @psalm-suppress PossiblyUnusedMethod */
@@ -90,6 +93,13 @@ final class ProductBuilder
         return $clone;
     }
 
+    public function active(): self
+    {
+        $clone = clone $this;
+        $this->status = Status::active();
+        return $clone;
+    }
+
     /** @psalm-suppress PossiblyUnusedMethod */
     public function withSlug(string $slug): self
     {
@@ -100,16 +110,22 @@ final class ProductBuilder
 
     public function build(): Product
     {
-        return new Product(
+        $product = new Product(
             $this->productId,
             $this->name,
             $this->cipher,
             $this->courseId,
-            $this->amount,
             $this->filePath,
             $this->slug,
             $this->addedAt,
+            $this->amount,
             $this->categoryId
         );
+
+        if ($this->status->isActive()) {
+            $product->activate();
+        }
+
+        return $product;
     }
 }

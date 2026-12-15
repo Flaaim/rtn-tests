@@ -4,13 +4,19 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Entity\Product;
 
+use App\CourseAnswers\Event\Product\ProductActivated;
+use App\CourseAnswers\Event\Product\ProductCreated;
+use App\SharedDomain\AggregateRoot;
+use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
+use DomainException;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'products')]
-final class Product
+final class Product implements AggregateRoot
 {
+    use EventTrait;
     #[ORM\Column(type: 'product_status')]
     private Status $status;
 
@@ -24,17 +30,22 @@ final class Product
         private string $cipher,
         #[ORM\Column(type: 'string', length: 255, unique: true)]
         private string $courseId,
-        #[ORM\Column(name: 'amount', type: 'product_amount', nullable: true)]
-        private Amount $amount,
         #[ORM\Column(type: 'string', length: 255)]
         private string $filePath,
         #[ORM\Column(type: 'string', length: 255, unique: true)]
         private string $slug,
         #[ORM\Column(type: 'datetime_immutable')]
         private DateTimeImmutable $addedAt,
+        #[ORM\Column(name: 'amount', type: 'product_amount', nullable: true)]
+        private ?Amount $amount = null,
         #[ORM\Column(type: 'string', nullable: true)]
         private ?string $categoryId = null,
-    ) {}
+    ) {
+        $this->status = Status::draft();
+        $this->recordEvent(
+            new ProductCreated($this->productId->getValue(), $this->name)
+        );
+    }
 
     public function getId(): ProductId
     {
@@ -51,7 +62,7 @@ final class Product
         return $this->cipher;
     }
 
-    public function getAmount(): Amount
+    public function getAmount(): ?Amount
     {
         return $this->amount;
     }
@@ -86,24 +97,6 @@ final class Product
         return $this->slug;
     }
 
-    public function edit(
-        string $name,
-        string $cipher,
-        Amount $amount,
-        string $filePath,
-        string $slug,
-        DateTimeImmutable $addedAt
-    ): void {
-        $this->name = $name;
-        $this->cipher = $cipher;
-        $this->amount = $amount;
-        $this->filePath = $filePath;
-        $this->slug = $slug;
-        $this->addedAt = $addedAt;
-    }
-
-    public function recreateFilePath(): void {}
-
     public function changeAmount(Amount $amount): void
     {
         $this->amount = $amount;
@@ -117,6 +110,21 @@ final class Product
         $this->categoryId = $categoryId;
     }
 
+    public function activate(): void
+    {
+        if ($this->status->isActive()) {
+            return;
+        }
+        if (null === $this->getAmount()) {
+            throw new DomainException('Can not activate product without amount.');
+        }
+        $this->status = Status::active();
+        $this->recordEvent(new ProductActivated(
+            $this->getId()->getValue(),
+            $this->getName()
+        ));
+    }
+
     public function rename(string $name, string $cipher, string $slug): void
     {
         if ($this->slug === $slug) {
@@ -125,5 +133,10 @@ final class Product
         $this->name = $name;
         $this->cipher = $cipher;
         $this->slug = $slug;
+    }
+
+    public function getAggregateId(): string
+    {
+        return $this->productId->getValue();
     }
 }

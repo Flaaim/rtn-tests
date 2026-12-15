@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Test\Unit\Entity\Product;
 
-use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\Product;
 use App\CourseAnswers\Entity\Product\ProductId;
+use App\CourseAnswers\Entity\Product\Status;
+use App\CourseAnswers\Event\Product\ProductCreated;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
-use Ramsey\Uuid\Uuid;
 
 /**
  * @internal
@@ -24,51 +24,26 @@ final class ProductTest extends TestCase
             $name = 'Оказание первой помощи пострадавщим',
             $cipher = 'ОТ 201.1',
             $courseId = '16ededf8-9cc1-42a2-a978-8d64024796f4',
-            $amount = new Amount('100.00', 'RUB'),
             $filePath = 'test/file',
             $slug = 'product-test-slug',
             $addedAt = new DateTimeImmutable('now'),
-            $categoryId = Uuid::uuid4()->toString(),
         );
 
         self::assertEquals($id, $product->getId());
         self::assertEquals($name, $product->getName());
         self::assertEquals($cipher, $product->getCipher());
         self::assertEquals($courseId, $product->getCourseId());
-        self::assertEquals($amount, $product->getAmount());
         self::assertEquals($filePath, $product->getFilePath());
         self::assertEquals($slug, $product->getSlug());
         self::assertEquals($addedAt, $product->getAddedAt());
-        self::assertEquals($categoryId, $product->getCategoryId());
-    }
+        self::assertEquals(Status::draft(), $product->getStatus());
 
-    public function testEditProduct(): void
-    {
-        $product = new Product(
-            ProductId::generate(),
-            'Оказание первой помощи',
-            'ОТ 201.1',
-            '16ededf8-9cc1-42a2-a978-8d64024796f4',
-            new Amount('100.00', 'RUB'),
-            'test/file',
-            'product-test-slug',
-            new DateTimeImmutable('now'),
-            Uuid::uuid4()->toString(),
-        );
+        $messages = $product->releaseEvents();
 
-        $product->edit(
-            $name = 'Основы промышленной безопасности',
-            $cipher = 'ОТ 201.2',
-            $amount = new Amount('105.00', 'RUB'),
-            $filePath = 'test/file1',
-            $slug = 'product-test-slug1',
-            new DateTimeImmutable('now'),
-        );
+        self::assertCount(1, $messages);
 
-        self::assertEquals($name, $product->getName());
-        self::assertEquals($cipher, $product->getCipher());
-        self::assertEquals($amount, $product->getAmount());
-        self::assertEquals($slug, $product->getSlug());
-        self::assertEquals($filePath, $product->getFilePath());
+        $message = end($messages);
+
+        self::assertInstanceOf(ProductCreated::class, $message);
     }
 }
