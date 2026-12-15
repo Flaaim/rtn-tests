@@ -87,9 +87,12 @@ final class Course implements AggregateRoot
     public function markAsCreated(): void
     {
         $this->status = Status::created();
-        $this->recordEvent(
-            new CourseScheduledToRender($this->courseId->getValue())
-        );
+    }
+
+    public function renderToFile(): void
+    {
+        $this->status = Status::rendering();
+        $this->recordEvent(new CourseScheduledToRender($this->courseId->getValue()));
     }
 
     public function markAsRendered(string $file, string $amount): void
