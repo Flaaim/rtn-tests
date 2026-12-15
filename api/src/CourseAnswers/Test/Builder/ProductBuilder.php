@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Test\Builder;
 
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\Product;
 use App\CourseAnswers\Entity\Product\ProductId;
 use DateTimeImmutable;

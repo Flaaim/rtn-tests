@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Entity\Product;
 
-use App\CourseAnswers\Entity\Payment\Amount;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -25,7 +24,7 @@ final class Product
         private string $cipher,
         #[ORM\Column(type: 'string', length: 255, unique: true)]
         private string $courseId,
-        #[ORM\Embedded(class: Amount::class, columnPrefix: false)]
+        #[ORM\Column(name: 'amount', type: 'string', length: 16, nullable: true)]
         private Amount $amount,
         #[ORM\Column(type: 'string', length: 255)]
         private string $filePath,
