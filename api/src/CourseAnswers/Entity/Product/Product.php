@@ -12,6 +12,9 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Table(name: 'products')]
 final class Product
 {
+    #[ORM\Column(type: 'product_status')]
+    private Status $status;
+
     public function __construct(
         #[ORM\Id]
         #[ORM\Column(name: 'product_id', type: 'product_id', unique: true)]
@@ -59,6 +62,11 @@ final class Product
         return $this->filePath;
     }
 
+    public function getStatus(): Status
+    {
+        return $this->status;
+    }
+
     public function getAddedAt(): DateTimeImmutable
     {
         return $this->addedAt;
@@ -94,6 +102,8 @@ final class Product
         $this->slug = $slug;
         $this->addedAt = $addedAt;
     }
+
+    public function recreateFilePath(): void {}
 
     public function changeAmount(Amount $amount): void
     {
