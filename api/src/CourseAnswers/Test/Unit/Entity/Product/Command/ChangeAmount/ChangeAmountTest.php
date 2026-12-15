@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Test\Unit\Entity\Product\Command\ChangeAmount;
 
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use PHPUnit\Framework\TestCase;
 

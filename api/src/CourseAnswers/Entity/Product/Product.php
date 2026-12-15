@@ -24,7 +24,7 @@ final class Product
         private string $cipher,
         #[ORM\Column(type: 'string', length: 255, unique: true)]
         private string $courseId,
-        #[ORM\Column(name: 'amount', type: 'string', length: 16, nullable: true)]
+        #[ORM\Column(name: 'amount', type: 'product_amount', nullable: true)]
         private Amount $amount,
         #[ORM\Column(type: 'string', length: 255)]
         private string $filePath,

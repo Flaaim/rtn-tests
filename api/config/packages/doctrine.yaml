@@ -42,6 +42,8 @@ doctrine:
 
             product_id: App\CourseAnswers\Entity\Product\ProductIdType
             product_status: App\CourseAnswers\Entity\Product\StatusType
+            product_amount: App\CourseAnswers\Entity\Product\AmountType
+
             recipient_id: App\CourseAnswers\Entity\Recipient\RecipientIdType
             recipient_email: App\CourseAnswers\Entity\Recipient\EmailType
             product_payment_id: App\CourseAnswers\Entity\Payment\PaymentIdType
