@@ -15,7 +15,6 @@ export interface ProductDTO {
   name: string;
   cipher: string;
   amount: string;
-  currency: string;
   addedAt: string;
   categoryName: string;
 }
@@ -26,7 +25,6 @@ export interface ProductFull {
   cipher: string;
   courseId: string;
   amount: string;
-  currency: string;
   addedAt: string;
   filePath: string;
   category: {
@@ -65,6 +63,5 @@ export interface ProductPaymentResult {
   status: string;
   email: string;
   amount: string;
-  currency: string;
   createdAt: string;
 }
