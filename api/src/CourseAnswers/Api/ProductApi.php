@@ -10,6 +10,7 @@ use App\CourseAnswers\Query\Product\GetByCourseId;
 use App\CourseAnswers\Query\Product\GetByCourseId\ProductDTO;
 use App\CourseAnswers\Query\Product\GetByCourseId\Query as GetByCourseIdQuery;
 use App\CourseAnswers\Query\Product\GetProducts;
+use App\CourseAnswers\Query\Product\IsActive;
 
 final readonly class ProductApi
 {
@@ -18,6 +19,7 @@ final readonly class ProductApi
         private GetByCourseId\QueryHandler $queryHandler,
         private GetProducts\QueryHandler $getProducts,
         private GetAllByCourseIds\QueryHandler $getAllByCourseIds,
+        private IsActive\QueryHandler $isActive,
     ) {}
 
     public function getProductByCourseId(string $courseId): ?ProductDTO
@@ -33,5 +35,10 @@ final readonly class ProductApi
     public function getAllByCourseIds(array $courseIds): array
     {
         return $this->getAllByCourseIds->handle(new GetAllByCourseIdsQuery($courseIds));
+    }
+
+    public function isActive(string $courseId): bool
+    {
+        return $this->isActive->handle(new IsActive\Query($courseId));
     }
 }

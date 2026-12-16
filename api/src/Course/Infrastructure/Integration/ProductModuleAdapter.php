@@ -47,4 +47,9 @@ final readonly class ProductModuleAdapter implements ProductInterface
         }
         return $products;
     }
+
+    public function isActive(string $courseId): bool
+    {
+        return $this->productApi->isActive($courseId);
+    }
 }

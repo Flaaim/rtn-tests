@@ -14,11 +14,14 @@ use App\Course\Entity\Course\Question;
 use App\Course\Entity\Course\QuestionForm;
 use DateTimeImmutable;
 use Doctrine\Common\DataFixtures\AbstractFixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-final class RequestFixture extends AbstractFixture
+final class RequestFixture extends AbstractFixture implements DependentFixtureInterface
 {
     public const string COURSE_ID = 'dddbdff1-4228-402b-93c1-73e23f686f7c';
+    public const string COURSE_ID_ACTIVE = '4a51451f-2af8-45a4-9f1f-53eb87332da8';
+
     public const string COURSE_NOT_FOUND_ID = '1872768c-65ee-4b03-8d01-0fe8f91da2c9';
     public const string COURSE_CIPHER = 'ОТ 201.18';
     public const string COURSE_NAME = 'Первая помощь';
@@ -38,8 +41,18 @@ final class RequestFixture extends AbstractFixture
             self::COURSE_CIPHER,
         );
         $course->releaseEvents();
-
         $manager->persist($course);
+
+        $courseWithActiveProduct = new Course(
+            new CourseId(self::COURSE_ID_ACTIVE),
+            self::COURSE_NAME,
+            [],
+            new DateTimeImmutable(),
+            self::COURSE_CIPHER,
+        );
+        $courseWithActiveProduct->releaseEvents();
+
+        $manager->persist($courseWithActiveProduct);
 
         $admin = new UserBuilder()
             ->withEmail(new Email(self::ADMIN_EMAIL))
@@ -57,6 +70,13 @@ final class RequestFixture extends AbstractFixture
         $manager->persist($user);
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            ProductFixture::class,
+        ];
     }
 
     private function getQuestions(): array

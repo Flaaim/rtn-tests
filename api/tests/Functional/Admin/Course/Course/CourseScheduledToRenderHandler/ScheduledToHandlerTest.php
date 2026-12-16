@@ -14,7 +14,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
-use Tests\Functional\Admin\Course\Course\RenderToFile\RequestFixture;
 use Tests\Functional\FixturesLoader;
 
 /**

@@ -110,6 +110,24 @@ final class RequestActionTest extends WebTestCase
         self::assertEquals(Status::RENDERING, $course->getStatus()->getValue());
     }
 
+    public function testRenderActiveProduct(): void
+    {
+        $this->client->jsonRequest(
+            'POST',
+            '/v1/admin/testing/courses/' . RequestFixture::COURSE_ID_ACTIVE . '/render',
+            [],
+            $this->authHeaders($this->adminToken)
+        );
+
+        self::assertEquals(409, $this->client->getResponse()->getStatusCode());
+
+        self::assertJson($body = $this->client->getResponse()->getContent());
+
+        $data = Json::decode($body);
+
+        self::assertEquals(['message' => 'Can not render to a file active product.'], $data);
+    }
+
     public function testInvalid(): void
     {
         $this->client->jsonRequest(
