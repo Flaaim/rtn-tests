@@ -95,4 +95,3 @@ when@test:
                 sync: 'sync://'
             routing:
                 'App\Subscription\Command\Activate\Command': sync
-                'App\Course\Event\CourseScheduledToRender': sync

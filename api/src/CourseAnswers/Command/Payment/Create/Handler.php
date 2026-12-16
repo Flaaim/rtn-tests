@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Command\Payment\Create;
 
+use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Payment\Payment;
 use App\CourseAnswers\Entity\Payment\PaymentId;
 use App\CourseAnswers\Entity\Payment\PaymentRepository;
@@ -13,6 +14,7 @@ use App\CourseAnswers\Entity\Product\ProductRepository;
 use App\Infrastructure\Doctrine\Flusher;
 use App\Infrastructure\Payment\PaymentGatewayInterface;
 use App\Infrastructure\Payment\PaymentType;
+use DomainException;
 
 final readonly class Handler
 {
@@ -32,6 +34,10 @@ final readonly class Handler
 
         $email = $command->email;
         $amount = $product->getAmount();
+        if (null === $amount || null === $amount->getValue()) {
+            throw new DomainException('Amount is null.');
+        }
+
         $status = PaymentStatus::PENDING;
 
         $returnUrl = $this->appendQueryParameter(
@@ -53,7 +59,7 @@ final readonly class Handler
             $productId,
             $gatewayResult->externalId,
             $status,
-            $amount,
+            new Amount($amount->getValue()),
         );
 
         $this->payments->add($payment);

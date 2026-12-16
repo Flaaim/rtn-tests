@@ -25,7 +25,6 @@ final readonly class ProductModuleAdapter implements ProductInterface
             'productId' => $productDTO->productId,
             'name' => $productDTO->name,
             'amount' => $productDTO->amount,
-            'currency' => $productDTO->currency,
             'filePath' => $productDTO->filePath,
             'addedAt' => $productDTO->addedAt,
         ];
@@ -42,7 +41,6 @@ final readonly class ProductModuleAdapter implements ProductInterface
                 'productId' => $product->productId,
                 'cipher' => $product->cipher,
                 'amount' => $product->amount,
-                'currency' => $product->currency,
                 'courseId' => $product->courseId,
                 'addedAt' => $product->addedAt,
             ];

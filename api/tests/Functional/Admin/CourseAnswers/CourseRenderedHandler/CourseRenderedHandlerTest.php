@@ -38,7 +38,6 @@ final class CourseRenderedHandlerTest extends KernelTestCase
             RequestFixture::NEW_CIPHER,
             RequestFixture::NEW_FILE_PATH,
             RequestFixture::NEW_COURSE_ID,
-            '450.00'
         );
         $handler($event);
 
@@ -46,7 +45,7 @@ final class CourseRenderedHandlerTest extends KernelTestCase
 
         self::assertEquals(RequestFixture::NEW_CIPHER, $product->getCipher());
         self::assertEquals(RequestFixture::NEW_FILE_PATH, $product->getFilePath());
-        self::assertEquals('450.00', $product->getAmount()->getValue());
+        self::assertNull($product->getAmount());
     }
 
     public function testUpdateExisting(): void
@@ -57,13 +56,12 @@ final class CourseRenderedHandlerTest extends KernelTestCase
             'ОТ 555.1',
             'newFilePath',
             RequestFixture::EXISTS_COURSE_ID,
-            '250.00',
         );
         $handler($event);
 
         $product = $this->products->findByCourseId(RequestFixture::EXISTS_COURSE_ID);
         self::assertEquals('ОТ 555.1', $product->getCipher());
         self::assertEquals('newFilePath', $product->getFilePath());
-        self::assertEquals('250.00', $product->getAmount()->getValue());
+        self::assertNull($product->getAmount());
     }
 }

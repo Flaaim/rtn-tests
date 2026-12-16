@@ -10,9 +10,11 @@ use App\Course\Entity\Course\CourseRepository;
 use App\Course\Entity\Course\Question;
 use App\Course\Entity\Course\QuestionForm;
 use App\Course\Event\CourseProcessed;
+use App\Course\Event\CourseScheduledToRender;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 use Tests\Functional\ArraySubsetAssertTrait;
 use Tests\Functional\FixturesLoader;
@@ -109,6 +111,47 @@ final class RequestActionTest extends WebTestCase
         self::assertInstanceOf(CourseProcessed::class, $message);
 
         $course = $this->courses->get(new CourseId($message->courseId));
+        self::assertEquals(RequestFixture::COURSE_NAME, $course->getName());
+        self::assertEquals($this->getExpectedResult()[0]->getText(), $course->getQuestions()[0]->getText());
+        self::assertEquals($this->getExpectedResult()[1]->getText(), $course->getQuestions()[1]->getText());
+    }
+
+    public function testSuccessWithRenderProduct(): void
+    {
+        $this->client->catchExceptions(false);
+        $transport = $this->client->getContainer()->get('messenger.transport.async_outbox');
+        $transport->reset();
+
+        $this->client->jsonRequest(
+            'POST',
+            '/v1/admin/testing/courses',
+            [
+                'name' => RequestFixture::COURSE_NAME,
+                'draft' => $this->getDraft(),
+                'cipher' => RequestFixture::COURSE_CIPHER,
+                'renderToFile' => true,
+            ],
+            $this->authHeaders($this->adminToken),
+        );
+
+        self::assertEquals(201, $this->client->getResponse()->getStatusCode());
+
+        self::assertCount(2, $transport->getSent());
+
+        $courseProcessedEnvelopes = array_filter($transport->getSent(), static fn (Envelope $message) => $message->getMessage() instanceof CourseProcessed);
+        self::assertCount(1, $courseProcessedEnvelopes);
+        $courseProcessedMessage = array_values($courseProcessedEnvelopes)[0]->getMessage();
+
+        self::assertNotNull($courseProcessedMessage->courseId);
+
+        $courseScheduledEnvelopes = array_filter($transport->getSent(), static fn (Envelope $message) => $message->getMessage() instanceof CourseScheduledToRender);
+
+        self::assertCount(1, $courseScheduledEnvelopes);
+        $courseScheduledMessage = array_values($courseScheduledEnvelopes)[0]->getMessage();
+
+        self::assertNotNull($courseScheduledMessage->courseId);
+
+        $course = $this->courses->get(new CourseId($courseProcessedMessage->courseId));
         self::assertEquals(RequestFixture::COURSE_NAME, $course->getName());
         self::assertEquals($this->getExpectedResult()[0]->getText(), $course->getQuestions()[0]->getText());
         self::assertEquals($this->getExpectedResult()[1]->getText(), $course->getQuestions()[1]->getText());

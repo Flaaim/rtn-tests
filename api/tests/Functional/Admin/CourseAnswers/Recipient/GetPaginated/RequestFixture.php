@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Functional\Admin\CourseAnswers\Recipient\GetPaginated;
 
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Entity\Recipient\Email;
 use App\CourseAnswers\Entity\Recipient\RecipientId;

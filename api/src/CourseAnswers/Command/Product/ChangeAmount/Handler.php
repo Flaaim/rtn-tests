@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Command\Product\ChangeAmount;
 
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Entity\Product\ProductRepository;
 use App\Infrastructure\Doctrine\Flusher;

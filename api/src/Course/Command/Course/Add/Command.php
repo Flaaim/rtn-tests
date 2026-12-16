@@ -14,6 +14,7 @@ final class Command
         #[Assert\NotBlank]
         public string $draft,
         #[Assert\NotBlank]
-        public string $cipher
+        public string $cipher,
+        public bool $renderToFile = false,
     ) {}
 }

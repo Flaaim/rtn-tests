@@ -12,7 +12,6 @@ final readonly class ProductDTO
         public string $productId,
         public string $name,
         public string $amount,
-        public string $currency,
         public string $filePath,
         public string $addedAt
     ) {}
@@ -23,7 +22,6 @@ final readonly class ProductDTO
             productId: $data['product_id'],
             name: $data['name'],
             amount: $data['amount'],
-            currency: $data['currency'],
             filePath: $data['file_path'],
             addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d')
         );

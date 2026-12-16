@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\CourseAnswers\MessageHandlers\Course;
 
 use App\Course\Event\CourseRendered;
-use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Product\Product;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Entity\Product\ProductRepository;
@@ -29,25 +28,18 @@ final readonly class CourseRenderedHandler
         $product = $this->products->findByCourseId($event->courseId);
 
         if (null !== $product) {
-            $product->edit(
-                $event->name,
-                $event->cipher,
-                new Amount($event->amount, 'RUB'),
-                $event->filePath,
-                $this->slugGenerator->generate($event->name, $event->cipher),
-                new DateTimeImmutable()
-            );
+            $product->reRenderFile($event->filePath);
         } else {
             $product = new Product(
                 ProductId::generate(),
                 $event->name,
                 $event->cipher,
                 $event->courseId,
-                new Amount($event->amount, 'RUB'),
                 $event->filePath,
                 $this->slugGenerator->generate($event->name, $event->cipher),
-                new DateTimeImmutable(),
+                new DateTimeImmutable()
             );
+
             $this->products->add($product);
         }
 

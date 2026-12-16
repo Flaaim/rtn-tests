@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Functional\Admin\Course\Course\RenderToFile;
 
-use App\Course\Event\CourseRendered;
+use App\Course\Entity\Course\CourseId;
+use App\Course\Entity\Course\CourseRepository;
+use App\Course\Entity\Course\Status;
+use App\Course\Event\CourseScheduledToRender;
 use App\SharedDomain\Filesystem\InMemoryFileSystemPath;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -27,6 +31,8 @@ final class RequestActionTest extends WebTestCase
     private readonly string $userToken;
     private readonly InMemoryFileSystemPath $fileSystemPath;
 
+    private readonly CourseRepository $courses;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -36,6 +42,10 @@ final class RequestActionTest extends WebTestCase
         $this->container = $this->client->getContainer();
         $fixturesLoader = new FixturesLoader($this->container);
         $fixturesLoader->loadFixtures([RequestFixture::class]);
+
+        /** @var EntityManagerInterface $em */
+        $em = $this->container->get(EntityManagerInterface::class);
+        $this->courses = new CourseRepository($em);
 
         $this->adminToken = $this->getAccessToken(
             $this->client,
@@ -83,29 +93,21 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest(
             'POST',
             '/v1/admin/testing/courses/' . RequestFixture::COURSE_ID . '/render',
-            [
-                'amount' => '450.00',
-            ],
+            [],
             $this->authHeaders($this->adminToken)
         );
 
         self::assertEquals(204, $this->client->getResponse()->getStatusCode());
 
-        self::assertFileExists(
-            $this->fileSystemPath->getValue() .
-                \DIRECTORY_SEPARATOR . RequestFixture::COURSE_ID .
-                \DIRECTORY_SEPARATOR . RequestFixture::COURSE_ID . '.pdf'
-        );
+        self::assertCount(1, $transport->getSent());
 
         $message = $transport->getSent()[0]->getMessage();
-        self::assertInstanceOf(CourseRendered::class, $message);
-        $expectedFilePath = RequestFixture::COURSE_ID . \DIRECTORY_SEPARATOR . RequestFixture::COURSE_ID . '.pdf';
+        self::assertInstanceOf(CourseScheduledToRender::class, $message);
 
-        self::assertEquals(RequestFixture::COURSE_NAME, $message->name);
-        self::assertEquals('450.00', $message->amount);
         self::assertEquals(RequestFixture::COURSE_ID, $message->courseId);
-        self::assertEquals($expectedFilePath, $message->filePath);
-        self::assertEquals(RequestFixture::COURSE_CIPHER, $message->cipher);
+
+        $course = $this->courses->get(new CourseId($message->courseId));
+        self::assertEquals(Status::RENDERING, $course->getStatus()->getValue());
     }
 
     public function testInvalid(): void
@@ -113,9 +115,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest(
             'POST',
             '/v1/admin/testing/courses/invalid/render',
-            [
-                'amount' => '450.00',
-            ],
+            [],
             $this->authHeaders($this->adminToken)
         );
 
@@ -127,9 +127,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest(
             'POST',
             '/v1/admin/testing/courses/' . RequestFixture::COURSE_NOT_FOUND_ID . '/render',
-            [
-                'amount' => '450.00',
-            ],
+            [],
             $this->authHeaders($this->adminToken)
         );
 

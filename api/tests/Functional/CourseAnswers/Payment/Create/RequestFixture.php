@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Functional\CourseAnswers\Payment\Create;
 
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;

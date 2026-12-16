@@ -25,11 +25,12 @@ final class RequestAction
     public function __invoke(Request $request): Response
     {
         $body = $request->toArray();
-        $name = $body['name'] ?? '';
-        $draft = $body['draft'] ?? '';
-        $cipher = $body['cipher'] ?? '';
+        $name = (string)($body['name'] ?? '');
+        $draft = (string)($body['draft'] ?? '');
+        $cipher = (string)($body['cipher'] ?? '');
+        $renderToFile = (bool)($body['renderToFile'] ?? false);
 
-        $command = new Command($name, $draft, $cipher);
+        $command = new Command($name, $draft, $cipher, $renderToFile);
 
         $this->validator->validate($command);
 

@@ -4,23 +4,24 @@ declare(strict_types=1);
 
 namespace App\Course\Command\Course\RenderToFile;
 
-use App\Course\Event\CourseScheduledToRender;
-use Symfony\Component\Messenger\MessageBusInterface;
+use App\Course\Entity\Course\CourseId;
+use App\Course\Entity\Course\CourseRepository;
+use App\Infrastructure\Doctrine\Flusher;
 
 final readonly class Handler
 {
     /** @psalm-suppress PossiblyUnusedMethod */
     public function __construct(
-        private MessageBusInterface $messageBus,
+        private CourseRepository $courses,
+        private Flusher $flusher,
     ) {}
 
     public function handle(Command $command): void
     {
-        $this->messageBus->dispatch(
-            new CourseScheduledToRender(
-                $command->courseId,
-                $command->amount
-            )
-        );
+        $course = $this->courses->get(new CourseId($command->courseId));
+
+        $course->renderToFile();
+
+        $this->flusher->flush();
     }
 }

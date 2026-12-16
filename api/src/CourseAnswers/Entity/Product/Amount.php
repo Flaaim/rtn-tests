@@ -11,7 +11,7 @@ final class Amount
     public function __construct(
         private ?string $value = null,
     ) {
-        if($value !== null){
+        if (null !== $value) {
             Assert::regex($value, '/^\d+\.\d{2}$/', 'Amount must have two decimal places, e.g. 490.00');
         }
     }
@@ -20,5 +20,4 @@ final class Amount
     {
         return $this->value;
     }
-
 }

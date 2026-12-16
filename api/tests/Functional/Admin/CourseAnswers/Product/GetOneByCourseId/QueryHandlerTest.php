@@ -48,7 +48,6 @@ final class QueryHandlerTest extends KernelTestCase
         self::assertEquals(RequestFixture::PRODUCT_NAME, $product->name);
         self::assertEquals(RequestFixture::PRODUCT_AMOUNT, $product->amount);
         self::assertEquals(RequestFixture::PRODUCT_FILEPATH, $product->filePath);
-        self::assertEquals('RUB', $product->currency);
         self::assertEquals(new DateTimeImmutable()->format('Y-m-d'), $product->addedAt);
     }
 

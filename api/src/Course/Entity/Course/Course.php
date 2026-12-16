@@ -95,7 +95,7 @@ final class Course implements AggregateRoot
         $this->recordEvent(new CourseScheduledToRender($this->courseId->getValue()));
     }
 
-    public function markAsRendered(string $file, string $amount): void
+    public function markAsRendered(string $file): void
     {
         $this->status = Status::completed();
         $this->recordEvent(
@@ -104,7 +104,6 @@ final class Course implements AggregateRoot
                 $this->cipher,
                 $file,
                 $this->courseId->getValue(),
-                $amount
             )
         );
     }

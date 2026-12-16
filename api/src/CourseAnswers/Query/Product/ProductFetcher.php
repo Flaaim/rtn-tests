@@ -23,7 +23,6 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             p.cipher,
             p.course_id,
             p.amount,
-            p.currency,
             p.file_path,
             p.added_at,
             pc.name as category_name,
@@ -47,7 +46,6 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             'cipher' => $row['cipher'],
             'courseId' => $row['course_id'],
             'amount' => $row['amount'],
-            'currency' => $row['currency'],
             'filePath' => $row['file_path'],
             'addedAt' => $row['added_at'],
             'category' => [
@@ -65,7 +63,7 @@ final readonly class ProductFetcher implements ProductFetcherInterface
 
         $qb = $this->connection->createQueryBuilder();
 
-        $qb->select('p.product_id, p.name, p.cipher, p.amount, p.currency, p.added_at, pc.name as category_name')
+        $qb->select('p.product_id, p.name, p.cipher, p.amount, p.added_at, pc.name as category_name')
             ->leftJoin('p', 'product_categories', 'pc', 'p.category_id = pc.id')
             ->from('products', 'p');
 
@@ -90,7 +88,7 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             ->executeQuery()
             ->fetchOne();
 
-        $rows = $qb->select('p.product_id, p.name, p.cipher, p.amount, p.currency, p.added_at, pc.name as category_name')
+        $rows = $qb->select('p.product_id, p.name, p.cipher, p.amount, p.added_at, pc.name as category_name')
             ->orderBy('p.added_at', 'DESC')
             ->setFirstResult($offset)
             ->setMaxResults($limit)
@@ -111,7 +109,6 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             p.product_id,
             p.name,
             p.amount,
-            p.currency,
             p.file_path,
             p.added_at'
         )
@@ -138,7 +135,6 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             p.product_id,
             p.cipher,
             p.amount,
-            p.currency,
             p.course_id,
             p.added_at'
         )->from('products', 'p')

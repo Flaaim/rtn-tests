@@ -14,7 +14,6 @@ final readonly class ProductDTO
         public string $cipher,
         public string $courseId,
         public string $amount,
-        public string $currency,
         public string $filePath,
         public string $addedAt,
         public ?CategoryDTO $category = null,
@@ -36,7 +35,6 @@ final readonly class ProductDTO
             cipher: $data['cipher'],
             courseId: $data['courseId'],
             amount: $data['amount'],
-            currency: $data['currency'],
             filePath: $data['filePath'],
             addedAt: new DateTimeImmutable($data['addedAt'])->format('Y-m-d'),
             category: $category

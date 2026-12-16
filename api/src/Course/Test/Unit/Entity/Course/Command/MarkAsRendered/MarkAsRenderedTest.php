@@ -20,7 +20,7 @@ final class MarkAsRenderedTest extends TestCase
         $course = new CourseBuilder()
             ->build();
 
-        $course->markAsRendered('test.pdf', '350.00');
+        $course->markAsRendered('test.pdf');
 
         self::assertEquals(Status::completed(), $course->getStatus());
 
@@ -34,7 +34,6 @@ final class MarkAsRenderedTest extends TestCase
         self::assertEquals($course->getName(), $message->name);
         self::assertEquals($course->getCourseId()->getValue(), $message->courseId);
         self::assertEquals($course->getCipher(), $message->cipher);
-        self::assertEquals('350.00', $message->amount);
         self::assertEquals('test.pdf', $message->filePath);
     }
 }

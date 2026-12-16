@@ -7,6 +7,6 @@ namespace App\Course\Event;
 final class CourseProcessed
 {
     public function __construct(
-        public string $courseId,
+        public string $courseId
     ) {}
 }

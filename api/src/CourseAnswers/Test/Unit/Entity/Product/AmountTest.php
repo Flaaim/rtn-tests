@@ -9,13 +9,16 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @internal
+ * @coversNothing
+ */
 final class AmountTest extends TestCase
 {
     public function testSuccess(): void
     {
         $amount = new Amount('10.00');
         self::assertEquals('10.00', $amount->getValue());
-
     }
 
     public function testNullValue(): void

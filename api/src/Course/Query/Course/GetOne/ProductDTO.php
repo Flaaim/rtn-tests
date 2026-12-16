@@ -8,7 +8,6 @@ final readonly class ProductDTO
 {
     public function __construct(
         public string $amount,
-        public string $currency,
         public string $filePath,
         public string $addedAt
     ) {}
@@ -17,7 +16,6 @@ final readonly class ProductDTO
     {
         return new self(
             amount: $data['amount'],
-            currency: $data['currency'],
             filePath: $data['filePath'],
             addedAt: $data['addedAt']
         );

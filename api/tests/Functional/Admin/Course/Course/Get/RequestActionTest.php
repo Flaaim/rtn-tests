@@ -99,7 +99,6 @@ final class RequestActionTest extends WebTestCase
         self::assertNotNull($data['product']);
         $product = $data['product'];
         self::assertArrayHasKey('amount', $product);
-        self::assertArrayHasKey('currency', $product);
         self::assertArrayHasKey('filePath', $product);
         self::assertArrayHasKey('addedAt', $product);
 

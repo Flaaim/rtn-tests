@@ -7,7 +7,7 @@ namespace Tests\Functional\Admin\CourseAnswers\Product\ChangeCategory;
 use App\Auth\Entity\User\Email;
 use App\Auth\Entity\User\Role;
 use App\Auth\Test\Builder\UserBuilder;
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;

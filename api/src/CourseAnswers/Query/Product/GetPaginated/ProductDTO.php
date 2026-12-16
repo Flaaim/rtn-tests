@@ -15,7 +15,6 @@ final readonly class ProductDTO
         public string $name,
         public string $cipher,
         public string $amount,
-        public string $currency,
         public string $addedAt,
         public string $categoryName,
     ) {}
@@ -27,7 +26,6 @@ final readonly class ProductDTO
             name: $data['name'],
             cipher: $data['cipher'],
             amount: $data['amount'],
-            currency: $data['currency'],
             addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d'),
             categoryName: $data['category_name'] ?? self::DEFAULT_CATEGORY_NAME,
         );

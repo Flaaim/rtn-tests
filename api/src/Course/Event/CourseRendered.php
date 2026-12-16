@@ -10,7 +10,6 @@ final readonly class CourseRendered
         public string $name,
         public string $cipher,
         public string $filePath,
-        public string $courseId,
-        public string $amount
+        public string $courseId
     ) {}
 }

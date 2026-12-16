@@ -48,6 +48,5 @@ final class QueryHandlerTest extends KernelTestCase
         self::assertNotNull($product->addedAt);
         self::assertNotNull($product->cipher);
         self::assertNotNull($product->courseId);
-        self::assertNotNull($product->currency);
     }
 }

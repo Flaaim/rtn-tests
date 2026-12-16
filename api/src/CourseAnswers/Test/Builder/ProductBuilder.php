@@ -122,6 +122,8 @@ final class ProductBuilder
             $this->categoryId
         );
 
+        $product->releaseEvents();
+
         if ($this->status->isActive()) {
             $product->activate();
         }

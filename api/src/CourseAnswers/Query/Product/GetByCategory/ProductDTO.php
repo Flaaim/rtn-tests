@@ -11,7 +11,6 @@ final readonly class ProductDTO
         public string $name,
         public string $cipher,
         public string $amount,
-        public string $currency,
         public string $addedAt,
     ) {}
 }

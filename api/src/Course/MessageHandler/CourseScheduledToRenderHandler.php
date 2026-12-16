@@ -15,8 +15,6 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 #[AsMessageHandler]
 final readonly class CourseScheduledToRenderHandler
 {
-    public const string DEFAULT_AMOUNT = '350.00';
-
     public function __construct(
         private FileRendererFacade $fileRendererFacade,
         private CourseRepository $courses,
@@ -26,13 +24,12 @@ final readonly class CourseScheduledToRenderHandler
     public function __invoke(CourseScheduledToRender $event): void
     {
         $courseId = $event->courseId;
-        $amount = $event->amount ?? self::DEFAULT_AMOUNT;
 
         $course = $this->courses->get(new CourseId($courseId));
 
         $file = $this->fileRendererFacade->renderAndSave($courseId, $course->getQuestions());
 
-        $course->markAsRendered($file, $amount);
+        $course->markAsRendered($file);
 
         $this->flusher->flush();
     }

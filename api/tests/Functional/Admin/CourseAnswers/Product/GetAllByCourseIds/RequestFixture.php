@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Functional\Admin\CourseAnswers\Product\GetAllByCourseIds;
 
-use App\CourseAnswers\Entity\Payment\Amount;
+use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;
@@ -20,7 +20,6 @@ final class RequestFixture extends AbstractFixture
     public const string PRODUCT_ID_TWO = 'b9be2492-8746-4588-bed7-a5e41e463055';
     public const array COURSE_IDS = ['d81b39f0-321c-40fa-9bbc-88b444839d93', 'f3831b9c-b67a-4538-869e-499cedf8d4cb'];
 
-    public const string PRODUCT_CIPHER = 'ОТ 201.1';
     public const string PRODUCT_FILEPATH = 'file/test.pdf';
     public const string PRODUCT_AMOUNT = '450.00';
 
@@ -32,7 +31,7 @@ final class RequestFixture extends AbstractFixture
             ->withCourseId(self::COURSE_IDS[0])
             ->withFilePath(self::PRODUCT_FILEPATH)
             ->withAmount(new Amount(self::PRODUCT_AMOUNT))
-            ->withCipher(self::PRODUCT_CIPHER)
+            ->withCipher('ОТ 201.1')
             ->withSlug(self::PRODUCT_NAME_ONE)
             ->build();
         $manager->persist($oneProduct);
@@ -43,7 +42,7 @@ final class RequestFixture extends AbstractFixture
             ->withCourseId(self::COURSE_IDS[1])
             ->withFilePath(self::PRODUCT_FILEPATH)
             ->withAmount(new Amount(self::PRODUCT_AMOUNT))
-            ->withCipher(self::PRODUCT_CIPHER)
+            ->withCipher('ОТ 301.1')
             ->withSlug(self::PRODUCT_NAME_TWO)
             ->build();
         $manager->persist($secondProduct);

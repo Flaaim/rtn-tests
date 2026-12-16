@@ -34,6 +34,10 @@ final class Handler
             $command->cipher
         );
 
+        if ($command->renderToFile) {
+            $course->renderToFile();
+        }
+
         $this->courses->add($course);
 
         $this->flusher->flush();

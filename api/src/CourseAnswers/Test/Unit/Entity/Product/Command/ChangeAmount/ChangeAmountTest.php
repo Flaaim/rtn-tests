@@ -22,6 +22,7 @@ final class ChangeAmountTest extends TestCase
 
         $product->changeAmount(new Amount('150.00'));
 
+        self::assertNotNull($product->getAmount());
         self::assertEquals('150.00', $product->getAmount()->getValue());
     }
 }

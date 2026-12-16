@@ -52,29 +52,10 @@ final class CourseScheduledToRenderTest extends KernelTestCase
         self::assertInstanceOf(CourseRendered::class, $message);
         self::assertEquals(RequestFixture::COURSE_NAME, $message->name);
         self::assertEquals(RequestFixture::COURSE_CIPHER, $message->cipher);
-        self::assertEquals('450.00', $message->amount);
         self::assertEquals(RequestFixture::COURSE_ID, $message->courseId);
         $expectedFilePath = RequestFixture::COURSE_ID . \DIRECTORY_SEPARATOR . RequestFixture::COURSE_ID . '.pdf';
         self::assertEquals($expectedFilePath, $message->filePath);
 
         self::assertFileExists($this->fileSystemPath->getValue() . \DIRECTORY_SEPARATOR . $expectedFilePath);
-    }
-
-    public function testDefaultPrice(): void
-    {
-        /** @var InMemoryTransport $transport */
-        $transport = $this->container->get('messenger.transport.async_outbox');
-        $transport->reset();
-
-        $handler = $this->container->get(CourseScheduledToRenderHandler::class);
-        $event = new CourseScheduledToRender(
-            RequestFixture::COURSE_ID,
-        );
-
-        $handler($event);
-        $message = $transport->getSent()[0]->getMessage();
-
-        self::assertInstanceOf(CourseRendered::class, $message);
-        self::assertEquals('350.00', $message->amount);
     }
 }

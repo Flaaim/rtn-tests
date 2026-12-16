@@ -6,6 +6,7 @@ namespace App\CourseAnswers\Entity\Product;
 
 use App\CourseAnswers\Event\Product\ProductActivated;
 use App\CourseAnswers\Event\Product\ProductCreated;
+use App\CourseAnswers\Event\Product\ProductReRendered;
 use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
@@ -133,6 +134,18 @@ final class Product implements AggregateRoot
         $this->name = $name;
         $this->cipher = $cipher;
         $this->slug = $slug;
+    }
+
+    public function reRenderFile(string $filePath): void
+    {
+        $this->filePath = $filePath;
+        $this->addedAt = new DateTimeImmutable();
+        $this->recordEvent(
+            new ProductReRendered(
+                $this->getId()->getValue(),
+                $this->getName()
+            )
+        );
     }
 
     public function getAggregateId(): string
