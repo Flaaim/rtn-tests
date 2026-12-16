@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -22,12 +22,12 @@ import { CategoryDTO } from "@/interfaces/course-answers/category.interface";
 import { changeCategoryProductAction } from "@/actions/course-answers/product";
 
 const schema = z.object({
-  categoryId: z.string().uuid("Некорректный формат UUID"),
+  categoryId: z.string().min(1, "Выберите категорию").uuid("Некорректный формат UUID"),
 });
 
 interface ChangeCategoryProductDialogProps {
   productId: string;
-  currentCategory: { id: string; name: string };
+  currentCategory: { id: string; name: string } | null;
   categories: CategoryDTO[];
 }
 
@@ -68,16 +68,22 @@ export default function ChangeCategoryProductDialog({
   // Оптимизация: вычисляем плоский список только при изменении категорий или текущей категории
   const availableCategories = useMemo(() => {
     const flat = flattenCategories(categories);
-    return flat.filter((cat) => cat.id !== currentCategory.id);
-  }, [categories, currentCategory.id]);
+    return flat.filter((cat) => cat.id !== currentCategory?.id);
+  }, [categories, currentCategory?.id]);
 
   const form = useForm<ChangeCategoryFormData>({
     mode: "onSubmit",
     resolver: zodResolver(schema),
     defaultValues: {
-      categoryId: currentCategory.id,
+      categoryId: currentCategory?.id ?? "",
     },
   });
+
+  useEffect(() => {
+    form.reset({
+      categoryId: currentCategory?.id ?? "",
+    });
+  }, [currentCategory?.id, form]);
 
   async function onSubmit(values: ChangeCategoryFormData) {
     const result = await changeCategoryProductAction({
@@ -124,7 +130,13 @@ export default function ChangeCategoryProductDialog({
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {/* Исправлено: value вместо defaultValue */}
-                    <option value={currentCategory.id}>{currentCategory.name}</option>
+                    {currentCategory ? (
+                      <option value={currentCategory.id}>{currentCategory.name}</option>
+                    ) : (
+                      <option value="" disabled>
+                        — Выберите категорию —
+                      </option>
+                    )}
                     {availableCategories.map((cat) => (
                       <option
                         key={cat.id}

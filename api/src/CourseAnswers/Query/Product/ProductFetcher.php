@@ -49,10 +49,10 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             'amount' => $row['amount'],
             'filePath' => $row['file_path'],
             'addedAt' => $row['added_at'],
-            'category' => [
+            'category' => $row['category_id'] ? [
                 'categoryId' => $row['category_id'],
                 'name' => $row['category_name'],
-            ],
+            ] : null,
         ];
     }
 

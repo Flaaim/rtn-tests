@@ -8,14 +8,16 @@ use DateTimeImmutable;
 
 final readonly class ProductDTO
 {
+    public const string DEFAULT_CATEGORY_NAME = 'Отсутствует';
+
     public function __construct(
         public string $productId,
         public string $name,
         public string $cipher,
         public string $courseId,
-        public string $amount,
         public string $filePath,
         public string $addedAt,
+        public ?string $amount = null,
         public ?CategoryDTO $category = null,
     ) {}
 
@@ -34,9 +36,9 @@ final readonly class ProductDTO
             name: $data['name'],
             cipher: $data['cipher'],
             courseId: $data['courseId'],
-            amount: $data['amount'],
             filePath: $data['filePath'],
             addedAt: new DateTimeImmutable($data['addedAt'])->format('Y-m-d'),
+            amount: $data['amount'],
             category: $category
         );
     }

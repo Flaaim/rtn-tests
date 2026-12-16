@@ -11,7 +11,7 @@ final readonly class ProductDTO
     public function __construct(
         public string $productId,
         public string $addedAt,
-        public string $amount
+        public ?string $amount = null,
     ) {}
 
     public static function fromArray(array $data): self

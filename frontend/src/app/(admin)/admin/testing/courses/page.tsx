@@ -104,7 +104,9 @@ export default async function AdminCoursesPage({ searchParams }: AdminCoursesPag
                   <TableCell>
                     {course.product ? (
                       <div>
-                        {course.product.amount} | {formattedDate(course.product.addedAt)}
+                        <Link href={`/admin/course-answers/products/${course.product.productId}`}>
+                          {course.product.amount ?? "-"} | {formattedDate(course.product.addedAt)}
+                        </Link>
                       </div>
                     ) : (
                       "Не добавлен"

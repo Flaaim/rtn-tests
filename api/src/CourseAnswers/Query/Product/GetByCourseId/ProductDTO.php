@@ -11,9 +11,9 @@ final readonly class ProductDTO
     public function __construct(
         public string $productId,
         public string $name,
-        public string $amount,
         public string $filePath,
-        public string $addedAt
+        public string $addedAt,
+        public ?string $amount = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -21,9 +21,9 @@ final readonly class ProductDTO
         return new self(
             productId: $data['product_id'],
             name: $data['name'],
-            amount: $data['amount'],
             filePath: $data['file_path'],
-            addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d')
+            addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d'),
+            amount: $data['amount'],
         );
     }
 }

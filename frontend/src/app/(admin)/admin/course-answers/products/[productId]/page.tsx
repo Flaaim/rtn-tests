@@ -29,7 +29,7 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
 
   const categoriesTree = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
 
-  const currentCategory: { name: string; id: string } = product.category;
+  const currentCategory = product.category;
 
   const items = [
     { title: "Продукты", href: "/admin/course-answers/products" },
@@ -85,7 +85,7 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
               <div>
                 <p className="text-muted-foreground font-medium">Стоимость</p>
                 <p className="font-mono">
-                  {product.amount} {product.currency}
+                  {product?.amount ?? "-"}
                   <ChangeAmountProductDialog id={product.productId} amount={product.amount} />
                 </p>
               </div>
@@ -102,7 +102,7 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
             <div className="grid grid-cols-2 sm:grid-cols-2">
               <div>
                 <p className="text-muted-foreground font-medium">Категория:</p>
-                <p className="font-mono">{currentCategory.name}</p>
+                <p className="font-mono">{currentCategory?.name ?? "Без категории"}</p>
                 <ChangeCategoryProductDialog
                   productId={product.productId}
                   currentCategory={currentCategory}

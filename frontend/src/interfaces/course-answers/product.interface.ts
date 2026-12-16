@@ -27,10 +27,7 @@ export interface ProductFull {
   amount: string;
   addedAt: string;
   filePath: string;
-  category: {
-    name: string;
-    id: string;
-  };
+  category: { name: string; id: string } | null;
 }
 
 export interface ChangeAmountPayload {
@@ -63,5 +60,6 @@ export interface ProductPaymentResult {
   status: string;
   email: string;
   amount: string;
+  currency: string;
   createdAt: string;
 }

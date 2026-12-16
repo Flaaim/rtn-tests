@@ -14,9 +14,9 @@ final readonly class ProductDTO
         public string $productId,
         public string $name,
         public string $cipher,
-        public string $amount,
         public string $addedAt,
         public string $categoryName,
+        public ?string $amount = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -25,9 +25,9 @@ final readonly class ProductDTO
             productId: $data['product_id'],
             name: $data['name'],
             cipher: $data['cipher'],
-            amount: $data['amount'],
             addedAt: new DateTimeImmutable($data['added_at'])->format('Y-m-d'),
             categoryName: $data['category_name'] ?? self::DEFAULT_CATEGORY_NAME,
+            amount: $data['amount'],
         );
     }
 }

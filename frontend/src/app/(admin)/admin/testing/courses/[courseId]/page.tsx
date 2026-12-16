@@ -10,11 +10,11 @@ import RenameCourseDialog from "@/components/Admin/Course/RenameCourseDialog";
 import UpdateQuestionsCourseDialog from "@/components/Admin/Course/UpdateQuestionsCourseDialog";
 import QuestionSearchForm from "@/components/Admin/Course/QuestionSearchForm";
 import QuestionFormTypeBadge from "@/components/Admin/Domain/QuestionFormTypeBadge";
-import RenderCourseDialog from "@/components/Admin/Course/RenderCourseDialog";
 import { Button } from "@/components/ui/button";
 import CourseProtectedControl from "@/components/Admin/Course/CourseProtectedControl";
 import { Separator } from "@base-ui/react";
 import Link from "next/link";
+import RenderCourseButton from "@/components/Admin/Course/RenderCourseButton";
 
 interface CourseOverviewPageProps {
   params: Promise<{ courseId: string }>;
@@ -102,7 +102,7 @@ export default async function CourseOverviewPage({
       </div>
       <div className="space-y-4">
         <UpdateQuestionsCourseDialog id={course.courseId} />
-        <RenderCourseDialog id={course.courseId} />
+        <RenderCourseButton id={course.courseId} />
         <QuestionSearchForm />
         {product && (
           <div className="space-y-6">
@@ -126,9 +126,7 @@ export default async function CourseOverviewPage({
                   </div>
                   <div>
                     <p className="text-muted-foreground font-medium">Стоимость</p>
-                    <p className="font-mono">
-                      {product.amount} {product.currency}
-                    </p>
+                    <p className="font-mono">{product?.amount ?? "-"}</p>
                   </div>
                   <div>
                     <p className="text-muted-foreground font-medium">Дата создания</p>

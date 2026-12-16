@@ -30,7 +30,7 @@ export interface CourseItem {
 
 interface ProductShortDTO {
   productId: string;
-  amount: string;
+  amount?: string | null;
   addedAt: string;
 }
 
@@ -46,8 +46,7 @@ export interface CourseFull {
 }
 
 export interface ProductDTO {
-  amount: string;
-  currency: string;
+  amount?: string | null;
   filePath: string;
   addedAt: string;
 }
@@ -71,9 +70,4 @@ export interface CourseSelectOption {
   id: string;
   name: string;
   cipher: string;
-}
-
-export interface CourseRenderPayload {
-  id: string;
-  amount: string;
 }

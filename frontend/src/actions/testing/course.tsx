@@ -7,7 +7,6 @@ import { handleApiResponse } from "@/lib/handleApiResponse";
 import {
   AddCoursePayload,
   CourseFull,
-  CourseRenderPayload,
   CourseSelectOption,
   PaginatedCourses,
   RenameCoursePayload,
@@ -170,17 +169,14 @@ export async function fetchCourseQuestionsByIdsAction(
   }
 }
 
-export async function renderCourseAction(payload: CourseRenderPayload): Promise<ApiResponse<void>> {
+export async function renderCourseAction(id: string): Promise<ApiResponse<void>> {
   try {
-    const response = await apiFetch(API.course.render(payload.id), {
+    const response = await apiFetch(API.course.render(id), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({
-        amount: payload.amount,
-      }),
     });
     return handleApiResponse<void>(response);
   } catch (error) {
