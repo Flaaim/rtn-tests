@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Query\Product;
 
+use App\CourseAnswers\Entity\Product\Status;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
@@ -167,5 +168,21 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             ];
         }
         return $products;
+    }
+
+    public function isActive(string $courseId): bool
+    {
+        $result = $this->connection->createQueryBuilder()
+            ->select('1')
+            ->from('products', 'p')
+            ->where('p.course_id = :id')
+            ->andWhere('p.status = :status')
+            ->setParameter('id', $courseId)
+            ->setParameter('status', Status::ACTIVE)
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchOne();
+
+        return false !== $result;
     }
 }

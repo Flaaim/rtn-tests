@@ -96,7 +96,7 @@ final class ProductBuilder
     public function active(): self
     {
         $clone = clone $this;
-        $this->status = Status::active();
+        $clone->status = Status::active();
         return $clone;
     }
 
@@ -122,11 +122,11 @@ final class ProductBuilder
             $this->categoryId
         );
 
-        $product->releaseEvents();
-
         if ($this->status->isActive()) {
             $product->activate();
         }
+
+        $product->releaseEvents();
 
         return $product;
     }

@@ -15,4 +15,6 @@ interface ProductFetcherInterface
     public function getProducts(): array;
 
     public function getAllByCourseIds(array $courseIds): array;
+
+    public function isActive(string $courseId): bool;
 }
