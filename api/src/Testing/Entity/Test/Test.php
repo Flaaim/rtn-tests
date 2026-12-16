@@ -32,7 +32,7 @@ final class Test implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: 'test_id', unique: true)]
+        #[ORM\Column(type: 'test_id')]
         private TestId $id,
         #[ORM\Column(type: 'string')]
         private string $categoryId,

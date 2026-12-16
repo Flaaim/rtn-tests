@@ -17,7 +17,7 @@ final class Category implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(name: 'id', type: 'testing_category_id', unique: true)]
+        #[ORM\Column(name: 'id', type: 'testing_category_id')]
         private CategoryId $id,
         #[ORM\Column(type: 'string', length: 255)]
         private string $name,

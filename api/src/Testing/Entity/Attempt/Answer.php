@@ -18,7 +18,7 @@ final class Answer
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: 'attempt_answer_id', unique: true)]
+        #[ORM\Column(type: 'attempt_answer_id')]
         private AnswerId $id,
         #[ORM\Column(type: 'string')]
         private string $questionId,

@@ -22,7 +22,7 @@ final class Recipient implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[Column(type: 'recipient_id', unique: true)]
+        #[Column(type: 'recipient_id')]
         private RecipientId $recipientId,
         #[Column(type: 'string', length: 255)]
         private string $productId,

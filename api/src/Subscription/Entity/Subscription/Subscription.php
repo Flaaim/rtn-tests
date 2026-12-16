@@ -28,7 +28,7 @@ final class Subscription implements AggregateRoot
 
     private function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: 'subscription_id', unique: true)]
+        #[ORM\Column(type: 'subscription_id')]
         private SubscriptionId $id,
         #[ORM\Column(type: 'string')]
         private string $userId,

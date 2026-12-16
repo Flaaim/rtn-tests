@@ -19,7 +19,7 @@ final class Profile implements AggregateRoot
 
     private function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: 'profile_id', unique: true)]
+        #[ORM\Column(type: 'profile_id')]
         private ProfileId $id,
         #[ORM\Column(type: 'profile_email')]
         private Email $email,

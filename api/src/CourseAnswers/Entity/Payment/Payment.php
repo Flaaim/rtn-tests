@@ -23,7 +23,7 @@ final class Payment implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(name: 'payment_id', type: 'product_payment_id', unique: true)]
+        #[ORM\Column(name: 'payment_id', type: 'product_payment_id')]
         private PaymentId $id,
         #[ORM\Column(name: 'email', type: 'string', length: 64)]
         private string $email,

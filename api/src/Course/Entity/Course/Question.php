@@ -22,7 +22,7 @@ final class Question
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: 'string', unique: true)]
+        #[ORM\Column(type: 'string')]
         private string $id,
         #[ORM\Column(type: 'text')]
         private string $text,

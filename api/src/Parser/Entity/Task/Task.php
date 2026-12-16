@@ -25,7 +25,7 @@ final class Task implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[Column(type: 'task_id', unique: true)]
+        #[Column(type: 'task_id')]
         private TaskId $taskId,
         #[Column(type: 'parser_id')]
         private ParserId $parserId,

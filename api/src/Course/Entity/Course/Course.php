@@ -29,7 +29,7 @@ final class Course implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(name: 'course_id', type: 'course_id', unique: true)]
+        #[ORM\Column(name: 'course_id', type: 'course_id')]
         private CourseId $courseId,
         #[ORM\Column(type: 'string', length: 255)]
         private string $name,

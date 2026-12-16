@@ -23,7 +23,7 @@ final class Product implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(name: 'product_id', type: 'product_id', unique: true)]
+        #[ORM\Column(name: 'product_id', type: 'product_id')]
         private ProductId $productId,
         #[ORM\Column(type: 'string', length: 255)]
         private string $name,

@@ -24,7 +24,7 @@ final class Attempt implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(type: 'attempt_id', unique: true)]
+        #[ORM\Column(type: 'attempt_id')]
         private AttemptId $id,
         #[ORM\Column(type: 'string')]
         private string $testId,
