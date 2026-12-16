@@ -20,10 +20,12 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { addCourseAction } from "@/actions/testing/course";
+import {Switch} from "@/components/ui/switch";
 
 const schema = z.object({
   name: z.string(),
   cipher: z.string(),
+  renderToFile: z.boolean()
 });
 
 interface AddCourseDialogProps {
@@ -42,6 +44,7 @@ export default function AddCourseDialogFromTask({ draft }: AddCourseDialogProps)
       name: values.name,
       cipher: values.cipher,
       draft: draft,
+      renderToFile: values.renderToFile
     });
 
     if (!result.ok) {
@@ -61,6 +64,7 @@ export default function AddCourseDialogFromTask({ draft }: AddCourseDialogProps)
     defaultValues: {
       name: "",
       cipher: "",
+      renderToFile: false,
     },
   });
 
@@ -130,6 +134,25 @@ export default function AddCourseDialogFromTask({ draft }: AddCourseDialogProps)
                 </Field>
               )}
             ></Controller>
+          </FieldGroup>
+          <FieldGroup>
+            <Controller
+              control={form.control}
+              name="renderToFile"
+              render={({ field, fieldState }) => (
+                <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="renderToFile">Рендер файла с ответами</FieldLabel>
+                  <Switch
+                    id="renderToFile"
+                    name={field.name}
+                    checked={Boolean(field.value)}
+                    onCheckedChange={field.onChange}
+                    onBlur={field.onBlur}
+                    aria-invalid={fieldState.invalid}
+                  />
+                </Field>
+              )}
+            />
           </FieldGroup>
         </form>
         {form.formState.errors.root && (

@@ -26,6 +26,7 @@ export async function addCourseAction(payload: AddCoursePayload): Promise<ApiRes
         name: payload.name,
         cipher: payload.cipher,
         draft: payload.draft,
+        renderToFile: payload.renderToFile,
       }),
     });
 

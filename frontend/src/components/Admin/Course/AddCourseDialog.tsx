@@ -21,6 +21,7 @@ import { Upload } from "lucide-react";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 
 const schema = z.object({
   name: z.string(),
@@ -39,6 +40,7 @@ const schema = z.object({
       },
       { message: "Некорректный формат JSON" }
     ),
+  renderToFile: z.boolean(),
 });
 
 type AddCourseFormData = z.infer<typeof schema>;
@@ -55,6 +57,7 @@ export default function AddCourseDialog() {
       name: "",
       cipher: "",
       rawJson: "",
+      renderToFile: false,
     },
   });
 
@@ -63,6 +66,7 @@ export default function AddCourseDialog() {
       name: values.name,
       cipher: values.cipher,
       draft: values.rawJson,
+      renderToFile: values.renderToFile,
     });
 
     if (!result.ok) {
@@ -190,6 +194,25 @@ export default function AddCourseDialog() {
                 </Field>
               )}
             ></Controller>
+          </FieldGroup>
+          <FieldGroup>
+            <Controller
+              control={form.control}
+              name="renderToFile"
+              render={({ field, fieldState }) => (
+                <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="renderToFile">Рендер файла с ответами</FieldLabel>
+                  <Switch
+                    id="renderToFile"
+                    name={field.name}
+                    checked={Boolean(field.value)}
+                    onCheckedChange={field.onChange}
+                    onBlur={field.onBlur}
+                    aria-invalid={fieldState.invalid}
+                  />
+                </Field>
+              )}
+            />
           </FieldGroup>
         </form>
         {form.formState.errors.root && (
