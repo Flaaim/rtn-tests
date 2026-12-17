@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Entity\Product;
 
-use App\CourseAnswers\Event\Product\ProductActivated;
 use App\CourseAnswers\Event\Product\ProductCreated;
 use App\CourseAnswers\Event\Product\ProductReRendered;
 use App\SharedDomain\AggregateRoot;
@@ -123,6 +122,14 @@ final class Product implements AggregateRoot
             throw new DomainException('Can not activate product without category.');
         }
         $this->status = Status::active();
+    }
+
+    public function archive(): void
+    {
+        if ($this->status->isArchived()) {
+            return;
+        }
+        $this->status = Status::archived();
     }
 
     public function rename(string $name, string $cipher, string $slug): void
