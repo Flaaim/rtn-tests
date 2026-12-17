@@ -14,8 +14,9 @@ export interface ProductDTO {
   productId: string;
   name: string;
   cipher: string;
-  amount: string;
+  amount?: string | null;
   addedAt: string;
+  status: string;
   categoryName: string;
 }
 

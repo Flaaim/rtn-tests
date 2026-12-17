@@ -109,6 +109,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
               <TableHead>Название</TableHead>
               <TableHead>Шифр</TableHead>
               <TableHead>Стоимость</TableHead>
+              <TableHead>Статус</TableHead>
               <TableHead>Категория</TableHead>
               <TableHead>Дата добавления</TableHead>
               <TableHead>Быстрые действия</TableHead>
@@ -127,6 +128,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                 </TableCell>
                 <TableCell className="font-medium">{product.cipher}</TableCell>
                 <TableCell className="font-medium">{product?.amount ?? "-"}</TableCell>
+                <TableCell className="font-medium">{product.status}</TableCell>
                 <TableCell>{product.categoryName}</TableCell>
                 <TableCell className="font-medium">
                   {new Date(product.addedAt).toLocaleDateString("ru-RU")}
