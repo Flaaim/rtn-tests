@@ -17,8 +17,8 @@ import ProductSearch from "@/components/Admin/CourseAnswers/Product/ProductSearc
 import { fetchCategoryToSelectOption } from "@/actions/course-answers/category";
 import CategorySelect from "@/components/Admin/CourseAnswers/Product/CategorySelect";
 import { CategorySelectOption } from "@/interfaces/course-answers/category.interface";
-import ProductStatusBadge from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusBadge";
 import StatusSelect from "@/components/Admin/CourseAnswers/Product/StatusSelect";
+import ProductStatusControl from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusControl";
 
 interface AdminProductsPageProps {
   searchParams: Promise<{
@@ -133,9 +133,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                 </TableCell>
                 <TableCell className="font-medium">{product.cipher}</TableCell>
                 <TableCell className="font-medium">{product?.amount ?? "-"}</TableCell>
-                <TableCell className="font-medium">
-                  <ProductStatusBadge status={product.status} />
-                </TableCell>
+                <ProductStatusControl id={product.productId} initialStatus={product.status} />
                 <TableCell>{product.categoryName}</TableCell>
                 <TableCell className="font-medium">
                   {new Date(product.addedAt).toLocaleDateString("ru-RU")}

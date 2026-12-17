@@ -173,3 +173,26 @@ export async function changeCategoryProductAction(
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }
+
+export async function updateProductStatusAction(
+  id: string,
+  nextChecked: boolean
+): Promise<ApiResponse<void>> {
+  try {
+    const url = nextChecked
+      ? API.courseAnswers.product.activate(id)
+      : API.courseAnswers.product.archive(id);
+
+    const response = await apiFetch(url, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    return handleApiResponse<void>(response);
+  } catch (error) {
+    console.error("updateProductStatusAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}

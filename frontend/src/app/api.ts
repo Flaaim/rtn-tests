@@ -193,6 +193,8 @@ export const API = {
       getPaymentResult: (externalId: string) =>
         BASE_URL + `/v1/products/payments/${externalId}/result`,
       changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
+      activate: (id: string) => BASE_URL + `/v1/admin/products/${id}/activate`,
+      archive: (id: string) => BASE_URL + `/v1/admin/products/${id}/archive`,
     },
     recipient: {
       getPaginated: (page: number, perPage: number, search?: string) => {
