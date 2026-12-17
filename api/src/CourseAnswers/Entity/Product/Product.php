@@ -119,6 +119,9 @@ final class Product implements AggregateRoot
         if (null === $this->getAmount()) {
             throw new DomainException('Can not activate product without amount.');
         }
+        if (null === $this->getCategoryId()) {
+            throw new DomainException('Can not activate product without category.');
+        }
         $this->status = Status::active();
         $this->recordEvent(new ProductActivated(
             $this->getId()->getValue(),

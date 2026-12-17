@@ -29,7 +29,7 @@ final class ActivateTest extends TestCase
         self::assertTrue($product->getStatus()->isActive());
     }
 
-    public function testActivateWithAmount(): void
+    public function testActivateWithOutAmount(): void
     {
         $product = new Product(
             ProductId::generate(),
@@ -43,6 +43,24 @@ final class ActivateTest extends TestCase
 
         self::expectException(DomainException::class);
         self::expectExceptionMessage('Can not activate product without amount.');
+        $product->activate();
+    }
+
+    public function testActivateWithOutCategory(): void
+    {
+        $product = new Product(
+            ProductId::generate(),
+            'Оказание первой помощи пострадавщим',
+            'ОТ 201.1',
+            '16ededf8-9cc1-42a2-a978-8d64024796f4',
+            'test/file',
+            'product-test-slug',
+            new DateTimeImmutable('now'),
+            new Amount('100.00')
+        );
+
+        self::expectException(DomainException::class);
+        self::expectExceptionMessage('Can not activate product without category.');
         $product->activate();
     }
 
