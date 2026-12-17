@@ -123,10 +123,6 @@ final class Product implements AggregateRoot
             throw new DomainException('Can not activate product without category.');
         }
         $this->status = Status::active();
-        $this->recordEvent(new ProductActivated(
-            $this->getId()->getValue(),
-            $this->getName()
-        ));
     }
 
     public function rename(string $name, string $cipher, string $slug): void
