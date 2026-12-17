@@ -9,6 +9,7 @@ use App\CourseAnswers\Entity\Product\ProductRepository;
 use App\CourseAnswers\Service\Downloader\DirectoryCleanerInterface;
 use App\Infrastructure\Doctrine\Flusher;
 use App\SharedDomain\Filesystem\FileSystemPathInterface;
+use DomainException;
 
 final readonly class Handler
 {
@@ -22,6 +23,10 @@ final readonly class Handler
     public function handle(Command $command): void
     {
         $product = $this->products->get(new ProductId($command->productId));
+
+        if ($product->getStatus()->isActive()) {
+            throw new DomainException('Can not remove active product.');
+        }
 
         $productDir = $this->coursePath->getValue() . \DIRECTORY_SEPARATOR . $product->getCourseId();
 

@@ -102,6 +102,24 @@ final class RequestActionTest extends WebTestCase
         self::assertFileDoesNotExist($filePath);
     }
 
+    public function testRemoveActiveProduct(): void
+    {
+        $this->client->jsonRequest(
+            'DELETE',
+            '/v1/admin/products/' . RequestFixture::PRODUCT_ACTIVE_ID,
+            [],
+            $this->authHeaders($this->adminToken)
+        );
+
+        self::assertEquals(409, $this->client->getResponse()->getStatusCode());
+
+        self::assertJson($body = $this->client->getResponse()->getContent());
+
+        $data = Json::decode($body);
+
+        self::assertEquals(['message' => 'Can not remove active product.'], $data);
+    }
+
     public function testInvalid(): void
     {
         $this->client->jsonRequest(

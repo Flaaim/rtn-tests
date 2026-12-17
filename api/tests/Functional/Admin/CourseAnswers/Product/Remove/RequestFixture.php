@@ -20,7 +20,9 @@ final class RequestFixture extends AbstractFixture
 
     public const string USER_EMAIL = 'user@mail.ru';
     public const string USER_PASSWORD = 'user';
+
     public const string PRODUCT_ID = 'b0cf090c-8f57-443b-ba21-0d88b94eaa1c';
+    public const string PRODUCT_ACTIVE_ID = 'd3220f6a-e0a3-403d-96bb-157ea4cffce9';
     public const string COURSE_ID = 'd81b39f0-321c-40fa-9bbc-88b444839d93';
     public const string PRODUCT_CIPHER = 'ОТ 201.1';
     public const string PRODUCT_FILEPATH = 'd81b39f0-321c-40fa-9bbc-88b444839d93/test.pdf';
@@ -51,6 +53,17 @@ final class RequestFixture extends AbstractFixture
             ->withCipher(self::PRODUCT_CIPHER)
             ->build();
         $manager->persist($product);
+
+        $activeProduct = new ProductBuilder()
+            ->withProductId(new ProductId(self::PRODUCT_ACTIVE_ID))
+            ->withName('Активный продукт')
+            ->withCourseId('76001a7a-a4f8-4866-aba8-1ae216f5c7dd')
+            ->withAmount(new Amount(self::PRODUCT_AMOUNT))
+            ->withCipher('ОТ 203.1')
+            ->withSlug('active-product')
+            ->active()
+            ->build();
+        $manager->persist($activeProduct);
 
         $manager->flush();
     }

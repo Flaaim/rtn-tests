@@ -26,7 +26,7 @@ final class Product implements AggregateRoot
         private ProductId $productId,
         #[ORM\Column(type: 'string', length: 255)]
         private string $name,
-        #[ORM\Column(type: 'string', length: 25, unique: true)]
+        #[ORM\Column(type: 'string', length: 25)]
         private string $cipher,
         #[ORM\Column(type: 'string', length: 255, unique: true)]
         private string $courseId,
