@@ -68,7 +68,9 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             ->leftJoin('p', 'product_categories', 'pc', 'p.category_id = pc.id')
             ->from('products', 'p');
 
-        if (null !== $filter->categoryId) {
+        if ($filter->onlyWithoutCategory) {
+            $qb->andWhere($qb->expr()->isNull('p.category_id'));
+        } elseif (null !== $filter->categoryId) {
             $qb->andWhere('p.category_id = :categoryId')
                 ->setParameter('categoryId', $filter->categoryId);
         }

@@ -15,5 +15,6 @@ final readonly class Query
         public int $limit = 15,
         public ?string $search = null,
         public ?string $categoryId = null,
+        public bool $onlyWithoutCategory = false,
     ) {}
 }

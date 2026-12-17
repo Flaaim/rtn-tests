@@ -20,7 +20,8 @@ final readonly class QueryHandler
 
         $filter = new Filter(
             $query->search,
-            $query->categoryId
+            $query->categoryId,
+            $query->onlyWithoutCategory
         );
 
         $result = $this->products->getPaginated(

@@ -19,7 +19,13 @@ import CategorySelect from "@/components/Admin/CourseAnswers/Product/CategorySel
 import { CategorySelectOption } from "@/interfaces/course-answers/category.interface";
 
 interface AdminProductsPageProps {
-  searchParams: Promise<{ page?: string; perPage?: string; q?: string; categoryId?: string }>;
+  searchParams: Promise<{
+    page?: string;
+    perPage?: string;
+    q?: string;
+    categoryId?: string;
+    onlyWithoutCategory?: string;
+  }>;
 }
 function flattenCategories(
   categories: CategorySelectOption[],
@@ -46,10 +52,11 @@ function flattenCategories(
 }
 
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
-  const currentPage = Number((await searchParams).page) || 1;
-  const perPage = Number((await searchParams).perPage) || 15;
-  const search = String((await searchParams).q || "");
-  const categoryId = String((await searchParams).categoryId || "");
+  const params = await searchParams;
+  const currentPage = Number((await params).page) || 1;
+  const perPage = Number((await params).perPage) || 15;
+  const search = String((await params).q || "");
+  const categoryId = String((await params).categoryId || "");
 
   const [result, categoriesResult] = await Promise.all([
     fetchProductsPaginationAction(currentPage, perPage, search, categoryId),

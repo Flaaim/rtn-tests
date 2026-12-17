@@ -43,6 +43,7 @@ export default function CategorySelect({ items }: CategorySelectProps) {
       <option value="" defaultChecked={true}>
         -- Выберите категорию --
       </option>
+      <option value="none">Без категории</option>
       {items.map((cat) => (
         <option
           key={cat.categoryId}

@@ -20,12 +20,12 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { addCourseAction } from "@/actions/testing/course";
-import {Switch} from "@/components/ui/switch";
+import { Switch } from "@/components/ui/switch";
 
 const schema = z.object({
   name: z.string(),
   cipher: z.string(),
-  renderToFile: z.boolean()
+  renderToFile: z.boolean(),
 });
 
 interface AddCourseDialogProps {
@@ -44,7 +44,7 @@ export default function AddCourseDialogFromTask({ draft }: AddCourseDialogProps)
       name: values.name,
       cipher: values.cipher,
       draft: draft,
-      renderToFile: values.renderToFile
+      renderToFile: values.renderToFile,
     });
 
     if (!result.ok) {
