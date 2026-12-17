@@ -26,6 +26,7 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             p.amount,
             p.file_path,
             p.added_at,
+            p.status,
             pc.name as category_name,
             pc.id as category_id'
         )
@@ -49,6 +50,7 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             'amount' => $row['amount'],
             'filePath' => $row['file_path'],
             'addedAt' => $row['added_at'],
+            'status' => $row['status'],
             'category' => $row['category_id'] ? [
                 'categoryId' => $row['category_id'],
                 'name' => $row['category_name'],

@@ -17,6 +17,7 @@ final readonly class ProductDTO
         public string $courseId,
         public string $filePath,
         public string $addedAt,
+        public string $status,
         public ?string $amount = null,
         public ?CategoryDTO $category = null,
     ) {}
@@ -38,6 +39,7 @@ final readonly class ProductDTO
             courseId: $data['courseId'],
             filePath: $data['filePath'],
             addedAt: new DateTimeImmutable($data['addedAt'])->format('Y-m-d'),
+            status: $data['status'],
             amount: $data['amount'],
             category: $category
         );
