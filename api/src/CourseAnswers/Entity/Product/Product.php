@@ -134,6 +134,9 @@ final class Product implements AggregateRoot
 
     public function rename(string $name, string $cipher, string $slug): void
     {
+        if ($this->status->isActive()) {
+            throw new DomainException('Can not rename active product.');
+        }
         if ($this->slug === $slug) {
             return;
         }
