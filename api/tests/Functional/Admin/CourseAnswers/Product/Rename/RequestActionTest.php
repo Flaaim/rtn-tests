@@ -93,6 +93,27 @@ final class RequestActionTest extends WebTestCase
         self::assertEquals(RequestFixture::PRODUCT_NEW_CIPHER, $product->getCipher());
     }
 
+    public function testRenameActiveProduct(): void
+    {
+        $this->client->jsonRequest(
+            'PUT',
+            '/v1/admin/products/' . RequestFixture::PRODUCT_ACTIVE_ID . '/rename',
+            [
+                'name' => RequestFixture::PRODUCT_NEW_NAME,
+                'cipher' => RequestFixture::PRODUCT_NEW_CIPHER,
+            ],
+            $this->authHeaders($this->adminToken)
+        );
+
+        self::assertEquals(409, $this->client->getResponse()->getStatusCode());
+
+        self::assertJson($body = $this->client->getResponse()->getContent());
+
+        $data = Json::decode($body);
+
+        self::assertEquals(['message' => 'Can not rename active product.'], $data);
+    }
+
     public function testEmpty(): void
     {
         $this->client->jsonRequest(
