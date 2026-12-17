@@ -26,6 +26,7 @@ export interface ProductFull {
   cipher: string;
   courseId: string;
   amount: string;
+  status: string;
   addedAt: string;
   filePath: string;
   category: { name: string; id: string } | null;

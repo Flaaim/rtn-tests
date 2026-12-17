@@ -77,6 +77,11 @@ final readonly class ProductFetcher implements ProductFetcherInterface
                 ->setParameter('categoryId', $filter->categoryId);
         }
 
+        if (null !== $filter->status) {
+            $qb->andWhere('p.status = :status')
+                ->setParameter('status', $filter->status);
+        }
+
         if (null !== $filter->search) {
             $qb->andWhere(
                 $qb->expr()->or(

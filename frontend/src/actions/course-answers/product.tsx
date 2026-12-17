@@ -19,11 +19,12 @@ export async function fetchProductsPaginationAction(
   page: number,
   perPage: number,
   search: string,
-  categoryId: string
+  categoryId: string,
+  status: string
 ): Promise<ApiResponse<ListProductsDTO>> {
   try {
     const response = await apiFetch(
-      API.courseAnswers.product.getPaginated(page, perPage, search, categoryId),
+      API.courseAnswers.product.getPaginated(page, perPage, search, categoryId, status),
       {
         method: "GET",
         headers: {

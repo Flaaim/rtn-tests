@@ -18,6 +18,7 @@ import { fetchCategoryToSelectOption } from "@/actions/course-answers/category";
 import CategorySelect from "@/components/Admin/CourseAnswers/Product/CategorySelect";
 import { CategorySelectOption } from "@/interfaces/course-answers/category.interface";
 import ProductStatusBadge from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusBadge";
+import StatusSelect from "@/components/Admin/CourseAnswers/Product/StatusSelect";
 
 interface AdminProductsPageProps {
   searchParams: Promise<{
@@ -26,6 +27,7 @@ interface AdminProductsPageProps {
     q?: string;
     categoryId?: string;
     onlyWithoutCategory?: string;
+    status?: string;
   }>;
 }
 function flattenCategories(
@@ -58,9 +60,10 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
   const perPage = Number((await params).perPage) || 15;
   const search = String((await params).q || "");
   const categoryId = String((await params).categoryId || "");
+  const status = String((await params).status || "");
 
   const [result, categoriesResult] = await Promise.all([
-    fetchProductsPaginationAction(currentPage, perPage, search, categoryId),
+    fetchProductsPaginationAction(currentPage, perPage, search, categoryId, status),
     fetchCategoryToSelectOption(),
   ]);
 
@@ -101,6 +104,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
       <div className="flex gap-1">
         <ProductSearch />
         <CategorySelect items={flattenCat} />
+        <StatusSelect />
       </div>
 
       <div className="rounded-md border bg-white">

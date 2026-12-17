@@ -28,6 +28,7 @@ final class RequestAction
         $limit = $request->query->getInt('limit', 15);
         $search = $request->query->getString('search') ?: null;
         $categoryId = $request->query->getString('categoryId') ?: null;
+        $status = $request->query->getString('status') ?: null;
 
         $onlyWithoutCategory = false;
         if ('none' === $categoryId) {
@@ -35,7 +36,14 @@ final class RequestAction
             $categoryId = null;
         }
 
-        $query = new Query($page, $limit, $search, $categoryId, $onlyWithoutCategory);
+        $query = new Query(
+            $page,
+            $limit,
+            $search,
+            $categoryId,
+            $onlyWithoutCategory,
+            $status
+        );
 
         $this->validator->validate($query);
 

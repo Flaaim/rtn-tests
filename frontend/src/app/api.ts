@@ -169,13 +169,20 @@ export const API = {
       move: (id: string) => BASE_URL + `/v1/admin/answers/categories/${id}/move`,
     },
     product: {
-      getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {
+      getPaginated: (
+        page: number,
+        perPage: number,
+        search?: string,
+        categoryId?: string,
+        status?: string
+      ) => {
         const params = new URLSearchParams({
           page: String(page),
           limit: String(perPage),
         });
         if (search) params.set("search", search);
         if (categoryId) params.set("categoryId", categoryId);
+        if (status) params.set("status", status);
         return BASE_URL + `/v1/admin/products?${params.toString()}`;
       },
       remove: (id: string) => BASE_URL + `/v1/admin/products/${id}`,

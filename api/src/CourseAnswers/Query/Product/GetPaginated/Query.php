@@ -16,5 +16,6 @@ final readonly class Query
         public ?string $search = null,
         public ?string $categoryId = null,
         public bool $onlyWithoutCategory = false,
+        public ?string $status = null,
     ) {}
 }
