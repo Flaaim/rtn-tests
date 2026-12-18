@@ -47,6 +47,23 @@ export async function fetchCategoryTreeAction(): Promise<ApiResponse<CategoryDTO
   }
 }
 
+export async function fetchPublicCategoryTreeAction(): Promise<ApiResponse<CategoryDTO[]>> {
+  try {
+    const response = await apiFetch(API.courseAnswers.category.getAll(), {
+      method: "GET",
+      next: { revalidate: 3600 },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    return handleApiResponse<CategoryDTO[]>(response);
+  } catch (error) {
+    console.error("fetchCategoryTreeAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
 export async function addCategoryAction(payload: AddCategoryPayload): Promise<ApiResponse<void>> {
   try {
     const response = await apiFetch(API.courseAnswers.category.add(), {

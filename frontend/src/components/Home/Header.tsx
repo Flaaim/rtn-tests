@@ -19,7 +19,13 @@ export async function Header() {
             href="/catalog"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            Каталог
+            Тесты
+          </Link>
+          <Link
+            href="/products"
+            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Ответы
           </Link>
           <Button variant="default" size="sm">
             {isAuthenticated ? (

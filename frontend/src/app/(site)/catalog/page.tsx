@@ -15,7 +15,8 @@ const getCategoryIcon = (slug: string) => {
 
 export const metadata: Metadata = {
   title: "Каталог тестов",
-  description: "Выберите направление тестирования: охрана труда, пожарная безопасность и другие.",
+  description:
+    "Каталог тестов по промышленной безопасности (Ростехнадзор), энергобезопасности, охране труда и смежных направлений тестирования и проверки знаний",
 };
 
 export default async function CatalogPage() {
@@ -40,7 +41,7 @@ export default async function CatalogPage() {
             Главная
           </Link>
           <ChevronRight className="mx-2 h-4 w-4" />
-          <span className="text-foreground">Каталог</span>
+          <span className="text-foreground">Каталог тестов</span>
         </nav>
 
         <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">Каталог направлений</h1>
