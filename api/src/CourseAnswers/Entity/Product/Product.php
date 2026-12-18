@@ -104,6 +104,9 @@ final class Product implements AggregateRoot
 
     public function changeCategory(string $categoryId): void
     {
+        if ($this->status->isActive()) {
+            throw new DomainException('Can not change category an active product.');
+        }
         if ($this->categoryId === $categoryId) {
             return;
         }
