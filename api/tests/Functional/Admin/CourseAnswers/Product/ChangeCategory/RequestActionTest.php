@@ -90,6 +90,26 @@ final class RequestActionTest extends WebTestCase
         self::assertEquals(RequestFixture::NEW_CATEGORY_ID, $product->getCategoryId());
     }
 
+    public function testChangeCategoryActive(): void
+    {
+        $this->client->jsonRequest(
+            'PUT',
+            '/v1/admin/products/' . RequestFixture::PRODUCT_ACTIVE_ID . '/change-category',
+            [
+                'categoryId' => RequestFixture::NEW_CATEGORY_ID,
+            ],
+            $this->authHeaders($this->adminToken)
+        );
+
+        self::assertEquals(409, $this->client->getResponse()->getStatusCode());
+
+        self::assertJson($body = $this->client->getResponse()->getContent());
+
+        $data = Json::decode($body);
+
+        self::assertEquals(['message' => 'Can not change category an active product.'], $data);
+    }
+
     public function testNotFound(): void
     {
         $this->client->jsonRequest(
