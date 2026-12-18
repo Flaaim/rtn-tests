@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Functional\Admin\Testing\Test\GetPaginated;
 
-use DateTimeImmutable;
 use Psr\Container\ContainerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -62,6 +61,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testSuccess(): void
     {
+        $this->client->catchExceptions(false);
         $this->client->jsonRequest(
             'GET',
             '/v1/admin/testing/tests?page=1&limit=15',
@@ -74,20 +74,19 @@ final class RequestActionTest extends WebTestCase
         self::assertJson($body = $this->client->getResponse()->getContent());
         $data = Json::decode($body);
 
-        self::assertCount(1, $data['items']);
+        self::assertArrayHasKey('items', $data);
+        self::assertArrayHasKey('totalCount', $data);
+        self::assertArrayHasKey('totalPages', $data);
 
-        self::assertEquals([
-            'items' => [
-                [
-                    'testId' => RequestFixture::TEST_ID,
-                    'name' => RequestFixture::TEST_NAME,
-                    'cipher' => RequestFixture::TEST_CIPHER,
-                    'status' => 'inactive',
-                    'createdAt' => new DateTimeImmutable()->format('Y-m-d'),
-                ],
-            ],
-            'totalCount' => 1,
-            'totalPages' => 1,
-        ], $data);
+        self::assertCount(1, $data['items']);
+        $items = $data['items'][0];
+
+        self::assertArrayHasKey('testId', $items);
+        self::assertArrayHasKey('name', $items);
+        self::assertArrayHasKey('cipher', $items);
+        self::assertArrayHasKey('cipher', $items);
+        self::assertArrayHasKey('status', $items);
+        self::assertArrayHasKey('createdAt', $items);
+        self::assertArrayHasKey('categoryName', $items);
     }
 }

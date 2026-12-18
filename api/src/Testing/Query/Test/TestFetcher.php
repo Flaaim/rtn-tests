@@ -28,7 +28,8 @@ final readonly class TestFetcher implements TestFetcherInterface
 
         $qb = $this->connection->createQueryBuilder();
 
-        $qb->select('t.id, t.status, t.name, t.created_at, t.cipher')
+        $qb->select('t.id, t.status, t.name, t.created_at, t.cipher, tc.name as category_name')
+            ->leftJoin('t', 'test_categories', 'tc', 't.category_id = tc.id')
             ->from('tests', 't');
 
         if (null !== $filter->categoryId) {
@@ -49,7 +50,7 @@ final readonly class TestFetcher implements TestFetcherInterface
             ->executeQuery()
             ->fetchOne();
 
-        $rows = $qb->select('t.id, t.status, t.name, t.created_at, t.cipher')
+        $rows = $qb->select('t.id, t.status, t.name, t.created_at, t.cipher, tc.name as category_name')
             ->orderBy('t.name', 'ASC')
             ->setFirstResult($offset)
             ->setMaxResults($limit)

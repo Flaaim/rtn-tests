@@ -13,6 +13,7 @@ final class TestDTO
         public string $name,
         public string $cipher,
         public string $status,
+        public string $categoryName,
         public string $createdAt,
     ) {}
 
@@ -23,6 +24,7 @@ final class TestDTO
             name: $data['name'],
             cipher: $data['cipher'],
             status: $data['status'],
+            categoryName: $data['category_name'],
             createdAt: new DateTimeImmutable()->format('Y-m-d'),
         );
     }

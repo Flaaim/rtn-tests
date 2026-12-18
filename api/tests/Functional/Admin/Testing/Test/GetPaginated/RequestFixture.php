@@ -10,9 +10,10 @@ use App\Auth\Test\Builder\UserBuilder;
 use App\Testing\Entity\Test\TestId;
 use App\Testing\Test\Builder\TestBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-final class RequestFixture extends AbstractFixture
+final class RequestFixture extends AbstractFixture implements DependentFixtureInterface
 {
     public const string TEST_ID = '2a52f226-b514-4335-acd3-873c4771a97b';
     public const string TEST_NAME = 'Первая помощь';
@@ -29,6 +30,7 @@ final class RequestFixture extends AbstractFixture
             ->withId(new TestId(self::TEST_ID))
             ->withName(self::TEST_NAME)
             ->withCipher(self::TEST_CIPHER)
+            ->withCategoryId(CategoryFixture::CATEGORY_ID)
             ->build();
         $manager->persist($test);
 
@@ -48,5 +50,12 @@ final class RequestFixture extends AbstractFixture
         $manager->persist($user);
 
         $manager->flush();
+    }
+
+    public function getDependencies(): array
+    {
+        return [
+            CategoryFixture::class,
+        ];
     }
 }

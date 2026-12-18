@@ -11,6 +11,7 @@ export interface TestItem {
   name: string;
   cipher: string;
   status: string;
+  categoryName: string;
   createdAt: string;
 }
 export interface TestItemPublic {
