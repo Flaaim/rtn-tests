@@ -19,6 +19,7 @@ import { fetchCategoryToSelectOption, fetchCategoryTreeAction } from "@/actions/
 import TestSearch from "@/components/Admin/Testing/Test/TestSearch";
 import { CategorySelectOption } from "@/interfaces/category.interface";
 import CategorySelect from "@/components/Admin/Testing/Test/CategorySelect";
+import StatusSelect from "@/components/Admin/Testing/Test/StatusSelect";
 
 function flattenCategories(
   categories: CategorySelectOption[],
@@ -45,7 +46,13 @@ function flattenCategories(
 }
 
 interface AdminTestsPageProps {
-  searchParams: Promise<{ page?: string; perPage?: string; q?: string; categoryId?: string }>;
+  searchParams: Promise<{
+    page?: string;
+    perPage?: string;
+    q?: string;
+    categoryId?: string;
+    status?: string;
+  }>;
 }
 
 export default async function AdminTestsPage({ searchParams }: AdminTestsPageProps) {
@@ -54,9 +61,10 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
   const perPage = Number((await params).perPage) || 15;
   const search = String((await params).q || "");
   const categoryId = String((await params).categoryId || "");
+  const status = String((await params).status || "");
 
   const [result, categoriesResult, categoriesSelect] = await Promise.all([
-    fetchTestsPaginatedAction(currentPage, perPage, search, categoryId),
+    fetchTestsPaginatedAction(currentPage, perPage, search, categoryId, status),
     fetchCategoryTreeAction(),
     fetchCategoryToSelectOption(),
   ]);
@@ -98,6 +106,7 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
       <div className="flex gap-1">
         <TestSearch />
         <CategorySelect items={flattenCat} />
+        <StatusSelect />
       </div>
       <div className="rounded-md border bg-white">
         <Table>

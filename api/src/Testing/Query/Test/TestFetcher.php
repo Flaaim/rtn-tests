@@ -37,6 +37,11 @@ final readonly class TestFetcher implements TestFetcherInterface
                 ->setParameter('categoryId', $filter->categoryId);
         }
 
+        if (null !== $filter->status) {
+            $qb->andWhere('t.status = :status')
+                ->setParameter('status', $filter->status);
+        }
+
         if (null !== $filter->search) {
             $qb->andWhere($qb->expr()->or(
                 $qb->expr()->like('t.name', ':search'),

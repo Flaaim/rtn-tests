@@ -23,16 +23,20 @@ export async function fetchTestsPaginatedAction(
   page: number,
   perPage: number,
   search?: string,
-  categoryId?: string
+  categoryId?: string,
+  status?: string
 ): Promise<ApiResponse<PaginatedTests>> {
   try {
-    const response = await apiFetch(API.test.getPaginated(page, perPage, search, categoryId), {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-    });
+    const response = await apiFetch(
+      API.test.getPaginated(page, perPage, search, categoryId, status),
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      }
+    );
 
     return handleApiResponse<PaginatedTests>(response);
   } catch (error) {

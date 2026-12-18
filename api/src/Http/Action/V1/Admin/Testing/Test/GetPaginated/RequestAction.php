@@ -26,8 +26,9 @@ final class RequestAction
         $limit = $request->query->getInt('limit', 15);
         $search = $request->query->getString('search') ?: null;
         $categoryId = $request->query->getString('categoryId') ?: null;
+        $status = $request->query->getString('status') ?: null;
 
-        $query = new Query($page, $limit, $search, $categoryId);
+        $query = new Query($page, $limit, $search, $categoryId, $status);
 
         $this->validator->validate($query);
 

@@ -19,7 +19,8 @@ final readonly class QueryHandler
 
         $filter = new Filter(
             search: $query->search,
-            categoryId: $query->categoryId
+            categoryId: $query->categoryId,
+            status: $query->status
         );
 
         $result = $this->tests->getPaginated(

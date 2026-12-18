@@ -95,13 +95,20 @@ export const API = {
   },
   test: {
     add: () => BASE_URL + `/v1/admin/testing/tests`,
-    getPaginated: (page: number, perPage: number, search?: string, categoryId?: string) => {
+    getPaginated: (
+      page: number,
+      perPage: number,
+      search?: string,
+      categoryId?: string,
+      status?: string
+    ) => {
       const params = new URLSearchParams({
         page: String(page),
         perPage: String(perPage),
       });
       if (categoryId) params.set("categoryId", categoryId);
       if (search) params.set("search", search);
+      if (status) params.set("status", status);
       return BASE_URL + `/v1/admin/testing/tests?${params.toString()}`;
     },
     get: (id: string) => BASE_URL + `/v1/admin/testing/tests/${id}`,
