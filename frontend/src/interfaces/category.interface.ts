@@ -34,3 +34,10 @@ export interface CategoryFull {
   parentId: string | null;
   children: CategoryFull[] | [];
 }
+
+export interface CategorySelectOption {
+  categoryId: string;
+  name: string;
+  parentId: string | null;
+  children?: CategorySelectOption[];
+}

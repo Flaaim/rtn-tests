@@ -22,11 +22,10 @@ final class RequestAction
     #[Route('/v1/admin/testing/tests', name: 'admin.testing.tests.get.paginated', methods: ['GET'])]
     public function __invoke(Request $request): Response
     {
-        $queryParams = $request->query->all();
-        $page = isset($queryParams['page']) && is_numeric($queryParams['page']) ? (int)$queryParams['page'] : 1;
-        $limit = isset($queryParams['limit']) && is_numeric($queryParams['limit']) ? (int)$queryParams['limit'] : 15;
-        $search = isset($queryParams['search']) && \is_string($queryParams['search']) ? $queryParams['search'] : null;
-        $categoryId = isset($queryParams['categoryId']) && \is_string($queryParams['categoryId']) ? $queryParams['categoryId'] : null;
+        $page = $request->query->getInt('page', 1);
+        $limit = $request->query->getInt('limit', 15);
+        $search = $request->query->getString('search') ?: null;
+        $categoryId = $request->query->getString('categoryId') ?: null;
 
         $query = new Query($page, $limit, $search, $categoryId);
 

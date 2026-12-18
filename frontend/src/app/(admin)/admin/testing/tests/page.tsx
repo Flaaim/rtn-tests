@@ -15,24 +15,51 @@ import { TestItem } from "@/interfaces/test.interface";
 import AddTestDialog from "@/components/Admin/Testing/Test/AddTestDialog";
 import TestStatusControl from "@/components/Admin/Domain/Test/TestStatusControl";
 import RemoveTestDialog from "@/components/Admin/Testing/Test/RemoveTestDialog";
-import { fetchCategoryTreeAction } from "@/actions/testing/category";
+import { fetchCategoryToSelectOption, fetchCategoryTreeAction } from "@/actions/testing/category";
 import TestSearch from "@/components/Admin/Testing/Test/TestSearch";
+import { CategorySelectOption } from "@/interfaces/category.interface";
+import CategorySelect from "@/components/Admin/Testing/Test/CategorySelect";
+
+function flattenCategories(
+  categories: CategorySelectOption[],
+  level = 0
+): { categoryId: string; name: string; isLeaf: boolean }[] {
+  let result: { categoryId: string; name: string; isLeaf: boolean }[] = [];
+
+  for (const cat of categories) {
+    const hasChildren = cat.children && cat.children.length > 0;
+    const prefix = level > 0 ? "— ".repeat(level) : "";
+
+    result.push({
+      categoryId: cat.categoryId,
+      name: `${prefix}${cat.name}`,
+      isLeaf: !hasChildren, // Если нет детей, значит это конечная категория (лист)
+    });
+
+    if (hasChildren) {
+      result = result.concat(flattenCategories(cat.children || [], level + 1));
+    }
+  }
+
+  return result;
+}
 
 interface AdminTestsPageProps {
-  searchParams: Promise<{ page?: string; perPage?: string; q?: string }>;
+  searchParams: Promise<{ page?: string; perPage?: string; q?: string; categoryId?: string }>;
 }
 
 export default async function AdminTestsPage({ searchParams }: AdminTestsPageProps) {
-  const currentPage = Number((await searchParams).page) || 1;
-  const perPage = Number((await searchParams).perPage) || 15;
-  const search = String((await searchParams).q || "");
+  const params = await searchParams;
+  const currentPage = Number((await params).page) || 1;
+  const perPage = Number((await params).perPage) || 15;
+  const search = String((await params).q || "");
+  const categoryId = String((await params).categoryId || "");
 
-  const [result, categoriesResult] = await Promise.all([
-    fetchTestsPaginatedAction(currentPage, perPage, search),
+  const [result, categoriesResult, categoriesSelect] = await Promise.all([
+    fetchTestsPaginatedAction(currentPage, perPage, search, categoryId),
     fetchCategoryTreeAction(),
+    fetchCategoryToSelectOption(),
   ]);
-
-  const categoriesTree = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
 
   if (!result.ok || !result.data) {
     return (
@@ -56,6 +83,11 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
     );
   }
 
+  const categoriesTree = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
+  const categories = categoriesSelect.ok && categoriesSelect.data ? categoriesSelect.data : [];
+
+  const flattenCat = flattenCategories(categories);
+
   return (
     <div className="space-y-6">
       <AdminBreadcrumbs items={[{ title: "Тесты" }]} />
@@ -63,7 +95,10 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
         <h1 className="text-3xl font-bold">Тесты</h1>
         <AddTestDialog categories={categoriesTree} />
       </div>
-      <TestSearch />
+      <div className="flex gap-1">
+        <TestSearch />
+        <CategorySelect items={flattenCat} />
+      </div>
       <div className="rounded-md border bg-white">
         <Table>
           <TableHeader>

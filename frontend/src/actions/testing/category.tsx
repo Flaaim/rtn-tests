@@ -5,6 +5,7 @@ import {
   AddCategoryPayload,
   CategoryDTO,
   CategoryFull,
+  CategorySelectOption,
   ChangeDescriptionPayload,
   MoveCategoryPayload,
   RenameCategoryPayload,
@@ -157,6 +158,23 @@ export async function changeDescriptionCategoryAction(
     return handleApiResponse<void>(response);
   } catch (error) {
     console.error("changeDescriptionCategoryAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function fetchCategoryToSelectOption(): Promise<ApiResponse<CategorySelectOption[]>> {
+  try {
+    const response = await apiFetch(API.category.lookup(), {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+
+    return handleApiResponse<CategorySelectOption[]>(response);
+  } catch (error) {
+    console.error("fetchCategoryToSelectOption Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }

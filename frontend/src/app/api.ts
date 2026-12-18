@@ -135,6 +135,7 @@ export const API = {
     remove: (id: string) => BASE_URL + `/v1/admin/testing/categories/${id}`,
     changeDescription: (id: string) =>
       BASE_URL + `/v1/admin/testing/categories/${id}/change-description`,
+    lookup: () => BASE_URL + `/v1/admin/testing/categories/lookup`,
   },
   subscription: {
     getPaginatedByUser: (page: number, perPage: number) => {
