@@ -27,9 +27,11 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
   const perPage = Number((await searchParams).perPage) || 15;
   const search = String((await searchParams).q || "");
 
-  const result = await fetchTestsPaginatedAction(currentPage, perPage, search);
+  const [result, categoriesResult] = await Promise.all([
+    fetchTestsPaginatedAction(currentPage, perPage, search),
+    fetchCategoryTreeAction(),
+  ]);
 
-  const categoriesResult = await fetchCategoryTreeAction();
   const categoriesTree = categoriesResult.ok && categoriesResult.data ? categoriesResult.data : [];
 
   if (!result.ok || !result.data) {
