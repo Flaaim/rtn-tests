@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { TableCell } from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
 import { updateProductStatusAction } from "@/actions/course-answers/product";
 import ProductStatusBadge from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusBadge";
@@ -39,10 +38,8 @@ export default function ProductStatusControl({ id, initialStatus }: SwitchStatus
 
   return (
     <>
-      <TableCell className="font-medium">
+      <div className="grid grid-cols-2 font-medium font-medium">
         <ProductStatusBadge status={currentStatus} />
-      </TableCell>
-      <TableCell>
         <div className="flex items-center gap-2">
           <Switch
             id={`switch-${id}`}
@@ -54,7 +51,7 @@ export default function ProductStatusControl({ id, initialStatus }: SwitchStatus
             <span className="text-sm text-muted-foreground animate-pulse">Обновление...</span>
           )}
         </div>
-      </TableCell>
+      </div>
     </>
   );
 }

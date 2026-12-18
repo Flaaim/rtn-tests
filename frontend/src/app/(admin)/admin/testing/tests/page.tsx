@@ -70,7 +70,6 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
               <TableHead>Шифр</TableHead>
               <TableHead>Создан</TableHead>
               <TableHead>Статус</TableHead>
-              <TableHead>Активировать</TableHead>
               <TableHead>Удалить</TableHead>
             </TableRow>
           </TableHeader>
@@ -93,7 +92,9 @@ export default async function AdminTestsPage({ searchParams }: AdminTestsPagePro
                   <TableCell className="font-medium">
                     {new Date(test.createdAt).toLocaleDateString("ru-RU")}
                   </TableCell>
-                  <TestStatusControl id={test.testId} initialStatus={test.status} />
+                  <TableCell>
+                    <TestStatusControl id={test.testId} initialStatus={test.status} />
+                  </TableCell>
                   <TableCell>
                     <RemoveTestDialog id={test.testId} />
                   </TableCell>

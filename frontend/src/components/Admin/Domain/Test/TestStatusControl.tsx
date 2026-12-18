@@ -4,7 +4,6 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { updateStatusAction } from "@/actions/testing/test";
-import { TableCell } from "@/components/ui/table";
 import TestStatusBadge from "@/components/Admin/Domain/Test/TestStatusBadge";
 
 const STATUS_CONFIG: Record<string, boolean> = {
@@ -38,10 +37,8 @@ export default function TestStatusControl({ id, initialStatus }: SwitchStatusPro
 
   return (
     <>
-      <TableCell className="font-medium">
+      <div className="grid grid-cols-2 font-medium">
         <TestStatusBadge status={currentStatus} />
-      </TableCell>
-      <TableCell>
         <div className="flex items-center gap-2">
           <Switch
             id={`switch-${id}`}
@@ -53,7 +50,7 @@ export default function TestStatusControl({ id, initialStatus }: SwitchStatusPro
             <span className="text-sm text-muted-foreground animate-pulse">Обновление...</span>
           )}
         </div>
-      </TableCell>
+      </div>
     </>
   );
 }

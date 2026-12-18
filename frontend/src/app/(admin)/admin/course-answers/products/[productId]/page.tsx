@@ -8,7 +8,6 @@ import ChangeAmountProductDialog from "@/components/Admin/CourseAnswers/Product/
 import SendProductDialog from "@/components/Admin/CourseAnswers/Product/SendProductDialog";
 import ChangeCategoryProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeCategoryProductDialog";
 import { fetchCategoryTreeAction } from "@/actions/course-answers/category";
-import ProductStatusBadge from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusBadge";
 import ProductStatusControl from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusControl";
 
 interface ProductOverviewPageProps {
@@ -113,9 +112,7 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
               </div>
               <div>
                 <p className="text-muted-foreground font-medium">Статус</p>
-                <p className="font-mono">
-                  <ProductStatusControl id={product.productId} initialStatus={product.status} />
-                </p>
+                <ProductStatusControl id={product.productId} initialStatus={product.status} />
               </div>
             </div>
           </CardContent>

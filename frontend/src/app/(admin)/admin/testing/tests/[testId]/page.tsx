@@ -2,7 +2,6 @@ import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { TestFull, Ticket } from "@/interfaces/test.interface";
 import { fetchTestAction } from "@/actions/testing/test";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import TestStatusBadge from "@/components/Admin/Domain/Test/TestStatusBadge";
 import { ChangeCipherTestDialog } from "@/components/Admin/Testing/Test/ChangeCipherTestDialog";
 import RenameTestDialog from "@/components/Admin/Testing/Test/RenameTestDialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -30,6 +29,7 @@ import { Question } from "@/interfaces/task.interface";
 import AttemptBasedOnTicket from "@/components/Admin/Testing/Test/AttemptBasedOnTicket";
 import ChangeCategoryTestDialog from "@/components/Admin/Testing/Test/ChangeCategoryTestDialog";
 import { fetchCategoryTreeAction } from "@/actions/testing/category";
+import TestStatusControl from "@/components/Admin/Domain/Test/TestStatusControl";
 
 interface TestOverviewPageProps {
   params: Promise<{ testId: string }>;
@@ -104,9 +104,7 @@ export default async function TestOverviewPage({ params }: TestOverviewPageProps
               </div>
               <div>
                 <p className="text-muted-foreground font-medium">Статус</p>
-                <p className="font-mono">
-                  <TestStatusBadge status={test.status} />
-                </p>
+                <TestStatusControl id={test.id} initialStatus={test.status} />
               </div>
             </div>
 

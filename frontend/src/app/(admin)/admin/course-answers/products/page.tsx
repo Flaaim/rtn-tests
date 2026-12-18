@@ -133,7 +133,9 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                 </TableCell>
                 <TableCell className="font-medium">{product.cipher}</TableCell>
                 <TableCell className="font-medium">{product?.amount ?? "-"}</TableCell>
-                <ProductStatusControl id={product.productId} initialStatus={product.status} />
+                <TableCell>
+                  <ProductStatusControl id={product.productId} initialStatus={product.status} />
+                </TableCell>
                 <TableCell>{product.categoryName}</TableCell>
                 <TableCell className="font-medium">
                   {new Date(product.addedAt).toLocaleDateString("ru-RU")}
