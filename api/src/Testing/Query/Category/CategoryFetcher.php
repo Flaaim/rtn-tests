@@ -72,4 +72,13 @@ final class CategoryFetcher implements CategoryFetcherInterface
         }
         return $data;
     }
+
+    public function getLookupList(): array
+    {
+        $qb = $this->connection->createQueryBuilder();
+        return $qb->select('name, id, parent_id')
+            ->from('test_categories')
+            ->executeQuery()
+            ->fetchAllAssociative();
+    }
 }
