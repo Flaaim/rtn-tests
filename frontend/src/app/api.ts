@@ -99,8 +99,8 @@ export const API = {
       const params = new URLSearchParams({
         page: String(page),
         perPage: String(perPage),
-        categoryId: String(categoryId),
       });
+      if (categoryId) params.set("categoryId", categoryId);
       if (search) params.set("search", search);
       return BASE_URL + `/v1/admin/testing/tests?${params.toString()}`;
     },
