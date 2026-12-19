@@ -218,4 +218,40 @@ final readonly class ProductFetcher implements ProductFetcherInterface
             ->executeQuery()
             ->fetchAllAssociative();
     }
+
+    public function getBySlug(string $slug): array
+    {
+        $qb = $this->connection->createQueryBuilder();
+
+        $result = $qb->select(
+            '
+            p.product_id,
+            p.name,
+            p.cipher,
+            p.added_at,
+            p.amount
+            ',
+        )->from('products', 'p')
+            ->leftJoin('p', 'product_categories', 'c', 'p.category_id = c.id')
+            ->where('p.slug = :slug')
+            ->andWhere('p.status = :status')
+            ->setParameter('slug', $slug)
+            ->setParameter('status', Status::ACTIVE)
+            ->executeQuery();
+
+        $row = $result->fetchAssociative();
+
+        $product = [];
+        if (false !== $row) {
+            $product = [
+                'productId' => $row['product_id'],
+                'name' => $row['name'],
+                'amount' => $row['amount'],
+                'addedAt' => $row['added_at'],
+                'cipher' => $row['cipher'],
+            ];
+        }
+
+        return $product ?: [];
+    }
 }
