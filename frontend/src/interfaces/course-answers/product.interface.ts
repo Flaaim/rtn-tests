@@ -65,3 +65,13 @@ export interface ProductPaymentResult {
   currency: string;
   createdAt: string;
 }
+
+export interface ProductItemPublic {
+  id: string;
+  name: string;
+  slug: string;
+  amount: string;
+  cipher: string;
+  status: string;
+  addedAt: string;
+}

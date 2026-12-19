@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
     }
 
     return {
-      title: category.name,
+      title: `Тесты по направлению: ${category.name}`,
       description: category.description || `Перечень ${category.name}`,
     };
   } catch (error) {
@@ -79,7 +79,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </nav>
 
       <div className="space-y-4">
-        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">{category.name}</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+          Тесты по направлению: {category.name}
+        </h1>
         {category.description && (
           <p className="text-lg text-muted-foreground max-w-3xl">{category.description}</p>
         )}

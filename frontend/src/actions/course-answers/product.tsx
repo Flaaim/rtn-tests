@@ -8,6 +8,7 @@ import {
   CreatePaymentResponse,
   ListProductsDTO,
   ProductFull,
+  ProductItemPublic,
   ProductPaymentResult,
   SendProductPayload,
 } from "@/interfaces/course-answers/product.interface";
@@ -193,6 +194,25 @@ export async function updateProductStatusAction(
     return handleApiResponse<void>(response);
   } catch (error) {
     console.error("updateProductStatusAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function fetchPublicProductsByCategoryAction(
+  slug: string
+): Promise<ApiResponse<ProductItemPublic[]>> {
+  try {
+    const response = await apiFetch(API.courseAnswers.products.getByCategory(slug), {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+
+    return handleApiResponse<ProductItemPublic[]>(response);
+  } catch (error) {
+    console.error("fetchPublicProductsByCategoryAction Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }

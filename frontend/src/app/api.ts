@@ -203,6 +203,7 @@ export const API = {
       changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
       activate: (id: string) => BASE_URL + `/v1/admin/products/${id}/activate`,
       archive: (id: string) => BASE_URL + `/v1/admin/products/${id}/archive`,
+      getByCategory: (slug: string) => BASE_URL + `/v1/answers/categories/${slug}/products`,
     },
     recipient: {
       getPaginated: (page: number, perPage: number, search?: string) => {
