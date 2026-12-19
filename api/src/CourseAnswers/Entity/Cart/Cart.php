@@ -6,6 +6,7 @@ namespace App\CourseAnswers\Entity\Cart;
 
 use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
+use DomainException;
 
 final class Cart implements AggregateRoot
 {
@@ -13,7 +14,9 @@ final class Cart implements AggregateRoot
 
     public function __construct(
         private CartId $id,
+        /** @var Item[] $items */
         private array $items,
+        private string $userId
     ) {}
 
     public function getId(): CartId
@@ -24,6 +27,18 @@ final class Cart implements AggregateRoot
     public function getItems(): array
     {
         return $this->items;
+    }
+
+    public function getUserId(): string
+    {
+        return $this->userId;
+    }
+
+    public function addItem(Item $newItem): void
+    {
+        if (array_walk($this->items, static fn (Item $item): bool => $item->equals($newItem))) {
+            throw new DomainException('Item is already added.');
+        }
     }
 
     public function getAggregateId(): string
