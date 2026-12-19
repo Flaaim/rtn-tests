@@ -9,7 +9,6 @@ use App\Testing\Test\Builder\TestBuilder;
 use Doctrine\Common\DataFixtures\AbstractFixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
-use Tests\Functional\Admin\Testing\Category\GetOne\RequestFixture as CategoryGetOneFixture;
 
 final class RequestFixture extends AbstractFixture implements DependentFixtureInterface
 {
@@ -28,7 +27,7 @@ final class RequestFixture extends AbstractFixture implements DependentFixtureIn
     {
         $test = new TestBuilder()
             ->withId(new TestId(self::TEST_ID))
-            ->withCategoryId(CategoryGetOneFixture::CATEGORY_ID)
+            ->withCategoryId(CategoryFixture::CATEGORY_ID)
             ->withName(self::TEST_NAME)
             ->withCipher(self::TEST_CIPHER)
             ->withSlug(self::TEST_SLUG)
@@ -37,7 +36,7 @@ final class RequestFixture extends AbstractFixture implements DependentFixtureIn
 
         $testActive = new TestBuilder()
             ->withId(new TestId(self::TEST_ACTIVE_ID))
-            ->withCategoryId(CategoryGetOneFixture::CATEGORY_ID)
+            ->withCategoryId(CategoryFixture::CATEGORY_ID)
             ->withName(self::TEST_ACTIVE_NAME)
             ->withCipher(self::TEST_ACTIVE_CIPHER)
             ->withSlug(self::TEST_ACTIVE_SLUG)
@@ -51,7 +50,7 @@ final class RequestFixture extends AbstractFixture implements DependentFixtureIn
     public function getDependencies(): array
     {
         return [
-            CategoryGetOneFixture::class,
+            CategoryFixture::class,
         ];
     }
 }
