@@ -13,4 +13,15 @@ final readonly class ProductDTO
         public string $amount,
         public string $addedAt,
     ) {}
+
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            productId: $data['product_id'],
+            name: $data['name'],
+            cipher: $data['cipher'],
+            amount: $data['amount'],
+            addedAt: $data['added_at'],
+        );
+    }
 }

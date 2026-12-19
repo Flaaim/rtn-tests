@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Functional\CourseAnswers\Product\GetByCategory;
+
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Tests\Functional\FixturesLoader;
+use Tests\Functional\Json;
+
+/**
+ * @internal
+ * @coversNothing
+ */
+final class RequestActionTest extends WebTestCase
+{
+    private readonly KernelBrowser $client;
+    private readonly ContainerInterface $container;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->client = self::createClient();
+
+        $this->container = $this->client->getContainer();
+
+        $fixturesLoader = new FixturesLoader($this->container);
+        $fixturesLoader->loadFixtures([RequestFixture::class]);
+    }
+
+    public function testSuccess(): void
+    {
+        $this->client->catchExceptions(false);
+        $this->client->jsonRequest(
+            'GET',
+            '/v1/answers/categories/' . CategoryFixture::CATEGORY_SLUG . '/products',
+        );
+
+        self::assertEquals(200, $this->client->getResponse()->getStatusCode());
+
+        self::assertJson($body = $this->client->getResponse()->getContent());
+
+        $data = Json::decode($body);
+
+        self::assertCount(1, $data);
+
+        $product = $data[0];
+        self::assertArrayHasKey('productId', $product);
+        self::assertArrayHasKey('name', $product);
+        self::assertArrayHasKey('cipher', $product);
+        self::assertArrayHasKey('amount', $product);
+        self::assertArrayHasKey('addedAt', $product);
+    }
+}

@@ -194,4 +194,28 @@ final readonly class ProductFetcher implements ProductFetcherInterface
 
         return false !== $result;
     }
+
+    public function getByCategory(string $slug): array
+    {
+        $qb = $this->connection->createQueryBuilder();
+
+        return $qb->select(
+            '
+            p.product_id,
+            p.name,
+            p.cipher,
+            p.amount,
+            p.slug,
+            p.added_at'
+        )
+            ->from('products', 'p')
+            ->innerJoin('p', 'product_categories', 'c', 'p.category_id = c.id')
+            ->where('c.slug = :slug')
+            ->andWhere('p.status = :status')
+            ->setParameter('slug', $slug)
+            ->setParameter('status', Status::ACTIVE)
+            ->orderBy('p.name', 'ASC')
+            ->executeQuery()
+            ->fetchAllAssociative();
+    }
 }
