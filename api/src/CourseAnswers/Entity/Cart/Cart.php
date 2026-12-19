@@ -42,6 +42,14 @@ final class Cart implements AggregateRoot
         $this->items[] = $newItem;
     }
 
+    public function removeItem(Item $existingItem): void
+    {
+        $key = array_find_key($this->items, static fn (Item $item): bool => $item->equals($existingItem));
+        if (null !== $key) {
+            unset($this->items[$key]);
+        }
+    }
+
     public function getAggregateId(): string
     {
         return $this->id->getValue();
