@@ -36,9 +36,10 @@ final class Cart implements AggregateRoot
 
     public function addItem(Item $newItem): void
     {
-        if (array_walk($this->items, static fn (Item $item): bool => $item->equals($newItem))) {
+        if (array_filter($this->items, static fn (Item $item): bool => $item->equals($newItem))) {
             throw new DomainException('Item is already added.');
         }
+        $this->items[] = $newItem;
     }
 
     public function getAggregateId(): string
