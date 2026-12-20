@@ -1,7 +1,15 @@
 ---
--   name: Renew Certificates
-    hosts: site
-    remote_user: root
-    tasks:
-      -   name: Renew certificates
-          shell: "certbot renew"
+- name: Renew Certificates
+  hosts: site
+  remote_user: root
+  tasks:
+    - name: Find container using port 80
+      ansible.builtin.shell: docker ps --filter "publish=80" --format "{{ '{{.Names}}' }}"
+      register: web_container
+      changed_when: false
+
+    - name: Renew certificates
+      ansible.builtin.command: >
+        certbot renew
+        --pre-hook "docker stop {{ web_container.stdout }}"
+        --post-hook "docker start {{ web_container.stdout }}"
