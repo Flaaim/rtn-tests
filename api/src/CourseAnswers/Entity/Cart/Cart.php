@@ -4,14 +4,22 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Entity\Cart;
 
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
 use DomainException;
 
+#[ORM\Entity]
+#[ORM\Table(name: 'carts')]
 final class Cart
 {
     public function __construct(
+        #[ORM\Id]
+        #[ORM\Column(name: 'cart_id', type: 'cart_id', length: 36)]
         private CartId $id,
+        #[ORM\Column(type: Types::JSON, options: ['jsonb' => true])]
         /** @var Item[] $items */
         private array $items,
+        #[ORM\Column(type: 'string', length: 36)]
         private ?string $userId = null
     ) {}
 

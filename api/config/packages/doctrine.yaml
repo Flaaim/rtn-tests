@@ -48,6 +48,8 @@ doctrine:
             recipient_email: App\CourseAnswers\Entity\Recipient\EmailType
             product_payment_id: App\CourseAnswers\Entity\Payment\PaymentIdType
             product_category_id: App\CourseAnswers\Entity\Category\CategoryIdType
+
+            cart_id: App\CourseAnswers\Entity\Cart\CartIdType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
