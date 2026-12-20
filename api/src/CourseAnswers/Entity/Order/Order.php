@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\CourseAnswers\Entity\Order;
+
+use App\CourseAnswers\Entity\Recipient\Email;
+use App\CourseAnswers\Event\Order\OrderCreated;
+use App\SharedDomain\AggregateRoot;
+use App\SharedDomain\Event\EventTrait;
+use DateTimeImmutable;
+use DomainException;
+
+final class Order implements AggregateRoot
+{
+    use EventTrait;
+
+    private Status $status;
+    private ?DateTimeImmutable $paidAt = null;
+
+    public function __construct(
+        private OrderId $id,
+        private array $items,
+        private Email $email,
+        private DateTimeImmutable $createdAt,
+    ) {
+        if (empty($items)) {
+            throw new DomainException('Order must contain at least one item.');
+        }
+        $this->items = array_values($items);
+        $this->status = Status::pending();
+
+        $this->recordEvent(new OrderCreated($this->id->getValue(), $this->email->getValue()));
+    }
+
+    public function getId(): OrderId
+    {
+        return $this->id;
+    }
+
+    public function getItems(): array
+    {
+        return $this->items;
+    }
+
+    public function getEmail(): Email
+    {
+        return $this->email;
+    }
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function getPaidAt(): ?DateTimeImmutable
+    {
+        return $this->paidAt;
+    }
+
+    public function getStatus(): Status
+    {
+        return $this->status;
+    }
+
+    public function getAggregateId(): string
+    {
+        return $this->id->getValue();
+    }
+}
