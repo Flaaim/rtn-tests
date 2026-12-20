@@ -15,7 +15,7 @@ final readonly class RequestAction
         private QueryHandler $handler,
     ) {}
 
-    #[Route('/v1/answers/categories', name: 'testing.answers.get.tree', methods: ['GET'])]
+    #[Route('/v1/answers/categories', name: 'answers.categories.get.tree', methods: ['GET'])]
     public function __invoke(): Response
     {
         $result = $this->handler->handle();
