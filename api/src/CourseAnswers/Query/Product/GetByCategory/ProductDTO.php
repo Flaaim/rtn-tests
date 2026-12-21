@@ -12,6 +12,7 @@ final readonly class ProductDTO
         public string $cipher,
         public string $amount,
         public string $addedAt,
+        public string $slug,
     ) {}
 
     public static function fromArray(array $data): self
@@ -22,6 +23,7 @@ final readonly class ProductDTO
             cipher: $data['cipher'],
             amount: $data['amount'],
             addedAt: $data['added_at'],
+            slug: $data['slug']
         );
     }
 }

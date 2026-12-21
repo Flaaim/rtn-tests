@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ChevronRight, FileText, ArrowRight, Calendar } from "lucide-react";
-import { TestItemPublic } from "@/interfaces/test.interface";
 import { fetchPublicCategoryTreeAction } from "@/actions/course-answers/category";
 import { fetchPublicProductsByCategoryAction } from "@/actions/course-answers/product";
+import { ProductItemPublic } from "@/interfaces/course-answers/product.interface";
 
 interface SubcategoryPageProps {
   params: Promise<{ categorySlug: string; subcategorySlug: string }>;
@@ -57,16 +57,16 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
     notFound();
   }
 
-  const testsResult = await fetchPublicProductsByCategoryAction(subcategorySlug);
+  const productsResult = await fetchPublicProductsByCategoryAction(subcategorySlug);
 
-  if (!testsResult.ok || !testsResult.data) {
+  if (!productsResult.ok || !productsResult.data) {
     return (
       <div className="flex h-64 w-full items-center justify-center rounded-lg border border-dashed text-muted-foreground">
         Не удалось загрузить доступные ответы. Возможно они еще не добавлены...
       </div>
     );
   }
-  const tests = testsResult.data || [];
+  const products: ProductItemPublic[] = productsResult.data || [];
 
   return (
     <div className="space-y-8 pb-10">
@@ -76,12 +76,12 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
           Главная
         </Link>
         <ChevronRight className="mx-2 h-4 w-4 shrink-0" />
-        <Link href="/catalog" className="hover:text-foreground transition-colors">
+        <Link href="/products" className="hover:text-foreground transition-colors">
           Каталог
         </Link>
         <ChevronRight className="mx-2 h-4 w-4 shrink-0" />
         <Link
-          href={`/catalog/${categorySlug}`}
+          href={`/products/${categorySlug}`}
           className="hover:text-foreground transition-colors line-clamp-1 max-w-[150px] sm:max-w-none"
         >
           {parentCategory?.name}
@@ -100,14 +100,14 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
         )}
       </div>
 
-      {tests.length === 0 ? (
+      {products.length === 0 ? (
         <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
           В этом разделе пока нет доступных ответов.
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4">
-          {tests.map((test: TestItemPublic) => {
-            const formattedDate = new Date(test.createdAt).toLocaleDateString("ru-RU", {
+          {products.map((product: ProductItemPublic) => {
+            const formattedDate = new Date(product.addedAt).toLocaleDateString("ru-RU", {
               day: "2-digit",
               month: "2-digit",
               year: "numeric",
@@ -115,7 +115,7 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
 
             return (
               <Card
-                key={test.id}
+                key={product.productId}
                 className="group relative flex flex-col transition-colors duration-200 hover:border-primary/50 hover:shadow-sm"
               >
                 <CardHeader className="pb-3">
@@ -123,15 +123,15 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
                     <CardTitle className="flex items-start gap-3 text-xl leading-tight">
                       <FileText className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                       <Link
-                        href={`/catalog/${categorySlug}/${subcategorySlug}/${test.slug}`}
+                        href={`/catalog/${categorySlug}/${subcategorySlug}/${product.slug}`}
                         className="before:absolute before:inset-0 hover:text-primary focus:outline-none flex flex-col gap-1 sm:block"
                       >
                         {/* Выделяем шифр, чтобы он не сливался с текстом */}
-                        {test.cipher && (
-                          <span className="text-primary font-bold mr-2">{test.cipher}</span>
+                        {product.cipher && (
+                          <span className="text-primary font-bold mr-2">{product.cipher}</span>
                         )}
                         <span className="group-hover:text-primary transition-colors">
-                          {test.name}
+                          {product.name}
                         </span>
                       </Link>
                     </CardTitle>
@@ -145,14 +145,7 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
                 </CardHeader>
 
                 <CardContent className="mt-auto flex flex-col gap-4 relative z-10">
-                  {test.description && (
-                    <p className="text-muted-foreground line-clamp-2 text-sm md:text-base">
-                      {test.description}
-                    </p>
-                  )}
-
                   <div className="flex items-center text-sm font-medium text-muted-foreground transition-colors group-hover:text-primary pt-2">
-                    Перейти к билетам
                     <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
                 </CardContent>

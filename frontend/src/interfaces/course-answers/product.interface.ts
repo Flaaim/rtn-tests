@@ -67,7 +67,7 @@ export interface ProductPaymentResult {
 }
 
 export interface ProductItemPublic {
-  id: string;
+  productId: string;
   name: string;
   slug: string;
   amount: string;

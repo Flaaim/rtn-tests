@@ -202,7 +202,7 @@ export async function fetchPublicProductsByCategoryAction(
   slug: string
 ): Promise<ApiResponse<ProductItemPublic[]>> {
   try {
-    const response = await apiFetch(API.courseAnswers.products.getByCategory(slug), {
+    const response = await apiFetch(API.courseAnswers.product.getByCategory(slug), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
