@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Entity\Product;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use DomainException;
@@ -60,5 +61,16 @@ final readonly class ProductRepository
             ->andWhere('t.slug = :slug')
             ->setParameter(':slug', $slug)
             ->getQuery()->getSingleScalarResult() > 0;
+    }
+
+    public function findByIds(array $ids): array
+    {
+        return $this->repo->createQueryBuilder('t')
+            ->andWhere('t.productId IN (:ids)')
+            ->andWhere('t.status = :status')
+            ->setParameter('ids', $ids, ArrayParameterType::STRING)
+            ->setParameter('status', Status::ACTIVE)
+            ->getQuery()
+            ->getResult();
     }
 }

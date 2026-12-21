@@ -10,8 +10,8 @@ use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
-use DomainException;
 use Doctrine\ORM\Mapping as ORM;
+use DomainException;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'orders')]
@@ -34,6 +34,8 @@ final class Order implements AggregateRoot
         private Email $email,
         #[ORM\Column(type: 'datetime_immutable')]
         private DateTimeImmutable $createdAt,
+        #[ORM\Column(type: 'string', nullable: true)]
+        private ?string $userId = null,
     ) {
         if (empty($items)) {
             throw new DomainException('Order must contain at least one item.');
@@ -72,6 +74,11 @@ final class Order implements AggregateRoot
     public function getStatus(): Status
     {
         return $this->status;
+    }
+
+    public function getUserId(): ?string
+    {
+        return $this->userId;
     }
 
     public function getTotalAmount(): float

@@ -13,6 +13,10 @@ use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
 
+/**
+ * @internal
+ * @coversNothing
+ */
 final class RejectTest extends TestCase
 {
     public function testReject(): void

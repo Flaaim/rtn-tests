@@ -7,7 +7,6 @@ namespace App\CourseAnswers\Entity\Order;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\StringType;
 
-
 final class OrderIdType extends StringType
 {
     public const string NAME = 'order_id';

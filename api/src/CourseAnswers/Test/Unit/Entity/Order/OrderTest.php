@@ -35,6 +35,7 @@ final class OrderTest extends TestCase
         self::assertEquals($email, $order->getEmail());
         self::assertEquals($createdAt, $order->getCreatedAt());
         self::assertEquals(Status::pending(), $order->getStatus());
+        self::assertNull($order->getUserId());
 
         $messages = $order->releaseEvents();
         self::assertCount(1, $messages);
