@@ -123,7 +123,7 @@ export default async function SubcategoryPage({ params }: SubcategoryPageProps) 
                     <CardTitle className="flex items-start gap-3 text-xl leading-tight">
                       <FileText className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                       <Link
-                        href={`/catalog/${categorySlug}/${subcategorySlug}/${product.slug}`}
+                        href={`/products/${categorySlug}/${subcategorySlug}/${product.slug}`}
                         className="before:absolute before:inset-0 hover:text-primary focus:outline-none flex flex-col gap-1 sm:block"
                       >
                         {/* Выделяем шифр, чтобы он не сливался с текстом */}

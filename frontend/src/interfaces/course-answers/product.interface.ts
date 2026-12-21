@@ -75,3 +75,13 @@ export interface ProductItemPublic {
   status: string;
   addedAt: string;
 }
+
+export interface ProductPublicDTO {
+  productId: string;
+  name: string;
+  slug: string;
+  amount: string;
+  cipher: string;
+  status: string;
+  addedAt: string;
+}

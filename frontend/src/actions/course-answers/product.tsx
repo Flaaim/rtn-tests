@@ -10,6 +10,7 @@ import {
   ProductFull,
   ProductItemPublic,
   ProductPaymentResult,
+  ProductPublicDTO,
   SendProductPayload,
 } from "@/interfaces/course-answers/product.interface";
 import { apiFetch } from "@/lib/apiClient";
@@ -213,6 +214,25 @@ export async function fetchPublicProductsByCategoryAction(
     return handleApiResponse<ProductItemPublic[]>(response);
   } catch (error) {
     console.error("fetchPublicProductsByCategoryAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function fetchPublicProductBySlugAction(
+  slug: string
+): Promise<ApiResponse<ProductPublicDTO>> {
+  try {
+    const response = await apiFetch(API.courseAnswers.product.getBySlug(slug), {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+
+    return handleApiResponse<ProductPublicDTO>(response);
+  } catch (error) {
+    console.error("fetchPublicProductBySlugAction Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }
