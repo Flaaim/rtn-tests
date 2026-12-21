@@ -24,21 +24,23 @@ final class ProductSenderTest extends TestCase
     {
         $to = 'test@email.ru';
         $template = 'product/mail.html.twig';
-        $filePath = 'file/path.pdf';
-        $cipher = 'ОТ 201.18';
+        $filePaths = ['file/path.pdf'];
+        $orderId = '750b1535-4782-4db7-b33b-7f6a37f46ad8';
 
         $loader = new ArrayLoader([
-            $template => '<p>Template file: {cipher}</p>',
+            $template => '<p>Template file: {orderId}</p>',
         ]);
         $twig = new Environment($loader);
 
         $symfonyEmail = new SymfonyEmail()
             ->to($to)
             ->subject('Ответы на вопросы тестирования.')
-            ->addPart(new DataPart(
-                new File($filePath)
-            ))
-            ->html($twig->render($template, ['cipher' => $cipher]));
+            ->html($twig->render($template, ['orderId' => $orderId]));
+
+        foreach ($filePaths as $filePath) {
+            $symfonyEmail->addPart(new DataPart(new File($filePath)));
+        }
+
 
         $mailer = $this->createMock(MailerInterface::class);
         $mailer->expects(self::once())->method('send')
@@ -52,18 +54,18 @@ final class ProductSenderTest extends TestCase
 
         $sender = new ProductSender($mailer, $twig);
 
-        $sender->send($to, $filePath, $cipher);
+        $sender->send($to, $filePaths, $orderId);
     }
 
     public function testError(): void
     {
         $to = 'test@email.ru';
         $template = 'product/mail.html.twig';
-        $filePath = 'file/path.pdf';
-        $cipher = 'ОТ 201.18';
+        $filePaths = ['file/path.pdf'];
+        $orderId = '750b1535-4782-4db7-b33b-7f6a37f46ad8';
 
         $loader = new ArrayLoader([
-            $template => '<p>Template file: {cipher}</p>',
+            $template => '<p>Template file: {orderId}</p>',
         ]);
         $twig = new Environment($loader);
 
@@ -73,6 +75,6 @@ final class ProductSenderTest extends TestCase
         $sender = new ProductSender($mailer, $twig);
         self::expectException(TransportException::class);
 
-        $sender->send($to, $filePath, $cipher);
+        $sender->send($to, $filePaths, $orderId);
     }
 }

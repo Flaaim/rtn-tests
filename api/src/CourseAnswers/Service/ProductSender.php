@@ -21,18 +21,21 @@ final readonly class ProductSender
         private Environment $twig
     ) {}
 
-    public function send(string $email, string $filePath, string $cipher): void
+    public function send(string $email, array $filePaths, string $orderId): void
     {
         $message = new SymfonyEmail()
             ->subject('Ответы на вопросы тестирования.')
             ->to($email)
-            ->html($this->twig->render(self::TEMPLATE, ['cipher' => $cipher]));
+            ->html($this->twig->render(self::TEMPLATE, ['orderId' => $orderId]));
 
-        $message->addPart(
-            new DataPart(
-                new File($filePath)
-            )
-        );
+        foreach ($filePaths as $filePath) {
+            $message->addPart(
+                new DataPart(
+                    new File($filePath)
+                )
+            );
+        }
+
         try {
             $this->mailer->send($message);
         } catch (TransportExceptionInterface $e) {
