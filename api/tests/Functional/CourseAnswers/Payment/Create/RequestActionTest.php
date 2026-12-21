@@ -33,10 +33,10 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'POST',
-            '/v1/products/payments',
+            '/v1/orders/payments',
             [
-                'email' => 'test@email.ru',
-                'productId' => RequestFixture::PRODUCT_ID,
+                'email' => RequestFixture::EMAIL,
+                'orderId' => RequestFixture::ORDER_ID,
                 'returnUrl' => 'http://localhost:3000/products/callback',
             ]
         );

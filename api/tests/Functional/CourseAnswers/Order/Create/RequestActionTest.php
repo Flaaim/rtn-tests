@@ -40,6 +40,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest('POST', '/v1/answers/orders', [
             'items' => [RequestFixture::PRODUCT_ID_ONE, RequestFixture::PRODUCT_ID_TWO],
             'email' => 'test@email.ru',
+            'returnUrl' => 'http://localhost.ru',
         ]);
 
         self::assertEquals(201, $this->client->getResponse()->getStatusCode());
@@ -49,6 +50,18 @@ final class RequestActionTest extends WebTestCase
         $message = $transport->getSent()[0]->getMessage();
 
         self::assertInstanceOf(OrderCreated::class, $message);
+
+        self::assertJson($body = $this->client->getResponse()->getContent());
+
+        $data = Json::decode($body);
+
+        self::assertArrayHasKey('orderId', $data);
+        self::assertArrayHasKey('paymentId', $data);
+        self::assertArrayHasKey('confirmationUrl', $data);
+
+        self::assertNotNull($data['confirmationUrl']);
+        self::assertNotNull($data['orderId']);
+        self::assertNotNull($data['paymentId']);
     }
 
     public function testEmptyItems(): void
@@ -56,6 +69,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest('POST', '/v1/answers/orders', [
             'items' => [],
             'email' => 'test@email.ru',
+            'returnUrl' => 'http://localhost.ru',
         ]);
 
         self::assertEquals(422, $this->client->getResponse()->getStatusCode());
@@ -76,6 +90,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest('POST', '/v1/answers/orders', [
             'items' => ['b0cf090c-8f57-443b-ba21-0d88b94eaa1c', 'b9be2492-8746-4588-bed7-a5e41e463055'],
             'email' => 'invalid',
+            'returnUrl' => 'http://localhost.ru',
         ]);
 
         self::assertEquals(422, $this->client->getResponse()->getStatusCode());
@@ -94,6 +109,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest('POST', '/v1/answers/orders', [
             'items' => ['217b718f-b19d-4514-a94d-0e4b2110f527'],
             'email' => 'test@email.ru',
+            'returnUrl' => 'http://localhost.ru',
         ]);
 
         self::assertEquals(409, $this->client->getResponse()->getStatusCode());
@@ -110,6 +126,7 @@ final class RequestActionTest extends WebTestCase
         $this->client->jsonRequest('POST', '/v1/answers/orders', [
             'items' => [RequestFixture::PRODUCT_INACTIVE_ID],
             'email' => 'test@email.ru',
+            'returnUrl' => 'http://localhost.ru',
         ]);
 
         self::assertEquals(409, $this->client->getResponse()->getStatusCode());

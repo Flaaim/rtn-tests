@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Functional\CourseAnswers\Payment\Create;
 
+use App\CourseAnswers\Entity\Order\Order;
+use App\CourseAnswers\Entity\Order\OrderId;
+use App\CourseAnswers\Entity\Order\OrderItem;
 use App\CourseAnswers\Entity\Product\Amount;
 use App\CourseAnswers\Entity\Product\ProductId;
+use App\CourseAnswers\Entity\Recipient\Email;
 use App\CourseAnswers\Test\Builder\ProductBuilder;
+use DateTimeImmutable;
 use Doctrine\Common\DataFixtures\AbstractFixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -18,6 +23,9 @@ final class RequestFixture extends AbstractFixture
     public const string PRODUCT_FILEPATH = 'file/test.pdf';
     public const string PRODUCT_AMOUNT = '450.00';
 
+    public const string ORDER_ID = '750b1535-4782-4db7-b33b-7f6a37f46ad8';
+    public const string EMAIL = 'test@email.ru';
+
     public function load(ObjectManager $manager): void
     {
         $product = new ProductBuilder()
@@ -28,6 +36,14 @@ final class RequestFixture extends AbstractFixture
             ->withCipher(self::PRODUCT_CIPHER)
             ->build();
         $manager->persist($product);
+
+        $order = new Order(
+            new OrderId(self::ORDER_ID),
+            [new OrderItem(self::PRODUCT_ID, self::PRODUCT_AMOUNT)],
+            new Email(self::EMAIL),
+            new DateTimeImmutable()
+        );
+        $manager->persist($order);
 
         $manager->flush();
     }

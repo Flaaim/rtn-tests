@@ -8,6 +8,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class Query
 {
+    /** @psalm-suppress PossiblyUnusedMethod */
     public function __construct(
         #[Assert\Count(min: 1)]
         #[Assert\All(

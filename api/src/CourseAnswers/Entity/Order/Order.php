@@ -9,7 +9,6 @@ use App\CourseAnswers\Event\Order\OrderCreated;
 use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use DomainException;
 
@@ -28,7 +27,7 @@ final class Order implements AggregateRoot
         #[ORM\Column(name: 'id', type: 'order_id')]
         private OrderId $id,
         /** @var OrderItem[] $items */
-        #[ORM\Column(type: Types::JSON, options: ['jsonb' => true])]
+        #[ORM\Column(type: 'order_items', options: ['jsonb' => true])]
         private array $items,
         #[ORM\Column(type: 'recipient_email')]
         private Email $email,
@@ -39,6 +38,11 @@ final class Order implements AggregateRoot
     ) {
         if (empty($items)) {
             throw new DomainException('Order must contain at least one item.');
+        }
+        foreach ($items as $item) {
+            if (!$item instanceof OrderItem) {
+                throw new DomainException('Order must contain OrderItem objects.');
+            }
         }
         $this->items = array_values($items);
         $this->status = Status::pending();

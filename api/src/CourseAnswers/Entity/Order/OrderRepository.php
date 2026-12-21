@@ -6,6 +6,7 @@ namespace App\CourseAnswers\Entity\Order;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use DomainException;
 
 final class OrderRepository
 {
@@ -21,5 +22,14 @@ final class OrderRepository
     public function add(Order $order): void
     {
         $this->em->persist($order);
+    }
+
+    public function get(OrderId $orderId): Order
+    {
+        $order = $this->repo->find($orderId);
+        if (null === $order) {
+            throw new DomainException('Order not found.');
+        }
+        return $order;
     }
 }

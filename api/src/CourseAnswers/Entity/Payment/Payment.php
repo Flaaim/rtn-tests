@@ -23,12 +23,12 @@ final class Payment implements AggregateRoot
 
     public function __construct(
         #[ORM\Id]
-        #[ORM\Column(name: 'payment_id', type: 'product_payment_id')]
+        #[ORM\Column(name: 'payment_id', type: 'order_payment_id')]
         private PaymentId $id,
         #[ORM\Column(name: 'email', type: 'string', length: 64)]
         private string $email,
-        #[ORM\Column(name: 'product_id', type: 'string', length: 64)]
-        private string $productId,
+        #[ORM\Column(name: 'order_id', type: 'string', length: 64)]
+        private string $orderId,
         #[ORM\Column(name: 'external_id', type: 'string', length: 64, unique: true)]
         private string $externalId,
         #[ORM\Column(type: 'string', length: 16, enumType: PaymentStatus::class)]
@@ -61,9 +61,9 @@ final class Payment implements AggregateRoot
         return $this->confirmedAt;
     }
 
-    public function getProductId(): string
+    public function getOrderId(): string
     {
-        return $this->productId;
+        return $this->orderId;
     }
 
     public function getExternalId(): string
@@ -95,7 +95,7 @@ final class Payment implements AggregateRoot
 
         $this->recordEvent(new PaymentConfirmed(
             $this->email,
-            $this->productId,
+            $this->orderId,
         ));
     }
 

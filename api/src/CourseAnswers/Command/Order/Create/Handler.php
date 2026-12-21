@@ -14,7 +14,6 @@ use App\CourseAnswers\Entity\Recipient\Email;
 use App\Infrastructure\Doctrine\Flusher;
 use DateTimeImmutable;
 use DomainException;
-use Ramsey\Uuid\Uuid;
 
 final readonly class Handler
 {
@@ -26,7 +25,7 @@ final readonly class Handler
 
     public function handle(Command $command): void
     {
-        $orderId = new OrderId(Uuid::uuid4()->toString());
+        $orderId = new OrderId($command->orderId);
         $requestedIds = array_values(array_unique($command->items));
 
         $products = $this->products->findByIds($requestedIds);
@@ -37,14 +36,19 @@ final readonly class Handler
 
         /** @var Product[] $products */
         $orderItems = array_map(
-            static fn (Product $product): OrderItem => new OrderItem(
-                $product->getId()->getValue(),
-                $product->getAmount()->getValue()
-            ),
+            static function (Product $product) {
+                if (null === $product->getAmount() || null === $product->getAmount()->getValue()) {
+                    throw new DomainException('Amount of the product was not provided.');
+                }
+                return new OrderItem(
+                    $product->getId()->getValue(),
+                    $product->getAmount()->getValue()
+                );
+            },
             $products
         );
 
-        $order = new Order($orderId, $orderItems, new Email($command->email), new DateTimeImmutable());
+        $order = new Order($orderId, $orderItems, new Email($command->email), new DateTimeImmutable(), $command->userId);
 
         $this->orders->add($order);
 

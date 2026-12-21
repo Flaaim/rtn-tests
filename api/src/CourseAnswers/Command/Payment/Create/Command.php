@@ -11,9 +11,7 @@ final readonly class Command
     public function __construct(
         #[Assert\NotBlank]
         #[Assert\Uuid]
-        public string $productId,
-        #[Assert\Email]
-        public string $email,
+        public string $orderId,
         #[Assert\NotBlank]
         public string $returnUrl
     ) {}

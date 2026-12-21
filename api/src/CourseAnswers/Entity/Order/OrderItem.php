@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Entity\Order;
 
-final class OrderItem
+final readonly class OrderItem
 {
     public function __construct(
         private string $itemId,

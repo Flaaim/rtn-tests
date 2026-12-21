@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Command\Payment\Create;
 
+use App\CourseAnswers\Entity\Order\OrderId;
+use App\CourseAnswers\Entity\Order\OrderRepository;
 use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Payment\Payment;
 use App\CourseAnswers\Entity\Payment\PaymentId;
 use App\CourseAnswers\Entity\Payment\PaymentRepository;
 use App\CourseAnswers\Entity\Payment\PaymentStatus;
-use App\CourseAnswers\Entity\Product\ProductId;
-use App\CourseAnswers\Entity\Product\ProductRepository;
 use App\Infrastructure\Doctrine\Flusher;
 use App\Infrastructure\Payment\PaymentGatewayInterface;
 use App\Infrastructure\Payment\PaymentType;
@@ -21,22 +21,28 @@ final readonly class Handler
     public function __construct(
         private PaymentGatewayInterface $paymentGateway,
         private PaymentRepository $payments,
-        private ProductRepository $products,
+        private OrderRepository $orders,
         private Flusher $flusher
     ) {}
 
     public function handle(Command $command): array
     {
         $paymentId = PaymentId::generate();
-        $productId = $command->productId;
+        $orderId = $command->orderId;
 
-        $product = $this->products->get(new ProductId($productId));
-
-        $email = $command->email;
-        $amount = $product->getAmount();
-        if (null === $amount || null === $amount->getValue()) {
-            throw new DomainException('Amount is null.');
+        $order = $this->orders->get(new OrderId($orderId));
+        if (!$order->getStatus()->isPending()) {
+            throw new DomainException('Order status is not pending.');
         }
+
+        $email = $order->getEmail()->getValue();
+        $totalAmount = $order->getTotalAmount();
+
+        if ($totalAmount <= 0) {
+            throw new DomainException('Order total amount is zero.');
+        }
+
+        $totalAmount = number_format($totalAmount, 2, '.', '');
 
         $status = PaymentStatus::PENDING;
 
@@ -48,18 +54,18 @@ final readonly class Handler
 
         $gatewayResult = $this->paymentGateway->createPayment(
             $email,
-            $amount->getValue(),
+            $totalAmount,
             $returnUrl,
-            ['payment_type' => PaymentType::PRODUCT->value, 'payment_description' => 'Оплата ' . $product->getCipher()],
+            ['payment_type' => PaymentType::ORDER->value, 'payment_description' => 'Оплата заказа'],
         );
 
         $payment = new Payment(
             $paymentId,
             $email,
-            $productId,
+            $orderId,
             $gatewayResult->externalId,
             $status,
-            new Amount($amount->getValue()),
+            new Amount($totalAmount),
         );
 
         $this->payments->add($payment);

@@ -19,17 +19,15 @@ final readonly class RequestAction
         private Validator $validator
     ) {}
 
-    #[Route('/v1/products/payments', name: 'payment.products.create', methods: ['POST'])]
+    #[Route('/v1/orders/payments', name: 'payment.products.create', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         $body = $request->toArray();
-        $email = (string)($body['email'] ?? '');
-        $productId = (string)($body['productId'] ?? '');
+        $orderId = (string)($body['orderId'] ?? '');
         $returnUrl = (string)($body['returnUrl'] ?? '');
 
         $command = new Command(
-            productId: $productId,
-            email: $email,
+            orderId: $orderId,
             returnUrl: $returnUrl
         );
 

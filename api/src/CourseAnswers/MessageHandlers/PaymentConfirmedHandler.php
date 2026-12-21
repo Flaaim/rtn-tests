@@ -20,7 +20,7 @@ final readonly class PaymentConfirmedHandler
     public function __invoke(PaymentConfirmed $event): void
     {
         $this->messageBus->dispatch(new Command(
-            $event->productId,
+            $event->orderId,
             $event->email,
         ));
     }

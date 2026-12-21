@@ -7,5 +7,5 @@ namespace App\Infrastructure\Payment;
 enum PaymentType: string
 {
     case SUBSCRIPTION = 'subscription';
-    case PRODUCT = 'product';
+    case ORDER = 'order';
 }

@@ -49,7 +49,7 @@ final class RequestActionTest extends WebTestCase
                 'object' => [
                     'id' => RequestFixture::EXTERNAL_ID,
                     'status' => 'succeeded',
-                    'metadata' => ['payment_type' => PaymentType::PRODUCT->value],
+                    'metadata' => ['payment_type' => PaymentType::ORDER->value],
                 ],
             ],
         );
@@ -71,7 +71,7 @@ final class RequestActionTest extends WebTestCase
                 'object' => [
                     'id' => RequestFixture::EXTERNAL_ID_NOT_FOUND,
                     'status' => 'succeeded',
-                    'metadata' => ['payment_type' => PaymentType::PRODUCT->value],
+                    'metadata' => ['payment_type' => PaymentType::ORDER->value],
                 ],
             ],
         );

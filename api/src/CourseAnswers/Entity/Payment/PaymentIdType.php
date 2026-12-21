@@ -10,7 +10,7 @@ use Doctrine\DBAL\Types\StringType;
 /** @psalm-suppress UnusedClass */
 final class PaymentIdType extends StringType
 {
-    public const string NAME = 'product_payment_id';
+    public const string NAME = 'order_payment_id';
 
     public function convertToDatabaseValue($value, AbstractPlatform $platform): mixed
     {
