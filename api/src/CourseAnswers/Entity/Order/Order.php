@@ -64,6 +64,14 @@ final class Order implements AggregateRoot
         return $this->status;
     }
 
+    public function getTotalAmount(): float
+    {
+        return array_sum(array_map(
+            static fn (OrderItem $item): float => (float)$item->getAmount(),
+            $this->items,
+        ));
+    }
+
     public function markAsPaid(DateTimeImmutable $paidAt): void
     {
         if ($this->status === Status::Paid()) {
