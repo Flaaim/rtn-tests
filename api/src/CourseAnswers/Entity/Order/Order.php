@@ -9,20 +9,30 @@ use App\CourseAnswers\Event\Order\OrderCreated;
 use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
+use Doctrine\DBAL\Types\Types;
 use DomainException;
+use Doctrine\ORM\Mapping as ORM;
 
+#[ORM\Entity]
+#[ORM\Table(name: 'orders')]
 final class Order implements AggregateRoot
 {
     use EventTrait;
-
+    #[ORM\Column(type: 'order_status')]
     private Status $status;
+    #[ORM\Column(type: 'datetime_immutable', nullable: true)]
     private ?DateTimeImmutable $paidAt = null;
 
     public function __construct(
+        #[ORM\Id]
+        #[ORM\Column(name: 'id', type: 'order_id')]
         private OrderId $id,
         /** @var OrderItem[] $items */
+        #[ORM\Column(type: Types::JSON, options: ['jsonb' => true])]
         private array $items,
+        #[ORM\Column(type: 'recipient_email')]
         private Email $email,
+        #[ORM\Column(type: 'datetime_immutable')]
         private DateTimeImmutable $createdAt,
     ) {
         if (empty($items)) {
