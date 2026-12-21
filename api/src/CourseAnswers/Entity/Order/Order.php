@@ -70,6 +70,13 @@ final class Order implements AggregateRoot
         return $this->createdAt;
     }
 
+    public function getItemIds(): array
+    {
+        return array_map(function (OrderItem $item): string {
+            return $item->getItemId();
+        }, $this->items);
+    }
+
     public function getPaidAt(): ?DateTimeImmutable
     {
         return $this->paidAt;
