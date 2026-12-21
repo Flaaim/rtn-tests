@@ -21,4 +21,6 @@ interface ProductFetcherInterface
     public function getByCategory(string $slug): array;
 
     public function getBySlug(string $slug): array;
+
+    public function getAllByIds(array $ids): array;
 }

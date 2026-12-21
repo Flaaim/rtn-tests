@@ -254,4 +254,18 @@ final readonly class ProductFetcher implements ProductFetcherInterface
 
         return $product ?: [];
     }
+
+    public function getAllByIds(array $ids): array
+    {
+        $qb = $this->connection->createQueryBuilder();
+
+        return $qb->select('p.product_id, p.amount')
+            ->from('products', 'p')
+            ->where('p.product_id IN (:ids)')
+            ->andWhere('p.status = :status')
+            ->setParameter('status', Status::ACTIVE)
+            ->setParameter('ids', $ids, ArrayParameterType::STRING)
+            ->executeQuery()
+            ->fetchAllAssociative();
+    }
 }
