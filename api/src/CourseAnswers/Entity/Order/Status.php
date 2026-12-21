@@ -45,7 +45,7 @@ final class Status
         return self::PENDING === $this->value;
     }
 
-    public function rejected(): self
+    public static function rejected(): self
     {
         return new self(self::REJECTED);
     }

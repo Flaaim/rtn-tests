@@ -31,6 +31,6 @@ final class MarkAsPaidTest extends TestCase
 
         $order->markAsPaid(new DateTimeImmutable('now'));
 
-        self::assertEquals(Status::Paid(), $order->getStatus());
+        self::assertEquals(Status::paid(), $order->getStatus());
     }
 }

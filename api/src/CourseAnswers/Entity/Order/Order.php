@@ -74,7 +74,7 @@ final class Order implements AggregateRoot
 
     public function markAsPaid(DateTimeImmutable $paidAt): void
     {
-        if ($this->status === Status::Paid()) {
+        if ($this->status->isPaid()) {
             return;
         }
         if (!$this->status->isPending()) {
@@ -83,6 +83,17 @@ final class Order implements AggregateRoot
 
         $this->status = Status::Paid();
         $this->paidAt = $paidAt;
+    }
+
+    public function reject(): void
+    {
+        if ($this->status->isRejected()) {
+            return;
+        }
+        if (!$this->status->isPending()) {
+            throw new DomainException('Only pending order can be rejected.');
+        }
+        $this->status = Status::rejected();
     }
 
     public function getAggregateId(): string
