@@ -6,6 +6,7 @@ namespace App\CourseAnswers\Test\Unit\Entity\Order;
 
 use App\CourseAnswers\Entity\Order\Order;
 use App\CourseAnswers\Entity\Order\OrderId;
+use App\CourseAnswers\Entity\Order\OrderItem;
 use App\CourseAnswers\Entity\Order\Status;
 use App\CourseAnswers\Entity\Recipient\Email;
 use App\CourseAnswers\Event\Order\OrderCreated;
@@ -24,7 +25,7 @@ final class OrderTest extends TestCase
     {
         $order = new Order(
             $id = new OrderId(Uuid::uuid4()->toString()),
-            $items = ['7d1a8ea8-8419-4e7c-9682-1cf109bd3d62'],
+            $items = [new OrderItem('7d1a8ea8-8419-4e7c-9682-1cf109bd3d62', '450.00')],
             $email = new Email('test@email.ru'),
             $createdAt = new DateTimeImmutable('now'),
         );

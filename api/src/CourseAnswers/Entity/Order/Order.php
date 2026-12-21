@@ -20,6 +20,7 @@ final class Order implements AggregateRoot
 
     public function __construct(
         private OrderId $id,
+        /** @var OrderItem[] $items */
         private array $items,
         private Email $email,
         private DateTimeImmutable $createdAt,
