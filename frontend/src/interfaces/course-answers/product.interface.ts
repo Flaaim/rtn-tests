@@ -52,6 +52,11 @@ export interface CreatePaymentProductPayload {
   email: string;
 }
 
+export interface CreatePaymentOrderPayload {
+  items: string[];
+  email: string;
+}
+
 export interface CreatePaymentResponse {
   paymentId: string;
   confirmationUrl: string;

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, User } from "lucide-react";
 import { checkIsAuthenticated } from "@/actions/auth";
+import { CartSheet } from "@/components/Product/Cart/cart-sheet";
+import { CartButton } from "@/components/Product/Cart/CartButton";
 
 export async function Header() {
   const isAuthenticated = await checkIsAuthenticated();
@@ -27,6 +29,8 @@ export async function Header() {
           >
             Ответы
           </Link>
+          <CartButton />
+          <CartSheet />
           <Button variant="default" size="sm">
             {isAuthenticated ? (
               <Link href="/user/dashboard">

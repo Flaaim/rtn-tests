@@ -218,6 +218,9 @@ export const API = {
       remove: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}/remove`,
       get: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}`,
     },
+    order: {
+      createPayment: () => BASE_URL + `/v1/answers/orders`,
+    },
   },
   event: {
     getPaginated: (page: number, perPage: number, search?: string) => {

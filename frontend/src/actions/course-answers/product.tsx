@@ -4,6 +4,7 @@ import { ApiResponse } from "@/interfaces/response.interface";
 import {
   ChangeAmountPayload,
   ChangeCategoryProductPayload,
+  CreatePaymentOrderPayload,
   CreatePaymentProductPayload,
   CreatePaymentResponse,
   ListProductsDTO,
@@ -133,6 +134,29 @@ export async function createPaymentProductAction(
     return handleApiResponse<CreatePaymentResponse>(response);
   } catch (error) {
     console.error("createPaymentProductAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function createPaymentOrderAction(
+  payload: CreatePaymentOrderPayload
+): Promise<ApiResponse<CreatePaymentResponse>> {
+  try {
+    const response = await apiFetch(API.courseAnswers.order.createPayment(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        email: payload.email,
+        items: payload.items,
+        returnUrl: String(process.env.NEXT_PUBLIC_YOOKASSA_RETURN_PRODUCT_URL),
+      }),
+    });
+    return handleApiResponse<CreatePaymentResponse>(response);
+  } catch (error) {
+    console.error("createPaymentOrderAction Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }

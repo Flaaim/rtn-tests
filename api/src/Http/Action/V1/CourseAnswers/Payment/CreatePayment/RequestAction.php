@@ -19,7 +19,7 @@ final readonly class RequestAction
         private Validator $validator
     ) {}
 
-    #[Route('/v1/orders/payments', name: 'payment.products.create', methods: ['POST'])]
+    #[Route('/v1/orders/payments', name: 'payment.orders.create', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
         $body = $request->toArray();
