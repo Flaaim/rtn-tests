@@ -84,6 +84,8 @@ framework:
             'App\CourseAnswers\Command\Payment\Fail\Command': sync
             'App\CourseAnswers\Event\Order\OrderCreated': async_outbox
             'App\CourseAnswers\Event\Payment\PaymentConfirmed': async_outbox
+            'App\CourseAnswers\Event\Product\ProductCreated': async_outbox
+            'App\CourseAnswers\Event\Product\ProductReRendered': async_outbox
 
 when@test:
     framework:
