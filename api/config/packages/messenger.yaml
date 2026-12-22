@@ -78,12 +78,12 @@ framework:
             'App\Testing\Command\Attempt\Launch\Command': sync
             'App\Testing\Command\Attempt\DemoLaunch\Command': sync
 
-            'App\CourseAnswers\Command\Product\Send\Command': sync
             'App\CourseAnswers\Event\Recipient\RecipientCreated': async_outbox
             'App\CourseAnswers\Event\Recipient\RecipientRemoved': async_outbox
             'App\CourseAnswers\Command\Payment\Confirm\Command': sync
             'App\CourseAnswers\Command\Payment\Fail\Command': sync
             'App\CourseAnswers\Event\Order\OrderCreated': async_outbox
+            'App\CourseAnswers\Event\Payment\PaymentConfirmed': async_outbox
 
 when@test:
     framework:

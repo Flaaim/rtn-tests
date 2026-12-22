@@ -6,11 +6,13 @@ namespace Tests\Functional\CourseAnswers\Payment\Confirm;
 
 use App\CourseAnswers\Entity\Payment\PaymentRepository;
 use App\CourseAnswers\Entity\Payment\PaymentStatus;
+use App\CourseAnswers\Event\Payment\PaymentConfirmed;
 use App\Infrastructure\Payment\PaymentType;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Container\ContainerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 use Tests\Functional\FixturesLoader;
 
 /**
@@ -40,7 +42,10 @@ final class RequestActionTest extends WebTestCase
 
     public function testSuccess(): void
     {
-        $this->client->catchExceptions(false);
+        /** @var InMemoryTransport $transport */
+        $transport = $this->client->getContainer()->get('messenger.transport.async_outbox');
+        $transport->reset();
+
         $this->client->jsonRequest(
             'POST',
             '/v1/payment-events',
@@ -59,6 +64,13 @@ final class RequestActionTest extends WebTestCase
         $payment = $this->payments->findByExternalId(RequestFixture::EXTERNAL_ID);
 
         self::assertEquals(PaymentStatus::SUCCEEDED, $payment->getStatus());
+
+        self::assertCount(1, $transport->getSent());
+        $message = $transport->getSent()[0]->getMessage();
+
+        self::assertInstanceOf(PaymentConfirmed::class, $message);
+        self::assertEquals(ProductFixture::ORDER_ID, $message->orderId);
+        self::assertEquals(RequestFixture::EMAIL, $message->email);
     }
 
     public function testExternalIdNotFound(): void

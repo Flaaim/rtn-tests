@@ -24,7 +24,7 @@ final class Recipient implements AggregateRoot
         #[ORM\Column(type: 'recipient_id')]
         private RecipientId $recipientId,
         #[ORM\Column(type: 'string', length: 255)]
-        private string $productId,
+        private string $orderId,
         #[ORM\Column(type: 'recipient_email')]
         private Email $email,
         #[ORM\Column(type: 'datetime_immutable')]
@@ -38,7 +38,7 @@ final class Recipient implements AggregateRoot
 
         $this->recordEvent(new RecipientCreated(
             $this->recipientId->getValue(),
-            $this->productId,
+            $this->orderId,
             $this->email->getValue()
         ));
     }
@@ -48,9 +48,9 @@ final class Recipient implements AggregateRoot
         return $this->recipientId;
     }
 
-    public function getProductId(): string
+    public function getOrderId(): string
     {
-        return $this->productId;
+        return $this->orderId;
     }
 
     public function getEmail(): Email

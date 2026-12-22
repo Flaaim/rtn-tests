@@ -105,6 +105,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testSuccess(): void
     {
+        $this->client->catchExceptions(false);
         $this->client->jsonRequest(
             'GET',
             '/v1/admin/answers/recipients/' . RequestFixture::RECIPIENT_ID,
@@ -121,14 +122,23 @@ final class RequestActionTest extends WebTestCase
         self::assertArrayHasKey('recipientId', $data);
         self::assertArrayHasKey('email', $data);
         self::assertArrayHasKey('status', $data);
-        self::assertArrayHasKey('product', $data);
+        self::assertArrayHasKey('order', $data);
         self::assertArrayHasKey('createdAt', $data);
         self::assertArrayHasKey('failedReason', $data);
         self::assertArrayHasKey('sendAt', $data);
+        self::assertArrayHasKey('products', $data);
 
-        $product = $data['product'];
+        $order = $data['order'];
+        self::assertArrayHasKey('orderId', $order);
+        self::assertArrayHasKey('status', $order);
+        self::assertArrayHasKey('paidAt', $order);
+
+        $products = $data['products'];
+        self::assertCount(1, $products);
+
+        $product = $products[0];
         self::assertArrayHasKey('productId', $product);
-        self::assertArrayHasKey('name', $product);
         self::assertArrayHasKey('cipher', $product);
+        self::assertArrayHasKey('name', $product);
     }
 }

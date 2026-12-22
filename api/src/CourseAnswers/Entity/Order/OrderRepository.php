@@ -32,4 +32,9 @@ final class OrderRepository
         }
         return $order;
     }
+
+    public function hasById(OrderId $orderId): bool
+    {
+        return $this->repo->count(['orderId' => $orderId->getValue()]) > 0;
+    }
 }

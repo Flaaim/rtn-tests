@@ -12,7 +12,7 @@ use DateTimeImmutable;
 final class RecipientBuilder
 {
     private RecipientId $recipientId;
-    private string $productId;
+    private string $orderId;
     private Email $email;
     private bool $isSent = false;
     private DateTimeImmutable $sentAt;
@@ -20,7 +20,7 @@ final class RecipientBuilder
     public function __construct()
     {
         $this->recipientId = new RecipientId('9a28a972-3ce3-4b43-9ed6-964df29c134c');
-        $this->productId = '5dc715b0-f5f1-43e0-9492-71a6adbb09a4';
+        $this->orderId = '5dc715b0-f5f1-43e0-9492-71a6adbb09a4';
         $this->email = new Email('test@mail.ru');
         $this->sentAt = new DateTimeImmutable();
     }
@@ -34,10 +34,10 @@ final class RecipientBuilder
     }
 
     /** @psalm-suppress PossiblyUnusedMethod */
-    public function withProductId(string $productId): self
+    public function withOrderId(string $orderId): self
     {
         $clone = clone $this;
-        $clone->productId = $productId;
+        $clone->orderId = $orderId;
         return $clone;
     }
 
@@ -61,7 +61,7 @@ final class RecipientBuilder
     {
         $recipient = new Recipient(
             $this->recipientId,
-            $this->productId,
+            $this->orderId,
             $this->email,
             $this->sentAt
         );

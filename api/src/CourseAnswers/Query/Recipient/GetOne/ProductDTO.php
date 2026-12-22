@@ -15,7 +15,7 @@ final readonly class ProductDTO
     public static function fromArray(array $data): self
     {
         return new self(
-            productId: $data['productId'],
+            productId: $data['product_id'],
             name: $data['name'],
             cipher: $data['cipher'],
         );

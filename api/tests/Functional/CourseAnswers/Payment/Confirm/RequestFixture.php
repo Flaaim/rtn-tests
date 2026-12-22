@@ -25,7 +25,7 @@ final class RequestFixture extends AbstractFixture implements DependentFixtureIn
         $payment = new Payment(
             new PaymentId(self::PAYMENT_ID),
             self::EMAIL,
-            ProductFixture::PRODUCT_ID,
+            ProductFixture::ORDER_ID,
             self::EXTERNAL_ID,
             PaymentStatus::PENDING,
             new Amount(ProductFixture::PRODUCT_AMOUNT),

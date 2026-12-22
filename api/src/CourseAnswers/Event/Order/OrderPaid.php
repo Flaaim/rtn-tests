@@ -8,5 +8,5 @@ final readonly class OrderPaid
 {
     public function __construct(
         public string $orderId,
-    ){}
+    ) {}
 }

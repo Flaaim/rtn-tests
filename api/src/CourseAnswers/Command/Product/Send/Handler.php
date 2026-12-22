@@ -6,39 +6,42 @@ namespace App\CourseAnswers\Command\Product\Send;
 
 use App\CourseAnswers\Entity\Product\ProductId;
 use App\CourseAnswers\Entity\Product\ProductRepository;
-use App\CourseAnswers\Entity\Recipient\Email;
-use App\CourseAnswers\Entity\Recipient\Recipient;
-use App\CourseAnswers\Entity\Recipient\RecipientId;
-use App\CourseAnswers\Entity\Recipient\RecipientRepository;
-use App\Infrastructure\Doctrine\Flusher;
-use DateTimeImmutable;
-use DomainException;
-use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use App\CourseAnswers\Service\ProductSender;
+use App\SharedDomain\Filesystem\FileSystemPathInterface;
+use Psr\Log\LoggerInterface;
+use Throwable;
 
-#[AsMessageHandler(method: 'handle')]
 final readonly class Handler
 {
     public function __construct(
         private ProductRepository $products,
-        private RecipientRepository $recipients,
-        private Flusher $flusher
+        private FileSystemPathInterface $coursePath,
+        private ProductSender $sender,
+        private LoggerInterface $logger,
     ) {}
 
     public function handle(Command $command): void
     {
-        if (!$this->products->hasById(new ProductId($command->productId))) {
-            throw new DomainException('Product not found.');
+        $product = $this->products->get(new ProductId($command->productId));
+
+        $filePath = $this->coursePath->getValue() . \DIRECTORY_SEPARATOR . $product->getFilePath();
+
+        if (!file_exists($filePath)) {
+            $this->logger->critical('File not found: ' . $filePath);
+            return;
         }
 
-        $recipient = new Recipient(
-            RecipientId::generate(),
-            $command->productId,
-            new Email($command->email),
-            new DateTimeImmutable(),
-        );
-
-        $this->recipients->add($recipient);
-
-        $this->flusher->flush();
+        try {
+            $this->sender->send(
+                $command->email,
+                [$filePath],
+                $product->getCipher()
+            );
+        } catch (Throwable $throwable) {
+            $this->logger->error('Failed to send product: ' . $throwable->getMessage(), [
+                'exception' => $throwable,
+                'email' => $command->email,
+            ]);
+        }
     }
 }

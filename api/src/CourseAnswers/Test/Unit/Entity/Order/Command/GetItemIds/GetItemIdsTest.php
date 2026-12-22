@@ -8,9 +8,14 @@ use App\CourseAnswers\Entity\Order\Order;
 use App\CourseAnswers\Entity\Order\OrderId;
 use App\CourseAnswers\Entity\Order\OrderItem;
 use App\CourseAnswers\Entity\Recipient\Email;
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
 
+/**
+ * @internal
+ * @coversNothing
+ */
 final class GetItemIdsTest extends TestCase
 {
     public function testGetItemIds(): void
@@ -21,7 +26,7 @@ final class GetItemIdsTest extends TestCase
             new OrderId(Uuid::uuid4()->toString()),
             [$item1, $item2],
             new Email('test@email.ru'),
-            new \DateTimeImmutable('now'),
+            new DateTimeImmutable('now'),
         );
 
         $ids = $order->getItemIds();

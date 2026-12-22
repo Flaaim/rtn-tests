@@ -56,7 +56,7 @@ final class RecipientCreatedHandlerTest extends KernelTestCase
 
         $event = new RecipientCreated(
             RequestFixture::RECIPIENT_ID,
-            RequestFixture::PRODUCT_ID,
+            RequestFixture::ORDER_ID,
             RequestFixture::RECIPIENT_EMAIL
         );
 
@@ -78,7 +78,7 @@ final class RecipientCreatedHandlerTest extends KernelTestCase
 
         $event = new RecipientCreated(
             RequestFixture::RECIPIENT_ID,
-            RequestFixture::PRODUCT_ID,
+            RequestFixture::ORDER_ID,
             RequestFixture::RECIPIENT_EMAIL
         );
 

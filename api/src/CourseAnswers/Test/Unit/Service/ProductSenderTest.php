@@ -41,7 +41,6 @@ final class ProductSenderTest extends TestCase
             $symfonyEmail->addPart(new DataPart(new File($filePath)));
         }
 
-
         $mailer = $this->createMock(MailerInterface::class);
         $mailer->expects(self::once())->method('send')
             ->willReturnCallback(static function (SymfonyEmail $message) use ($symfonyEmail): int {

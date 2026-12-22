@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Functional\Admin\CourseAnswers\Product\Send;
 
-use App\CourseAnswers\Entity\Recipient\RecipientRepository;
-use App\CourseAnswers\Event\Recipient\RecipientCreated;
 use App\SharedDomain\Filesystem\FileSystemPathInterface;
 use App\SharedDomain\Filesystem\InMemoryFileSystemPath;
-use Doctrine\ORM\EntityManagerInterface;
+use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
 use Tests\Functional\FixturesLoader;
 use Tests\Functional\Json;
 use Tests\Functional\OAuthTokenTrait;
@@ -26,7 +23,6 @@ final class RequestActionTest extends WebTestCase
     use OAuthTokenTrait;
     private readonly KernelBrowser $client;
     private readonly FileSystemPathInterface $fileSystemPath;
-    private readonly RecipientRepository $recipients;
     private readonly ContainerInterface $container;
     private string $adminToken;
     private string $userToken;
@@ -40,10 +36,6 @@ final class RequestActionTest extends WebTestCase
         $this->container = $this->client->getContainer();
 
         $this->fileSystemPath = InMemoryFileSystemPath::createReal();
-
-        /** @var EntityManagerInterface $em */
-        $em = $this->container->get(EntityManagerInterface::class);
-        $this->recipients = new RecipientRepository($em);
 
         $fixturesLoader = new FixturesLoader($this->container);
         $fixturesLoader->loadFixtures([RequestFixture::class]);
@@ -59,6 +51,12 @@ final class RequestActionTest extends WebTestCase
             RequestFixture::USER_EMAIL,
             RequestFixture::USER_PASSWORD,
         );
+    }
+
+    protected function tearDown(): void
+    {
+        $this->fileSystemPath->clear();
+        parent::tearDown();
     }
 
     public function testUnauthenticatedReturns401(): void
@@ -123,9 +121,10 @@ final class RequestActionTest extends WebTestCase
 
     public function testSuccess(): void
     {
-        /** @var InMemoryTransport $transport */
-        $transport = $this->client->getContainer()->get('messenger.transport.async_outbox');
-        $transport->reset();
+        $filePath = $this->fileSystemPath->getValue() . \DIRECTORY_SEPARATOR . RequestFixture::PRODUCT_FILEPATH;
+        $this->createFile($filePath);
+
+        self::assertFileExists($filePath);
 
         $this->client->jsonRequest(
             'POST',
@@ -137,13 +136,24 @@ final class RequestActionTest extends WebTestCase
         );
 
         self::assertEquals(204, $this->client->getResponse()->getStatusCode());
+        self::assertEmailCount(1);
+        self::assertEmailAddressContains(
+            self::getMailerMessage(0),
+            'To',
+            RequestFixture::USER_EMAIL
+        );
+    }
 
-        self::assertCount(1, $transport->getSent());
-        $message = $transport->getSent()[0]->getMessage();
-
-        self::assertInstanceOf(RecipientCreated::class, $message);
-        self::assertNotNull($message->recipientId);
-        self::assertEquals(RequestFixture::PRODUCT_ID, $message->productId);
-        self::assertEquals(RequestFixture::USER_EMAIL, $message->email);
+    private function createFile(string $path): void
+    {
+        $directory = \dirname($path);
+        $result = mkdir($directory, 0o777, true);
+        if (false === $result) {
+            throw new RuntimeException('Unable to create directory ' . $directory);
+        }
+        $result = file_put_contents($path, '');
+        if (false === $result) {
+            throw new RuntimeException('Unable to write file ' . $path);
+        }
     }
 }

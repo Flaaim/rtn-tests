@@ -22,13 +22,13 @@ final class RecipientTest extends TestCase
     {
         $recipient = new Recipient(
             $recipientId = RecipientId::generate(),
-            $productId = 'd3392276-946a-4dcf-9f41-c4e90aa3c8de',
+            $orderId = 'd3392276-946a-4dcf-9f41-c4e90aa3c8de',
             $email = new Email('test@email.ru'),
             $createdAt = new DateTimeImmutable(),
         );
 
         self::assertEquals($recipientId, $recipient->getRecipientId());
-        self::assertEquals($productId, $recipient->getProductId());
+        self::assertEquals($orderId, $recipient->getOrderId());
         self::assertEquals($email, $recipient->getEmail());
         self::assertEquals(Status::PENDING, $recipient->getStatus());
         self::assertEquals($createdAt, $recipient->getCreatedAt());
