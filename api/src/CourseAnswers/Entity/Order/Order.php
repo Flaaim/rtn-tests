@@ -6,6 +6,7 @@ namespace App\CourseAnswers\Entity\Order;
 
 use App\CourseAnswers\Entity\Recipient\Email;
 use App\CourseAnswers\Event\Order\OrderCreated;
+use App\CourseAnswers\Event\Order\OrderPaid;
 use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
@@ -72,9 +73,7 @@ final class Order implements AggregateRoot
 
     public function getItemIds(): array
     {
-        return array_map(function (OrderItem $item): string {
-            return $item->getItemId();
-        }, $this->items);
+        return array_map(static fn (OrderItem $item): string => $item->getItemId(), $this->items);
     }
 
     public function getPaidAt(): ?DateTimeImmutable
@@ -111,6 +110,7 @@ final class Order implements AggregateRoot
 
         $this->status = Status::Paid();
         $this->paidAt = $paidAt;
+        $this->recordEvent(new OrderPaid($this->id->getValue()));
     }
 
     public function reject(): void
