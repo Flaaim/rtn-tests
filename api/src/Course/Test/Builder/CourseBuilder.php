@@ -6,6 +6,7 @@ namespace App\Course\Test\Builder;
 
 use App\Course\Entity\Course\Course;
 use App\Course\Entity\Course\CourseId;
+use App\Course\Entity\Course\Status;
 use DateTimeImmutable;
 
 final class CourseBuilder
@@ -16,6 +17,7 @@ final class CourseBuilder
     private DateTimeImmutable $createdAt;
     private string $cipher;
     private bool $isProtected = false;
+    private Status $status;
 
     /** @psalm-suppress PossiblyUnusedMethod */
     public function __construct(
@@ -25,6 +27,7 @@ final class CourseBuilder
         $this->questions = [];
         $this->createdAt = new DateTimeImmutable();
         $this->cipher = 'ОТ 201.18';
+        $this->status = Status::processing();
     }
 
     /** @psalm-suppress PossiblyUnusedMethod */
@@ -75,6 +78,13 @@ final class CourseBuilder
         return $clone;
     }
 
+    public function created(): self
+    {
+        $clone = clone $this;
+        $clone->status = Status::created();
+        return $clone;
+    }
+
     /** @psalm-suppress PossiblyUnusedMethod */
     public function build(): Course
     {
@@ -88,6 +98,10 @@ final class CourseBuilder
 
         if ($this->isProtected) {
             $course->protect();
+        }
+
+        if ($this->status->isCreated()) {
+            $course->markAsCreated();
         }
         $course->releaseEvents();
         return $course;

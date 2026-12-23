@@ -40,6 +40,7 @@
                 <directory name="src/Testing/Query" />
                 <directory name="src/CourseAnswers/Command" />
                 <directory name="src/CourseAnswers/Fixture" />
+                <directory name="src/Course/Fixture" />
                 <directory name="src/OAuth/Api" />
                 <directory name="src/Profile/Api" />
                 <directory name="src/Course/Api" />
