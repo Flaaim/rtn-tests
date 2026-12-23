@@ -2,7 +2,7 @@ import { fetchRecipientAction } from "@/actions/course-answers/recipient";
 import { RecipientFull } from "@/interfaces/course-answers/recipient.interface";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import RecipientStatusBadge from "@/components/Admin/Domain/Recipient/RecipientStatusBadge";
+import RecipientStatusBadge from "@/components/Admin/Domain/CourseAnswers/Recipient/RecipientStatusBadge";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { OrderDTO } from "@/interfaces/course-answers/order.interface";

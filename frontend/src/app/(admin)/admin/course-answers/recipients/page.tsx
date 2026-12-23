@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Link from "next/link";
-import RecipientStatusBadge from "@/components/Admin/Domain/Recipient/RecipientStatusBadge";
+import RecipientStatusBadge from "@/components/Admin/Domain/CourseAnswers/Recipient/RecipientStatusBadge";
 import RemoveRecipientDialog from "@/components/Admin/CourseAnswers/Recipient/RemoveRecipientDialog";
 
 interface AdminRecipientsPageProps {
