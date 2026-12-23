@@ -6,8 +6,8 @@ import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Trash2 } from "lucide-react";
-import { createPaymentOrderAction } from "@/actions/course-answers/product";
 import { toast } from "sonner";
+import { createPaymentAction } from "@/actions/course-answers/payment";
 
 export function CartSheet() {
   const { items, isOpen, setIsOpen, removeItem, totalAmount } = useCart();
@@ -22,7 +22,7 @@ export function CartSheet() {
     setLoading(true);
     setError(null);
     try {
-      const result = await createPaymentOrderAction({
+      const result = await createPaymentAction({
         email: email.trim(),
         items: items.map((i) => i.productId),
       });

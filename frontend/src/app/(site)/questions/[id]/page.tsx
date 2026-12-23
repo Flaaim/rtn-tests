@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${cleanTitle} — Ответ по курсу «${q.test.name}»`,
-    description: `Правильный ответ на вопрос теста Ростехнадзора: «${q.text.slice(0, 140)}». Разбор и бесплатное тестирование без регистрации.`,
+    description: `Правильный ответ на вопрос теста: «${q.text.slice(0, 140)}». Разбор и бесплатное тестирование без регистрации.`,
     alternates: {
       canonical: `/questions/${q.id}`,
     },

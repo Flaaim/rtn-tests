@@ -166,6 +166,11 @@ export const API = {
     createPayment: () => BASE_URL + `/v1/subscriptions/payments`,
   },
   courseAnswers: {
+    payment: {
+      getPaymentResult: (externalId: string) =>
+        BASE_URL + `/v1/products/payments/${externalId}/result`,
+      createPayment: () => BASE_URL + `/v1/answers/orders`,
+    },
     category: {
       lookup: () => BASE_URL + `/v1/admin/answers/categories/lookup`,
       getAll: () => BASE_URL + `/v1/answers/categories`,
@@ -197,9 +202,6 @@ export const API = {
       get: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
       changeAmount: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-amount`,
       send: (id: string) => BASE_URL + `/v1/admin/products/${id}/send`,
-      createPayment: () => BASE_URL + `/v1/products/payments`,
-      getPaymentResult: (externalId: string) =>
-        BASE_URL + `/v1/products/payments/${externalId}/result`,
       changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
       activate: (id: string) => BASE_URL + `/v1/admin/products/${id}/activate`,
       archive: (id: string) => BASE_URL + `/v1/admin/products/${id}/archive`,
@@ -217,9 +219,6 @@ export const API = {
       },
       remove: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}/remove`,
       get: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}`,
-    },
-    order: {
-      createPayment: () => BASE_URL + `/v1/answers/orders`,
     },
   },
   event: {

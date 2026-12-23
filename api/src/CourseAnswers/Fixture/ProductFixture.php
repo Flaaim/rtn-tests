@@ -25,6 +25,8 @@ final class ProductFixture extends AbstractFixture
             ->withName(self::PRODUCT_NAME)
             ->withAmount(new Amount(self::PRODUCT_AMOUNT))
             ->withCategoryId(CategoryFixture::CHILD_CATEGORY_ID)
+            ->withCourseId('99e6405b-e165-4d3d-a0cc-3c78e34d1b38')
+            ->active()
             ->build();
         $manager->persist($product);
 

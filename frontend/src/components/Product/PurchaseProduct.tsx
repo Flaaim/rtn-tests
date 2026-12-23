@@ -1,7 +1,6 @@
 "use client";
 
 import { z } from "zod";
-import { createPaymentProductAction } from "@/actions/course-answers/product";
 import { toast } from "sonner";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,6 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { createPaymentAction } from "@/actions/course-answers/payment";
 
 const schema = z.object({
   email: z.email("Пожалуйста, введите корректный email адрес."),
@@ -65,9 +65,9 @@ export default function PurchaseProduct({
 
   async function onSubmit(values: PurchaseProductFormData) {
     try {
-      const result = await createPaymentProductAction({
-        id,
-        email: values.email,
+      const result = await createPaymentAction({
+        items: [id],
+        email: values.email.trim(),
       });
 
       if (result.ok && result.data) {

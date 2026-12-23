@@ -47,30 +47,6 @@ export interface SendProductPayload {
   email: string;
 }
 
-export interface CreatePaymentProductPayload {
-  id: string;
-  email: string;
-}
-
-export interface CreatePaymentOrderPayload {
-  items: string[];
-  email: string;
-}
-
-export interface CreatePaymentResponse {
-  paymentId: string;
-  confirmationUrl: string;
-}
-
-export interface ProductPaymentResult {
-  paymentId: string;
-  status: string;
-  email: string;
-  amount: string;
-  currency: string;
-  createdAt: string;
-}
-
 export interface ProductItemPublic {
   productId: string;
   name: string;

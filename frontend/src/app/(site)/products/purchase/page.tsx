@@ -1,6 +1,5 @@
 import { AlertCircle, ReceiptText, RefreshCcw } from "lucide-react";
 import { z } from "zod";
-import { fetchProductPaymentResult } from "@/actions/course-answers/product";
 import {
   Card,
   CardContent,
@@ -9,10 +8,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ProductPaymentResult } from "@/interfaces/course-answers/product.interface";
 import ProductPaymentStatusBadge from "@/components/Product/ProductPaymentStatusBadge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { fetchPaymentResult } from "@/actions/course-answers/payment";
+import { PaymentResult } from "@/interfaces/course-answers/payment.interface";
 
 interface PageProps {
   searchParams: Promise<{ paymentId: string }>;
@@ -38,7 +38,7 @@ export default async function PurchaseProductPage({ searchParams }: PageProps) {
     );
   }
 
-  const result = await fetchProductPaymentResult(paymentId);
+  const result = await fetchPaymentResult(paymentId);
 
   if (!result || !result.data) {
     return (
@@ -54,7 +54,7 @@ export default async function PurchaseProductPage({ searchParams }: PageProps) {
     );
   }
 
-  const paymentResult: ProductPaymentResult = result.data;
+  const paymentResult: PaymentResult = result.data;
   const isPending = paymentResult.status === "pending";
 
   const formattedDate = (date: Date | string) => {
