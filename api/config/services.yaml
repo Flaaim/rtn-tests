@@ -74,8 +74,8 @@ services:
     App\CourseAnswers\Fixture\:
         resource: '../src/CourseAnswers/Fixture/'
         tags: [ 'doctrine.fixture.orm' ]
-    App\Course\Fixture\:
-        resource: '../src/Course/Fixture/'
+    App\DataFixtures\:
+        resource: '../src/DataFixtures/'
         tags: [ 'doctrine.fixture.orm' ]
 
     # add more service definitions when explicit configuration is needed
