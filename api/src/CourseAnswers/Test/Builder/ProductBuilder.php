@@ -12,7 +12,7 @@ use DateTimeImmutable;
 
 final class ProductBuilder
 {
-    public Status $status;
+    private Status $status;
     private ProductId $productId;
     private string $name;
     private string $cipher;

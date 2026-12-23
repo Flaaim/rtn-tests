@@ -60,6 +60,7 @@ final class ConfirmPaymentTest extends TestCase
             PaymentStatus::PENDING,
             new Amount('350.00')
         );
+        $payment->releaseEvents();
 
         $payment->confirm();
 

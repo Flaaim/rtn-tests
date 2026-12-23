@@ -8,6 +8,7 @@ use App\CourseAnswers\Entity\Payment\Amount;
 use App\CourseAnswers\Entity\Payment\Payment;
 use App\CourseAnswers\Entity\Payment\PaymentId;
 use App\CourseAnswers\Entity\Payment\PaymentStatus;
+use App\CourseAnswers\Event\Payment\PaymentCreated;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -33,5 +34,16 @@ final class PaymentTest extends TestCase
         self::assertEquals($externalId, $payment->getExternalId());
         self::assertEquals($status, $payment->getStatus());
         self::assertEquals($amount, $payment->getAmount());
+
+        $messages = $payment->releaseEvents();
+        self::assertCount(1, $messages);
+
+        $message = end($messages);
+
+        self::assertInstanceOf(PaymentCreated::class, $message);
+        self::assertEquals($payment->getId()->getValue(), $message->paymentId);
+        self::assertEquals($payment->getOrderId(), $message->orderId);
+        self::assertEquals($payment->getEmail(), $message->email);
+        self::assertEquals($payment->getAmount()->getValue(), $message->amount);
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\CourseAnswers\Entity\Payment;
 
 use App\CourseAnswers\Event\Payment\PaymentConfirmed;
+use App\CourseAnswers\Event\Payment\PaymentCreated;
 use App\SharedDomain\AggregateRoot;
 use App\SharedDomain\Event\EventTrait;
 use DateTimeImmutable;
@@ -37,6 +38,12 @@ final class Payment implements AggregateRoot
         private Amount $amount,
     ) {
         $this->createdAt = new DateTimeImmutable();
+        $this->recordEvent(new PaymentCreated(
+            $this->id->getValue(),
+            $this->orderId,
+            $this->email,
+            $this->amount->getValue(),
+        ));
     }
 
     public function getId(): PaymentId

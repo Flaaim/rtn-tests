@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Functional\CourseAnswers\Order\Create;
 
 use App\CourseAnswers\Event\Order\OrderCreated;
+use App\CourseAnswers\Event\Payment\PaymentCreated;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Messenger\Transport\InMemory\InMemoryTransport;
@@ -45,11 +46,15 @@ final class RequestActionTest extends WebTestCase
 
         self::assertEquals(201, $this->client->getResponse()->getStatusCode());
 
-        self::assertCount(1, $transport->getSent());
+        self::assertCount(2, $transport->getSent());
 
-        $message = $transport->getSent()[0]->getMessage();
+        $orderMessages = array_filter($transport->getSent(), static fn ($envelope) => $envelope->getMessage() instanceof OrderCreated);
+        $orderMessage = end($orderMessages);
+        self::assertInstanceOf(OrderCreated::class, $orderMessage->getMessage());
 
-        self::assertInstanceOf(OrderCreated::class, $message);
+        $paymentMessages = array_filter($transport->getSent(), static fn ($envelope) => $envelope->getMessage() instanceof PaymentCreated);
+        $paymentMessage = end($paymentMessages);
+        self::assertInstanceOf(PaymentCreated::class, $paymentMessage->getMessage());
 
         self::assertJson($body = $this->client->getResponse()->getContent());
 
