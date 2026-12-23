@@ -1,3 +1,5 @@
+import { OrderDTO } from "@/interfaces/course-answers/order.interface";
+
 export interface ListRecipientsDTO {
   items: RecipientDTO[];
   totalCount: number;
@@ -19,7 +21,8 @@ export interface RecipientFull {
   createdAt: string;
   failedReason?: string | null;
   sendAt?: string | null;
-  product: ProductDTO;
+  products: ProductDTO[];
+  order: OrderDTO;
 }
 
 interface ProductDTO {
