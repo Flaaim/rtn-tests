@@ -6,6 +6,7 @@ import RecipientStatusBadge from "@/components/Admin/Domain/CourseAnswers/Recipi
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { OrderDTO } from "@/interfaces/course-answers/order.interface";
+import OrderStatusBadge from "@/components/Admin/Domain/CourseAnswers/Order/OrderStatusBadge";
 
 interface RecipientOverviewPageProps {
   params: Promise<{ recipientId: string }>;
@@ -95,7 +96,9 @@ export default async function RecipientOverviewPage({ params }: RecipientOvervie
               </div>
               <div>
                 <dt className="text-sm font-medium text-muted-foreground">Статус</dt>
-                <dd className="mt-1 font-mono text-sm">{order.status}</dd>
+                <dd className="mt-1 font-mono text-sm">
+                  <OrderStatusBadge status={order.status} />
+                </dd>
               </div>
               <div>
                 <dt className="text-sm font-medium text-muted-foreground">Оплачен</dt>
