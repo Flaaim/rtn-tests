@@ -89,8 +89,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     saveItems([]);
   };
 
-  const hasItem = (productId: string) =>
-    items.some((i) => i.productId === productId);
+  const hasItem = (productId: string) => items.some((i) => i.productId === productId);
 
   const totalAmount = items.reduce((sum, item) => sum + item.amount, 0);
 
