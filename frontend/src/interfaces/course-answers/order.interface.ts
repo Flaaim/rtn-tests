@@ -1,5 +1,13 @@
+export interface ListOrdersDTO {
+  items: OrderDTO[];
+  totalCount: number;
+  totalPages: number;
+}
+
 export interface OrderDTO {
-  orderId: string;
+  id: string;
+  email: string;
   status: string;
-  paidAt?: string | null;
+  createdAt: string;
+  userId?: string | null;
 }

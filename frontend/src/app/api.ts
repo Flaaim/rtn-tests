@@ -220,6 +220,16 @@ export const API = {
       remove: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}/remove`,
       get: (id: string) => BASE_URL + `/v1/admin/answers/recipients/${id}`,
     },
+    order: {
+      getPaginated: (page: number, perPage: number, search?: string) => {
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: String(perPage),
+        });
+        if (search) params.set("search", search);
+        return BASE_URL + `/v1/admin/answers/orders?${params.toString()}`;
+      },
+    },
   },
   event: {
     getPaginated: (page: number, perPage: number, search?: string) => {
