@@ -76,6 +76,7 @@ final class Order implements AggregateRoot
         return array_map(static fn (OrderItem $item): string => $item->getItemId(), $this->items);
     }
 
+    /** @psalm-suppress PossiblyUnusedMethod */
     public function getPaidAt(): ?DateTimeImmutable
     {
         return $this->paidAt;
