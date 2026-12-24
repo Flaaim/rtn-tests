@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\CourseAnswers\Order;
+namespace App\Http\Action\V1\CourseAnswers\Order\Create;
 
 use App\CourseAnswers\Command\Order\Create\Command as CreateOrderCommand;
 use App\CourseAnswers\Command\Order\Create\Handler as CreateOrderHandler;
