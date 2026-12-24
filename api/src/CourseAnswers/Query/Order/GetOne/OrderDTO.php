@@ -11,16 +11,21 @@ final readonly class OrderDTO
         public string $email,
         public string $createdAt,
         public string $status,
+        /** @var ProductDTO[] $products */
+        public array $products,
         public ?string $paidAt = null,
     ) {}
 
     public static function fromArray(array $data): self
     {
+        $products = array_map(static fn (array $item): ProductDTO => ProductDTO::fromArray($item), $data['products']);
+
         return new self(
             id: $data['id'],
             email: $data['email'],
             createdAt: $data['createdAt'],
             status: $data['status'],
+            products: $products,
             paidAt: $data['paidAt'],
         );
     }

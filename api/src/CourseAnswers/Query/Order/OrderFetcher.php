@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\CourseAnswers\Query\Order;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 
 final readonly class OrderFetcher implements OrderFetcherInterface
@@ -32,7 +33,7 @@ final readonly class OrderFetcher implements OrderFetcherInterface
         if (false === $result) {
             return [];
         }
-        return [
+        $order = [
             'id' => $result['id'],
             'email' => $result['email'],
             'status' => $result['status'],
@@ -40,6 +41,25 @@ final readonly class OrderFetcher implements OrderFetcherInterface
             'userId' => $result['user_id'],
             'paidAt' => $result['paid_at'],
         ];
+
+        $items = json_decode($result['items'], true, flags: JSON_THROW_ON_ERROR);
+        $productIds = \is_array($items) ? array_column($items, 'itemId') : [];
+
+        if (!empty($items)) {
+            $qbProducts = $this->connection->createQueryBuilder();
+
+            $products = $qbProducts->select('p.product_id, p.name, p.cipher')
+                ->from('products', 'p')
+                ->where($qbProducts->expr()->in('p.product_id', ':productIds'))
+                ->setParameter('productIds', $productIds, ArrayParameterType::STRING)
+                ->executeQuery()
+                ->fetchAllAssociative();
+
+            $order['products'] = $products;
+        } else {
+            $order['products'] = [];
+        }
+        return $order;
     }
 
     public function getPaginated(string $search, int $page = 1, int $limit = 15): array

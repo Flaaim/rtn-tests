@@ -123,5 +123,13 @@ final class RequestActionTest extends WebTestCase
         self::assertArrayHasKey('paidAt', $data);
         self::assertArrayHasKey('email', $data);
         self::assertArrayHasKey('createdAt', $data);
+        self::assertArrayHasKey('products', $data);
+
+        self::assertCount(1, $data['products']);
+
+        $product = $data['products'][0];
+        self::assertArrayHasKey('productId', $product);
+        self::assertArrayHasKey('name', $product);
+        self::assertArrayHasKey('cipher', $product);
     }
 }
