@@ -124,10 +124,10 @@ final readonly class TestFetcher implements TestFetcherInterface
             if (!empty($courseIds) && \is_array($courseIds)) {
                 $qbCourses = $this->connection->createQueryBuilder();
 
-                $courses = $qb->select('c.course_id, c.name')
+                $courses = $qbCourses->select('c.course_id, c.name')
                     ->from('courses', 'c')
                     ->where($qbCourses->expr()->in('c.course_id', ':courseIds'))
-                    ->setParameter('courseIds', $courseIds, ArrayParameterType::STRING)
+                    ->setParameter('courseIds', array_values(array_unique($courseIds)), ArrayParameterType::STRING)
                     ->executeQuery()
                     ->fetchAllAssociative();
 
