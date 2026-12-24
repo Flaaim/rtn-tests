@@ -19,7 +19,7 @@ final readonly class QueryHandler
 
         $result = $this->recipients->getPaginated(
             $query->page,
-            $query->limit,
+            $safeLimit,
             $query->search,
         );
 

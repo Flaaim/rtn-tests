@@ -8,5 +8,5 @@ interface OrderFetcherInterface
 {
     public function getOneById(string $id): array;
 
-    public function getPaginated(string $search, int $page = 1, int $limit = 15): array;
+    public function getPaginated(int $page = 1, int $limit = 15, ?string $search = null): array;
 }

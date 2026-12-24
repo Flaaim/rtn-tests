@@ -62,8 +62,40 @@ final readonly class OrderFetcher implements OrderFetcherInterface
         return $order;
     }
 
-    public function getPaginated(string $search, int $page = 1, int $limit = 15): array
+    public function getPaginated(int $page = 1, int $limit = 15, ?string $search = null): array
     {
-        // TODO: Implement getPaginated() method.
+        $page = max(1, $page);
+        $limit = min(max(1, $limit), 100);
+        $offset = ($page - 1) * $limit;
+
+        $qb = $this->connection->createQueryBuilder();
+
+        $qb->select('o.id, o.status, o.email, o.created_at, o.user_id')
+            ->from('orders', 'o');
+
+        $normalizedSearch = null !== $search ? trim($search) : '';
+
+        if (null !== $search && '' !== trim($search)) {
+            $qb->andWhere($qb->expr()->eq('o.email', ':search'))
+                ->setParameter('search', '%' . $normalizedSearch . '%');
+        }
+
+        $countQb = clone $qb;
+
+        $totalCount = (int)$countQb->select('COUNT(o.id)')
+            ->executeQuery()
+            ->fetchOne();
+
+        $rows = $qb->select('o.id, o.status, o.email, o.created_at, o.user_id')
+            ->orderBy('o.created_at', 'DESC')
+            ->setFirstResult($offset)
+            ->setMaxResults($limit)
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return [
+            'items' => $rows,
+            'totalCount' => $totalCount,
+        ];
     }
 }
