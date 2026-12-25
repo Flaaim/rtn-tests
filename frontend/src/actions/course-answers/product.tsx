@@ -8,6 +8,7 @@ import {
   ProductFull,
   ProductItemPublic,
   ProductPublicDTO,
+  RenameProductPayload,
   SendProductPayload,
 } from "@/interfaces/course-answers/product.interface";
 import { apiFetch } from "@/lib/apiClient";
@@ -189,6 +190,28 @@ export async function fetchPublicProductBySlugAction(
     return handleApiResponse<ProductPublicDTO>(response);
   } catch (error) {
     console.error("fetchPublicProductBySlugAction Fetch error:", error);
+    return { ok: false, error: "Не удалось подключиться к серверу API." };
+  }
+}
+
+export async function renameProductAction(
+  payload: RenameProductPayload
+): Promise<ApiResponse<void>> {
+  try {
+    const response = await apiFetch(API.courseAnswers.product.rename(payload.id), {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: payload.name,
+        cipher: payload.cipher,
+      }),
+    });
+    return handleApiResponse<void>(response);
+  } catch (error) {
+    console.error("renameProductAction Fetch error:", error);
     return { ok: false, error: "Не удалось подключиться к серверу API." };
   }
 }

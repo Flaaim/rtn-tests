@@ -136,7 +136,9 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
                 <TableCell>
                   <ProductStatusControl id={product.productId} initialStatus={product.status} />
                 </TableCell>
-                <TableCell className="font-medium min-w-0 max-w-[300px] truncate">{product.categoryName}</TableCell>
+                <TableCell className="font-medium min-w-0 max-w-[300px] truncate">
+                  {product.categoryName}
+                </TableCell>
                 <TableCell className="font-medium">
                   {new Date(product.addedAt).toLocaleDateString("ru-RU")}
                 </TableCell>

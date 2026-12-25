@@ -66,3 +66,9 @@ export interface ProductPublicDTO {
   status: string;
   addedAt: string;
 }
+
+export interface RenameProductPayload {
+  id: string;
+  name: string;
+  cipher: string;
+}

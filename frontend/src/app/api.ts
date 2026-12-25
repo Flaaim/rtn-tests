@@ -207,6 +207,7 @@ export const API = {
       archive: (id: string) => BASE_URL + `/v1/admin/products/${id}/archive`,
       getByCategory: (slug: string) => BASE_URL + `/v1/answers/categories/${slug}/products`,
       getBySlug: (slug: string) => BASE_URL + `/v1/answers/products/${slug}`,
+      rename: (id: string) => BASE_URL + `/v1/answers/products/${id}/rename`,
     },
     recipient: {
       getPaginated: (page: number, perPage: number, search?: string) => {

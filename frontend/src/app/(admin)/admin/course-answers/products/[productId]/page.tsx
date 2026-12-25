@@ -1,7 +1,7 @@
 import { fetchProductAction } from "@/actions/course-answers/product";
 import { ProductFull } from "@/interfaces/course-answers/product.interface";
 import AdminBreadcrumbs from "@/components/Admin/AdminBreadcrumbs";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PUBLIC_ASSETS_URL } from "@/app/api";
 import ChangeAmountProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeAmountProductDialog";
@@ -9,6 +9,7 @@ import SendProductDialog from "@/components/Admin/CourseAnswers/Product/SendProd
 import ChangeCategoryProductDialog from "@/components/Admin/CourseAnswers/Product/ChangeCategoryProductDialog";
 import { fetchCategoryTreeAction } from "@/actions/course-answers/category";
 import ProductStatusControl from "@/components/Admin/Domain/CourseAnswers/Product/ProductStatusControl";
+import RenameProductDialog from "@/components/Admin/CourseAnswers/Product/RenameProductDialog";
 
 interface ProductOverviewPageProps {
   params: Promise<{ productId: string }>;
@@ -66,14 +67,22 @@ export default async function ProductOverviewPage({ params }: ProductOverviewPag
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <h2 className="text-1xl font-bold">Информация о продукте {product.productId}</h2>
-            <hr />
+            <div className="grid grid-cols-2 gap-4 items-center">
+              <CardTitle>Продукт: {product.name}</CardTitle>
+              <div className="justify-self-end">
+                <RenameProductDialog
+                  id={product.productId}
+                  name={product.name}
+                  cipher={product.cipher}
+                />
+              </div>
+            </div>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <p className="text-muted-foreground font-medium">Id</p>
-                <p className="font-mono">{product.name}</p>
+                <p className="font-mono">{product.productId}</p>
               </div>
               <div>
                 <p className="text-muted-foreground font-medium">Шифр</p>
