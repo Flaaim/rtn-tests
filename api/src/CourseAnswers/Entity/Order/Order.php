@@ -111,7 +111,7 @@ final class Order implements AggregateRoot
 
         $this->status = Status::Paid();
         $this->paidAt = $paidAt;
-        $this->recordEvent(new OrderPaid($this->id->getValue()));
+        $this->recordEvent(new OrderPaid($this->id->getValue(), $this->email->getValue()));
     }
 
     public function reject(): void

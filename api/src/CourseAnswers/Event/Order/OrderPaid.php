@@ -8,5 +8,6 @@ final readonly class OrderPaid
 {
     public function __construct(
         public string $orderId,
+        public string $email
     ) {}
 }
