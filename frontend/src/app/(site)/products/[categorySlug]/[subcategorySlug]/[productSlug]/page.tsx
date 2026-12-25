@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: ProductSlugPageProps) {
     }
     const product: ProductPublicDTO = result.data;
     return {
-      title: `Ответы на тестирование: ${product.name}`,
-      description: `Ответы на вопросы тестирования ${product.name}. Актуальные на ${new Date().getFullYear()}. Скачать в формате PDF`,
+      title: `Ответы: ${product.cipher} ${product.name}`,
+      description: `Ответы на вопросы тестирования ${product.cipher} ${product.name}. Актуальные на ${new Date().getFullYear()}. Скачать в формате PDF`,
     };
   } catch (error) {
     console.error(`Ошибка загрузки метаданных  ${productSlug}:`, error);
