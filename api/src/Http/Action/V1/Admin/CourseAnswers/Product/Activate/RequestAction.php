@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Product\Remove;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Product\Activate;
 
-use App\CourseAnswers\Command\Product\Remove\Command;
-use App\CourseAnswers\Command\Product\Remove\Handler;
+use App\CourseAnswers\Command\Product\Activate\Command;
+use App\CourseAnswers\Command\Product\Activate\Handler;
 use App\Infrastructure\Http\Validator\Validator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-final class RequestAction
+final readonly class RequestAction
 {
     public function __construct(
-        private readonly Handler $handler,
-        private readonly Validator $validator
+        private Handler $handler,
+        private Validator $validator
     ) {}
 
-    #[Route('/v1/admin/products/{id}', name: 'admin.products.remove', methods: ['DELETE'])]
+    #[Route('/v1/admin/answers/products/{id}/activate', name: 'admin.products.activate', methods: ['PUT'])]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(string $id): Response
     {

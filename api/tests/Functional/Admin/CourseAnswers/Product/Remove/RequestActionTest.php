@@ -67,7 +67,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('DELETE', '/v1/admin/products/' . RequestFixture::PRODUCT_ID);
+        $this->client->jsonRequest('DELETE', '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID);
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -76,7 +76,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID,
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID,
             [],
             $this->authHeaders($this->userToken)
         );
@@ -92,7 +92,7 @@ final class RequestActionTest extends WebTestCase
 
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID,
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID,
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -106,7 +106,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ACTIVE_ID,
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ACTIVE_ID,
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -124,7 +124,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'DELETE',
-            '/v1/admin/products/invalid',
+            '/v1/admin/answers/products/invalid',
             [],
             $this->authHeaders($this->adminToken)
         );

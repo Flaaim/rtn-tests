@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Product\GetOne;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Product\GetOne;
 
 use App\CourseAnswers\Query\Product\GetOne\Query;
 use App\CourseAnswers\Query\Product\GetOne\QueryHandler;
@@ -19,7 +19,7 @@ final readonly class RequestAction
         private Validator $validator
     ) {}
 
-    #[Route('/v1/admin/products/{id}', name: 'admin.product.get.one', methods: ['GET'])]
+    #[Route('/v1/admin/answers/products/{id}', name: 'admin.product.get.one', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(string $id): Response
     {

@@ -48,7 +48,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('GET', '/v1/admin/products/' . RequestFixture::PRODUCT_ID);
+        $this->client->jsonRequest('GET', '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID);
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -57,7 +57,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID,
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID,
             [],
             $this->authHeaders($this->userToken)
         );
@@ -69,7 +69,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID,
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID,
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -99,7 +99,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_NOT_FOUND_ID,
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_NOT_FOUND_ID,
             [],
             $this->authHeaders($this->adminToken)
         );
@@ -117,7 +117,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'GET',
-            '/v1/admin/products/invalid',
+            '/v1/admin/answers/products/invalid',
             [],
             $this->authHeaders($this->adminToken)
         );

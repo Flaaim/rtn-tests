@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Product\Rename;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Product\Archive;
 
-use App\CourseAnswers\Command\Product\Rename\Command;
-use App\CourseAnswers\Command\Product\Rename\Handler;
+use App\CourseAnswers\Command\Product\Archive\Command;
+use App\CourseAnswers\Command\Product\Archive\Handler;
 use App\Infrastructure\Http\Validator\Validator;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -20,15 +19,11 @@ final readonly class RequestAction
         private Validator $validator
     ) {}
 
-    #[Route('/v1/admin/products/{id}/rename', name: 'admin.products.rename', methods: ['PUT'])]
+    #[Route('/v1/admin/answers/products/{id}/archive', name: 'admin.products.archive', methods: ['PUT'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function __invoke(string $id, Request $request): Response
+    public function __invoke(string $id): Response
     {
-        $body = $request->toArray();
-        $name = (string)($body['name'] ?? '');
-        $cipher = (string)($body['cipher'] ?? '');
-
-        $command = new Command($id, $name, $cipher);
+        $command = new Command($id);
 
         $this->validator->validate($command);
 

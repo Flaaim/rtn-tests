@@ -56,7 +56,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('PUT', '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/rename');
+        $this->client->jsonRequest('PUT', '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/rename');
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -65,7 +65,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/rename',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/rename',
             [],
             $this->authHeaders($this->userToken)
         );
@@ -77,7 +77,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/rename',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/rename',
             [
                 'name' => RequestFixture::PRODUCT_NEW_NAME,
                 'cipher' => RequestFixture::PRODUCT_NEW_CIPHER,
@@ -97,7 +97,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ACTIVE_ID . '/rename',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ACTIVE_ID . '/rename',
             [
                 'name' => RequestFixture::PRODUCT_NEW_NAME,
                 'cipher' => RequestFixture::PRODUCT_NEW_CIPHER,
@@ -118,7 +118,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/rename',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/rename',
             [],
             $this->authHeaders($this->adminToken)
         );

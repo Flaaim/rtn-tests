@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Product\ChangeAmount;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Product\ChangeCategory;
 
-use App\CourseAnswers\Command\Product\ChangeAmount\Command;
-use App\CourseAnswers\Command\Product\ChangeAmount\Handler;
+use App\CourseAnswers\Command\Product\ChangeCategory\Command;
+use App\CourseAnswers\Command\Product\ChangeCategory\Handler;
 use App\Infrastructure\Http\Validator\Validator;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,15 +19,15 @@ final readonly class RequestAction
         private Validator $validator
     ) {}
 
-    #[Route('/v1/admin/products/{id}/change-amount', name: 'admin.product.change.amount', methods: ['PUT'])]
+    #[Route('/v1/admin/answers/products/{id}/change-category', name: 'admin.product.change.category', methods: ['PUT'])]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(Request $request, string $id): Response
     {
         $body = $request->toArray();
 
-        $amount = (string)($body['amount'] ?? '');
+        $categoryId = (string)($body['categoryId'] ?? '');
 
-        $command = new Command($id, $amount);
+        $command = new Command($id, $categoryId);
 
         $this->validator->validate($command);
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Product\Send;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Product\Rename;
 
-use App\CourseAnswers\Command\Product\Send\Command;
-use App\CourseAnswers\Command\Product\Send\Handler;
+use App\CourseAnswers\Command\Product\Rename\Command;
+use App\CourseAnswers\Command\Product\Rename\Handler;
 use App\Infrastructure\Http\Validator\Validator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,14 +20,15 @@ final readonly class RequestAction
         private Validator $validator
     ) {}
 
-    #[Route('/v1/admin/products/{id}/send', name: 'admin.product.send', methods: ['POST'])]
+    #[Route('/v1/admin/answers/products/{id}/rename', name: 'admin.products.rename', methods: ['PUT'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function __invoke(Request $request, string $id): Response
+    public function __invoke(string $id, Request $request): Response
     {
         $body = $request->toArray();
-        $email = (string)($body['email'] ?? '');
+        $name = (string)($body['name'] ?? '');
+        $cipher = (string)($body['cipher'] ?? '');
 
-        $command = new Command($id, $email);
+        $command = new Command($id, $name, $cipher);
 
         $this->validator->validate($command);
 

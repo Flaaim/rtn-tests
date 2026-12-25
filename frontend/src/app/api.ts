@@ -196,18 +196,18 @@ export const API = {
         if (search) params.set("search", search);
         if (categoryId) params.set("categoryId", categoryId);
         if (status) params.set("status", status);
-        return BASE_URL + `/v1/admin/products?${params.toString()}`;
+        return BASE_URL + `/v1/admin/answers/products?${params.toString()}`;
       },
-      remove: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
-      get: (id: string) => BASE_URL + `/v1/admin/products/${id}`,
-      changeAmount: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-amount`,
-      send: (id: string) => BASE_URL + `/v1/admin/products/${id}/send`,
-      changeCategory: (id: string) => BASE_URL + `/v1/admin/products/${id}/change-category`,
-      activate: (id: string) => BASE_URL + `/v1/admin/products/${id}/activate`,
-      archive: (id: string) => BASE_URL + `/v1/admin/products/${id}/archive`,
+      remove: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}`,
+      get: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}`,
+      changeAmount: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}/change-amount`,
+      send: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}/send`,
+      changeCategory: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}/change-category`,
+      activate: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}/activate`,
+      archive: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}/archive`,
       getByCategory: (slug: string) => BASE_URL + `/v1/answers/categories/${slug}/products`,
       getBySlug: (slug: string) => BASE_URL + `/v1/answers/products/${slug}`,
-      rename: (id: string) => BASE_URL + `/v1/answers/products/${id}/rename`,
+      rename: (id: string) => BASE_URL + `/v1/admin/answers/products/${id}/rename`,
     },
     recipient: {
       getPaginated: (page: number, perPage: number, search?: string) => {

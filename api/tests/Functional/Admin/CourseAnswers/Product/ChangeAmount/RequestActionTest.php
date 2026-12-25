@@ -56,7 +56,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('PUT', '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/change-amount');
+        $this->client->jsonRequest('PUT', '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/change-amount');
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -65,7 +65,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/change-amount',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/change-amount',
             [],
             $this->authHeaders($this->userToken)
         );
@@ -77,7 +77,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/change-amount',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/change-amount',
             [
                 'amount' => '120.00',
             ],
@@ -94,7 +94,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_NOT_FOUND_ID . '/change-amount',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_NOT_FOUND_ID . '/change-amount',
             [
                 'amount' => '120.00',
             ],
@@ -113,7 +113,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/invalid/change-amount',
+            '/v1/admin/answers/products/invalid/change-amount',
             [
                 'amount' => '',
             ],

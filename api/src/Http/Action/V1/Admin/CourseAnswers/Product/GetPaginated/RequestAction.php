@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Action\V1\Admin\Product\GetPaginated;
+namespace App\Http\Action\V1\Admin\CourseAnswers\Product\GetPaginated;
 
 use App\CourseAnswers\Query\Product\GetPaginated\Query;
 use App\CourseAnswers\Query\Product\GetPaginated\QueryHandler;
@@ -20,7 +20,7 @@ final class RequestAction
         private readonly Validator $validator,
     ) {}
 
-    #[Route('/v1/admin/products', name: 'admin.product.get.paginated', methods: ['GET'])]
+    #[Route('/v1/admin/answers/products', name: 'admin.product.get.paginated', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function __invoke(Request $request): Response
     {

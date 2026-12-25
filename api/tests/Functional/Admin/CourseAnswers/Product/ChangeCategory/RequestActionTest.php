@@ -56,7 +56,7 @@ final class RequestActionTest extends WebTestCase
 
     public function testUnauthenticatedReturns401(): void
     {
-        $this->client->jsonRequest('PUT', '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/change-category');
+        $this->client->jsonRequest('PUT', '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/change-category');
 
         self::assertEquals(401, $this->client->getResponse()->getStatusCode());
     }
@@ -65,7 +65,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/change-category',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/change-category',
             [],
             $this->authHeaders($this->userToken)
         );
@@ -77,7 +77,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ID . '/change-category',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ID . '/change-category',
             [
                 'categoryId' => RequestFixture::NEW_CATEGORY_ID,
             ],
@@ -94,7 +94,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_ACTIVE_ID . '/change-category',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_ACTIVE_ID . '/change-category',
             [
                 'categoryId' => RequestFixture::NEW_CATEGORY_ID,
             ],
@@ -114,7 +114,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/' . RequestFixture::PRODUCT_NOT_FOUND_ID . '/change-category',
+            '/v1/admin/answers/products/' . RequestFixture::PRODUCT_NOT_FOUND_ID . '/change-category',
             [
                 'categoryId' => RequestFixture::NEW_CATEGORY_ID,
             ],
@@ -133,7 +133,7 @@ final class RequestActionTest extends WebTestCase
     {
         $this->client->jsonRequest(
             'PUT',
-            '/v1/admin/products/invalid/change-category',
+            '/v1/admin/answers/products/invalid/change-category',
             [
                 'categoryId' => RequestFixture::NEW_CATEGORY_ID,
             ],
