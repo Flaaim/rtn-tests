@@ -31,7 +31,7 @@ final readonly class RecipientFetcher implements RecipientFetcherInterface
             o.items'
         )
             ->from('product_recipients', 'r')
-            ->join('r', 'orders', 'o', 'o.id = r.order_id')
+            ->leftJoin('r', 'orders', 'o', 'o.id = r.order_id')
             ->where('r.recipient_id = :id')
             ->setParameter('id', $id)
             ->orderBy('r.created_at', 'DESC')
@@ -42,24 +42,20 @@ final readonly class RecipientFetcher implements RecipientFetcherInterface
             return [];
         }
 
-        $recipient = [
-            'recipientId' => $row['recipient_id'],
-            'email' => $row['email'],
-            'status' => $row['status'],
-            'sendAt' => $row['send_at'],
-            'createdAt' => $row['created_at'],
-            'failedReason' => $row['failed_reason'],
-            'order' => [
-                'orderId' => $row['order_id'],
-                'status' => $row['order_status'],
-                'paidAt' => $row['paid_at'],
-            ],
-        ];
+        $order = null !== $row['order_id'] ? [
+            'orderId' => $row['order_id'],
+            'status' => $row['order_status'],
+            'paidAt' => $row['paid_at'],
+        ] : null;
 
-        $items = json_decode($row['items'], true, JSON_THROW_ON_ERROR);
+        $items = null !== $row['items']
+            ? json_decode($row['items'], true, 512, JSON_THROW_ON_ERROR)
+            : [];
+
         $productIds = \is_array($items) ? array_column($items, 'itemId') : [];
 
-        if (!empty($items)) {
+        $products = [];
+        if (!empty($productIds)) {
             $qbProducts = $this->connection->createQueryBuilder();
 
             $products = $qbProducts->select('p.product_id, p.name, p.cipher')
@@ -68,12 +64,18 @@ final readonly class RecipientFetcher implements RecipientFetcherInterface
                 ->setParameter('productIds', $productIds, ArrayParameterType::STRING)
                 ->executeQuery()
                 ->fetchAllAssociative();
-
-            $recipient['products'] = $products;
-        } else {
-            $recipient['products'] = [];
         }
-        return $recipient;
+
+        return [
+            'recipientId' => $row['recipient_id'],
+            'email' => $row['email'],
+            'status' => $row['status'],
+            'sendAt' => $row['send_at'],
+            'createdAt' => $row['created_at'],
+            'failedReason' => $row['failed_reason'],
+            'order' => $order,
+            'products' => $products,
+        ];
     }
 
     public function getPaginated(int $page = 1, int $limit = 15, ?string $search = null): array

@@ -19,7 +19,7 @@ export default async function RecipientOverviewPage({ params }: RecipientOvervie
   }
   const recipient: RecipientFull = result.data;
   const products = recipient.products || [];
-  const order: OrderDTO = recipient.order;
+  const order: OrderDTO | null = recipient?.order || null;
 
   const items = [
     { title: "Получатели", href: "/admin/course-answers/recipients" },
@@ -88,22 +88,30 @@ export default async function RecipientOverviewPage({ params }: RecipientOvervie
             <CardTitle className="text-xl">Информация об заказе</CardTitle>
           </CardHeader>
           <CardContent className="pt-4 space-y-6">
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm font-medium text-muted-foreground">Id заказа</dt>
-                <dd className="mt-1 font-mono text-sm break-all">{order.orderId}</dd>
-              </div>
-              <div>
-                <dt className="text-sm font-medium text-muted-foreground">Статус</dt>
-                <dd className="mt-1 font-mono text-sm">
-                  <OrderStatusBadge status={order.status} />
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm font-medium text-muted-foreground">Оплачен</dt>
-                <dd className="mt-1 font-mono text-sm">{order.paidAt || "Не оплачен"}</dd>
-              </div>
-            </dl>
+            {order === null ? (
+              <p className="text-sm text-muted-foreground">
+                Архивная запись (данные о заказе отсутствуют)
+              </p>
+            ) : (
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-medium text-muted-foreground">Id заказа</dt>
+                  <dd className="mt-1 font-mono text-sm break-all">{order.orderId}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-muted-foreground">Статус</dt>
+                  <dd className="mt-1 font-mono text-sm">
+                    <OrderStatusBadge status={order.status} />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-muted-foreground">Оплачен</dt>
+                  <dd className="mt-1 font-mono text-sm">
+                    {order.paidAt ? formatDateTime(order.paidAt) : "Не оплачен"}
+                  </dd>
+                </div>
+              </dl>
+            )}
           </CardContent>
         </Card>
         <div className="flex items-center gap-3">
@@ -113,7 +121,9 @@ export default async function RecipientOverviewPage({ params }: RecipientOvervie
         {products.length === 0 ? (
           <Card>
             <CardContent className="p-8 text-center text-muted-foreground">
-              Продукты не найдены.
+              {order === null
+                ? "Данные о продуктах недоступны для архивной записи."
+                : "Продукты не найдены."}
             </CardContent>
           </Card>
         ) : (

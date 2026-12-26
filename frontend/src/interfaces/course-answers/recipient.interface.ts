@@ -20,7 +20,7 @@ export interface RecipientFull {
   failedReason?: string | null;
   sendAt?: string | null;
   products: ProductDTO[];
-  order: OrderDTO;
+  order: OrderDTO | null;
 }
 
 export interface OrderDTO {

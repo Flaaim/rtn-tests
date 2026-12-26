@@ -14,6 +14,7 @@ final class RequestFixture extends AbstractFixture
 {
     public const string ORDER_ID = '78675e92-b75d-41ea-82c5-d3aeaec15d76';
     public const string RECIPIENT_EMAIL = 'test@email.ru';
+
     public function load(ObjectManager $manager): void
     {
         $order = new OrderBuilder()

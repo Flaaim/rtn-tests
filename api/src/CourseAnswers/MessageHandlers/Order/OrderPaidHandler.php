@@ -14,7 +14,6 @@ use DateTimeImmutable;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
-/** @psalm-suppress UnusedClass */
 #[AsMessageHandler]
 final readonly class OrderPaidHandler
 {

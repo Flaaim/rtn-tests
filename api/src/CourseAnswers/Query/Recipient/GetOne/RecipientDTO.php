@@ -10,26 +10,29 @@ final readonly class RecipientDTO
         public string $recipientId,
         public string $email,
         public string $status,
-        public OrderDTO $order,
         /** @var ProductDTO[] $products */
         public array $products,
         public string $createdAt,
+        public ?OrderDTO $order = null,
         public ?string $failedReason = null,
         public ?string $sendAt = null,
     ) {}
 
     public static function fromArray(array $data): self
     {
-        $order = OrderDTO::fromArray($data['order']);
-        $products = array_map(static fn (array $product): ProductDTO => ProductDTO::fromArray($product), $data['products']);
+        $order = isset($data['order']) ? OrderDTO::fromArray($data['order']) : null;
+        $products = array_map(
+            static fn (array $product): ProductDTO => ProductDTO::fromArray($product),
+            $data['products'] ?? []
+        );
 
         return new self(
             recipientId: $data['recipientId'],
             email: $data['email'],
             status: $data['status'],
-            order: $order,
             products: $products,
             createdAt: $data['createdAt'],
+            order: $order,
             failedReason: $data['failedReason'],
             sendAt: $data['sendAt'],
         );
